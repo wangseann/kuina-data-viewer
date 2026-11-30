@@ -51,6 +51,7 @@ async function start() {
   }
 
   const dialog = document.querySelector('#matrix-detail');
+  const lines = window.KuinaRhoLines?.setup(names, instruments, fieldNames, bounds, dialog);
   const detailImage = dialog.querySelector('img');
   const zoom = dialog.querySelector('input');
   const detailPane = dialog.querySelector('.detail-pane');
@@ -174,11 +175,12 @@ async function start() {
       detailCell = {};
       zoom.checked = false;
       dialog.showModal();
+      lines?.open(figure);
       detailPane.scrollTo(0, 0);
     });
   });
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', clear);
+  dialog.addEventListener('close', () => { clear(); lines?.close(); });
   zoom.addEventListener('change', () => {
     clear();
     const r = detailImage.getBoundingClientRect();
