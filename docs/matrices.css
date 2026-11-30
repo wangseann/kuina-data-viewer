@@ -71,5 +71,13 @@ td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
 .line-lists > div { flex: 1 1 18rem; min-width: 0; }
 .line-lists ol { padding-left: 2.5rem; }
 .line-lists small { display: block; color: #45596b; }
-.line-raster { position: absolute; pointer-events: none; }
+.plot-preview[hidden] { display: none; }
+.compact-block, .compact-empty { display: block; margin: .8rem 0; }
+.compact-block strong { display: block; font-size: .9rem; }
+.compact-frame { position: relative; display: inline-block; padding: 10px; line-height: 0; cursor: crosshair; }
+.compact-frame canvas { display: block; }
+.compact-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.compact-frame:focus-visible { outline: 3px solid #176586; }
+.compact-empty { padding: 1rem; background: #f4f7fa; }
+#matrix-detail:has(.detail-tools input:checked) .compact-row { width: 3992px; }
 #matrix-detail .line-filter { margin: .6rem 0; }

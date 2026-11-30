@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Relationship matrices · Kuina data</title>
-  <link rel="stylesheet" href="matrices.css?v=rho-lines">
+  <link rel="stylesheet" href="matrices.css?v=rho-fit">
   <script defer src="market-taxonomy.js"></script>
-  <script defer src="rho-lines.js"></script>
-  <script defer src="matrix-hover.js?v=rho-lines"></script>
+  <script defer src="rho-lines.js?v=rho-fit"></script>
+  <script defer src="matrix-hover.js?v=rho-fit"></script>
 </head>
 <body>
 <main data-matrix-index="assets/matrix-sector-index-20261130.json">
@@ -59,7 +59,7 @@
       <div class="line-filter-slot" id="changes-rho-filter">
         <fieldset class="line-filter" data-line-view="returns_changes" disabled>
           <legend>Filter the rho difference matrices</legend>
-          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches.</p>
+          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. Moving the slider fits the plot to the passing lines. Choose both directions to see each in its own plot.</p>
           <div class="line-controls">
             <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds signed Pearson rho</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
             <label>Keep<select name="direction"><option value="rows">Horizontal rows</option><option value="columns">Vertical columns</option><option value="either">Rows or columns</option></select></label>
@@ -117,7 +117,7 @@
       <div class="line-filter-slot" id="levels-rho-filter">
         <fieldset class="line-filter" data-line-view="levels" disabled>
           <legend>Filter the rho difference matrices</legend>
-          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches.</p>
+          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. Moving the slider fits the plot to the passing lines. Choose both directions to see each in its own plot.</p>
           <div class="line-controls">
             <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds signed Pearson rho</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
             <label>Keep<select name="direction"><option value="rows">Horizontal rows</option><option value="columns">Vertical columns</option><option value="either">Rows or columns</option></select></label>

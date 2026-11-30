@@ -8,18 +8,26 @@ const fieldNames = {
   taker_buy_base: 'Taker buy volume in base currency', taker_buy_quote: 'Taker buy volume in quote currency',
   value: 'Water level above gauge zero (cm)'
 };
-const clamp = n => Math.max(0, Math.min(count - 1, n));
-const position = (index, start) => start + (index + 0.5) * bounds.side / count;
+const fullAxes = {row: null, col: null};
 
-function hit(x, y) {
-  const {x: left, y: top, side} = bounds;
-  const right = left + side, bottom = top + side;
-  const col = x >= left && x < right ? clamp(Math.floor((x - left) * count / side)) : null;
-  const row = y >= top && y < bottom ? clamp(Math.floor((y - top) * count / side)) : null;
-  if (row !== null && col !== null) return {row, col};
-  if (row !== null && x >= left - 14 && x < left) return {row, col: null};
-  if (col !== null && y >= bottom && y < bottom + 10) return {row: null, col};
-  if (col !== null && y >= top - 9 && y < top) return {row: null, col};
+function geometry(surface, axes) {
+  const frame=surface.getBoundingClientRect();
+  const compact=axes!==fullAxes;
+  const rect=compact ? surface.querySelector('canvas').getBoundingClientRect() : frame;
+  const left=compact ? rect.left : frame.left + bounds.x*frame.width/828;
+  const top=compact ? rect.top : frame.top + bounds.y*frame.height/756;
+  const width=compact ? rect.width : bounds.side*frame.width/828;
+  const height=compact ? rect.height : bounds.side*frame.height/756;
+  return {frame,left,top,width,height,rows:axes.row?.length ?? count,cols:axes.col?.length ?? count};
+}
+
+function hit(x, y, g) {
+  const right=g.left+g.width, bottom=g.top+g.height;
+  const col=x>=g.left && x<right ? Math.floor((x-g.left)*g.cols/g.width) : null;
+  const row=y>=g.top && y<bottom ? Math.floor((y-g.top)*g.rows/g.height) : null;
+  if (row!==null && col!==null) return {row,col};
+  if (row!==null && x>=g.left-12 && x<g.left) return {row,col:null};
+  if (col!==null && ((y>=bottom && y<bottom+10) || (y>=g.top-10 && y<g.top))) return {row:null,col};
   return null;
 }
 
@@ -51,7 +59,7 @@ async function start() {
   }
 
   const dialog = document.querySelector('#matrix-detail');
-  const lines = window.KuinaRhoLines?.setup(names, instruments, fieldNames, bounds, dialog);
+  const axisMaps = new WeakMap();
   const detailImage = dialog.querySelector('img');
   const zoom = dialog.querySelector('input');
   const detailPane = dialog.querySelector('.detail-pane');
@@ -63,6 +71,7 @@ async function start() {
   let active = null;
   let selection = null;
   let detailCell = {};
+  let detailFrame;
 
   function clear() {
     active?.querySelector('.matrix-guides').setAttribute('visibility', 'hidden');
@@ -77,22 +86,26 @@ async function start() {
     if (active !== surface) clear();
     active = surface;
     selection = cell;
-    if (surface.closest('dialog')) {
-      if (cell.row !== null) detailCell.row = cell.row;
-      if (cell.col !== null) detailCell.col = cell.col;
-    }
+    const axes=axisMaps.get(surface);
+    const g=geometry(surface,axes);
+    if (surface.closest('dialog')) { detailCell={...cell}; detailFrame=surface; }
     const overlay = surface.querySelector('.matrix-guides');
     overlay.setAttribute('visibility', 'visible');
+    overlay.setAttribute('viewBox', '0 0 '+g.frame.width+' '+g.frame.height);
     const words = [];
-    for (const [axis, index] of Object.entries(cell)) {
+    for (const [axis, displayed] of Object.entries(cell)) {
       const line = overlay.querySelector('.guide-' + axis);
-      line.setAttribute('visibility', index === null ? 'hidden' : 'inherit');
-      if (index === null) continue;
+      line.setAttribute('visibility', displayed === null ? 'hidden' : 'inherit');
+      if (displayed === null) continue;
       const horizontal = axis === 'row';
-      const attr = horizontal ? 'y' : 'x';
-      const pos = position(index, horizontal ? bounds.y : bounds.x);
-      line.setAttribute(attr + '1', pos);
-      line.setAttribute(attr + '2', pos);
+      const left=g.left-g.frame.left, top=g.top-g.frame.top;
+      const x=horizontal ? left : left+(displayed+.5)*g.width/g.cols;
+      const y=horizontal ? top+(displayed+.5)*g.height/g.rows : top;
+      line.setAttribute('x1',x);
+      line.setAttribute('x2',horizontal ? x+g.width : x);
+      line.setAttribute('y1',y);
+      line.setAttribute('y2',horizontal ? y : y+g.height);
+      const index=axes[axis]?.[displayed] ?? displayed;
       const [label, field, category] = names[index];
       const type = category.split(' · ')[0];
       words.push((horizontal ? 'Row ' : 'Column ') + (index + 1).toLocaleString('en-US') +
@@ -112,7 +125,8 @@ async function start() {
     tip.style.top = Math.max(5, Math.min(top, innerHeight - box.height - 5)) + 'px';
   }
 
-  function enable(surface) {
+  function enable(surface, axes=fullAxes) {
+    axisMaps.set(surface,axes);
     const image = surface.querySelector('img');
     const ns = 'http://www.w3.org/2000/svg';
     const overlay = document.createElementNS(ns, 'svg');
@@ -120,21 +134,18 @@ async function start() {
     overlay.setAttribute('viewBox', '0 0 828 756');
     overlay.setAttribute('aria-hidden', 'true');
     overlay.setAttribute('visibility', 'hidden');
-    for (const [axis, attr, start] of [['row', 'x', bounds.x], ['col', 'y', bounds.y]]) {
+    for (const axis of ['row','col']) {
       const line = document.createElementNS(ns, 'line');
       line.classList.add('guide-' + axis);
-      line.setAttribute(attr + '1', start);
-      line.setAttribute(attr + '2', start + bounds.side);
       line.setAttribute('vector-effect', 'non-scaling-stroke');
       overlay.append(line);
     }
     surface.append(overlay);
     surface.tabIndex = 0;
     surface.setAttribute('role', 'group');
-    surface.setAttribute('aria-label', image.alt + '. Use arrow keys to inspect adjacent series.');
+    if (image) surface.setAttribute('aria-label', image.alt + '. Use arrow keys to inspect adjacent series.');
     function point(event) {
-      const r = surface.getBoundingClientRect();
-      show(surface, hit((event.clientX - r.left) * 828 / r.width, (event.clientY - r.top) * 756 / r.height),
+      show(surface, hit(event.clientX,event.clientY,geometry(surface,axes)),
            event.clientX, event.clientY);
     }
     surface.addEventListener('pointermove', event => { if (event.pointerType !== 'touch') point(event); });
@@ -147,19 +158,21 @@ async function start() {
       if (!(event.key in directions) && event.key !== 'Enter') return;
       event.preventDefault();
       const cell = active === surface ? {...selection} : {row: 0, col: 0};
-      if (active !== surface && surface.closest('dialog')) Object.assign(cell, detailCell);
+      if (active !== surface && detailFrame===surface) Object.assign(cell, detailCell);
+      const g=geometry(surface,axes);
       if (directions[event.key]) {
         const [axis, step] = directions[event.key];
-        cell[axis] = clamp((cell[axis] ?? 0) + step);
+        const size=axis==='row' ? g.rows : g.cols;
+        cell[axis] = Math.max(0,Math.min(size-1,(cell[axis] ?? 0)+step));
       }
-      const r = surface.getBoundingClientRect();
-      const px = r.left + position(cell.col ?? 0, bounds.x) * r.width / 828;
-      const py = r.top + position(cell.row ?? 0, bounds.y) * r.height / 756;
+      const px=g.left+((cell.col ?? 0)+.5)*g.width/g.cols;
+      const py=g.top+((cell.row ?? 0)+.5)*g.height/g.rows;
       show(surface, cell, px, py);
     });
   }
 
-  document.querySelectorAll('.plot-preview').forEach(enable);
+  document.querySelectorAll('.plot-preview').forEach(surface=>enable(surface));
+  const lines=window.KuinaRhoLines?.setup(names,instruments,fieldNames,dialog,enable,clear);
   document.querySelectorAll('figure a[href]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -172,7 +185,7 @@ async function start() {
       detailImage.alt = title;
       detailImage.parentElement.setAttribute('aria-label',title + '. Use arrow keys to inspect adjacent series.');
       dialog.querySelector('.png-link').href = link.href;
-      detailCell = {};
+      detailCell = {}; detailFrame=null;
       zoom.checked = false;
       dialog.showModal();
       lines?.open(figure);
@@ -183,10 +196,18 @@ async function start() {
   dialog.addEventListener('close', () => { clear(); lines?.close(); });
   zoom.addEventListener('change', () => {
     clear();
-    const r = detailImage.getBoundingClientRect();
-    const center = Math.floor(count / 2);
-    detailPane.scrollTo(position(detailCell.col ?? center, bounds.x) * r.width / 828 - detailPane.clientWidth / 2,
-                        position(detailCell.row ?? center, bounds.y) * r.height / 756 - detailPane.clientHeight / 2);
+    requestAnimationFrame(()=>{
+      const surface=detailFrame?.isConnected && !detailFrame.hidden ? detailFrame :
+        detailPane.querySelector('.compact-frame, .plot-preview:not([hidden])');
+      if (!surface) return;
+      const g=geometry(surface,axisMaps.get(surface));
+      const pane=detailPane.getBoundingClientRect();
+      const same=surface===detailFrame;
+      const col=(same && detailCell.col!=null) ? detailCell.col : Math.floor(g.cols/2);
+      const row=(same && detailCell.row!=null) ? detailCell.row : Math.floor(g.rows/2);
+      detailPane.scrollBy(g.left+(col+.5)*g.width/g.cols-pane.left-pane.width/2,
+                          g.top+(row+.5)*g.height/g.rows-pane.top-pane.height/2);
+    });
   });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.plot-preview')) clear(); });
   document.addEventListener('scroll', clear, true);

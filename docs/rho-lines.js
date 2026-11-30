@@ -12,10 +12,9 @@ window.KuinaRhoLines = (() => {
       .sort((a,b) => b.hits * a.total - a.hits * b.total || a.index - b.index);
   }
 
-  function runs(matches) {
-    const sorted = matches.map(r => r.index).sort((a,b) => a-b);
+  function runs(indices) {
     const spans = [];
-    for (const index of sorted) {
+    for (const index of indices) {
       const last = spans[spans.length - 1];
       if (last && last[0] + last[1] === index) last[1]++;
       else spans.push([index, 1]);
@@ -23,7 +22,7 @@ window.KuinaRhoLines = (() => {
     return spans;
   }
 
-  function setup(names, instruments, fields, bounds, dialog) {
+  function setup(names, instruments, fields, dialog, enableHover, clearHover) {
     const controllers = new Map();
     let modal = null;
     const panels = [...document.querySelectorAll('fieldset[data-line-view]')];
@@ -43,22 +42,57 @@ window.KuinaRhoLines = (() => {
       const status = panel.querySelector('.line-status'), lists = panel.querySelector('.line-lists');
       const more = panel.querySelector('[data-more]');
       const pictures = new Map();
-      const canvases = new Map();
-      let stats, rows, columns, rowSpans, colSpans, detailMetric, frame, limit = 10, revision = 0;
+      const plots = new Map();
+      let stats, rows, columns, groups, detailMetric, frame, limit = 10, revision = 0;
 
-      function canvasFor(surface) {
-        if (canvases.has(surface)) return canvases.get(surface);
-        const canvas = document.createElement('canvas');
-        canvas.className = 'line-raster';
-        canvas.setAttribute('aria-hidden','true');
-        Object.assign(canvas.style,{
-          left: (100*bounds.x/828)+'%', top: (100*bounds.y/756)+'%',
-          width: (100*bounds.side/828)+'%', height: (100*bounds.side/756)+'%'
-        });
-        canvas.hidden = true;
-        surface.querySelector('img').after(canvas);
-        canvases.set(surface,canvas);
-        return canvas;
+      function resetSurface(surface) {
+        for (const block of plots.get(surface) || []) block.remove();
+        plots.delete(surface);
+        surface.hidden=false;
+      }
+
+      function createPlot(group) {
+        const block=document.createElement('span');
+        block.className='compact-block compact-'+group.axis;
+        const label=document.createElement('strong');
+        const frame=document.createElement('span');
+        frame.className='compact-frame';
+        const canvas=document.createElement('canvas');
+        frame.append(canvas);
+        const horizontal=group.axis==='row';
+        const selected=group.indices.length;
+        const rowCount=horizontal ? selected : n;
+        const colCount=horizontal ? n : selected;
+        label.textContent=format(rowCount)+' rows × '+format(colCount)+' columns';
+        block.append(label,frame);
+        frame.setAttribute('aria-label',label.textContent+'. Use arrow keys to inspect adjacent series.');
+        enableHover(frame,{[group.axis]:group.indices});
+        return block;
+      }
+
+      function drawPlot(block, group, image, enlarged) {
+        const canvas=block.querySelector('canvas');
+        const horizontal=group.axis==='row';
+        const selected=group.indices.length;
+        const side=enlarged ? n : Math.max(1, Math.min(n,block.clientWidth-20));
+        // A square-root scale gives sparse selections more space while dense selections still shrink.
+        const fraction=selected/n;
+        const thinSide=Math.min(side,selected*22,Math.round(side*Math.sqrt(fraction)+20*(1-fraction)));
+        const width=horizontal ? side : thinSide;
+        const height=horizontal ? thinSide : side;
+        canvas.style.width=width+'px';
+        canvas.style.height=height+'px';
+        // Give each packed series its own source pixel; CSS scales the result to the panel.
+        const peerPixels=Math.min(n,Math.ceil(side*devicePixelRatio));
+        canvas.width=horizontal ? peerPixels : selected;
+        canvas.height=horizontal ? selected : peerPixels;
+        const ctx=canvas.getContext('2d');
+        let offset=0;
+        for (const [start,length] of group.spans) {
+          if (horizontal) ctx.drawImage(image,0,start,n,length,0,offset,peerPixels,length);
+          else ctx.drawImage(image,start,0,length,n,offset,0,length,peerPixels);
+          offset+=length;
+        }
       }
 
       function picture(key) {
@@ -82,32 +116,32 @@ window.KuinaRhoLines = (() => {
         if (detailMetric) surfaces.push([dialog.querySelector('.plot-preview'),detailMetric]);
         try {
           await Promise.all(surfaces.map(async ([surface,metric]) => {
-            const canvas = canvasFor(surface);
-            if (!active) { canvas.hidden=true; return; }
-            if (canvas.dataset.filterState !== filterState) canvas.hidden=true;
+            if (!active) { resetSurface(surface); return; }
             const key = criterion.value==='strict' ? 'strict' : metric;
-            // Only decoded PNG colours are read by the browser. Scientific values stay private.
-            const img = await picture(key);
+            const img = groups.length ? await picture(key) : null;
             if (version!==revision) return;
-            const w = Math.max(1,Math.min(n,Math.round(surface.clientWidth*bounds.side/828*devicePixelRatio)));
-            canvas.width=canvas.height=w;
-            const ctx=canvas.getContext('2d');
-            ctx.fillStyle='#e1e8ec';
-            ctx.fillRect(0,0,w,w);
-            const scale=w/n;
-            // Give an isolated passing line at least one display pixel at overview scale.
-            for (const [start,length] of rowSpans) {
-              ctx.drawImage(img,0,start,n,length,0,Math.floor(start*scale),w,Math.max(1,Math.ceil((start+length)*scale)-Math.floor(start*scale)));
+            let blocks=plots.get(surface);
+            if (!blocks || surface.dataset.filterState!==filterState) {
+              clearHover();
+              resetSurface(surface);
+              blocks=groups.map(createPlot);
+              if (!blocks.length) {
+                const empty=document.createElement('span');
+                empty.className='compact-empty';
+                empty.textContent='No matching lines at this threshold.';
+                blocks.push(empty);
+              }
+              surface.after(...blocks);
+              plots.set(surface,blocks);
+              surface.dataset.filterState=filterState;
             }
-            for (const [start,length] of colSpans) {
-              ctx.drawImage(img,start,0,length,n,Math.floor(start*scale),0,Math.max(1,Math.ceil((start+length)*scale)-Math.floor(start*scale)),w);
-            }
-            canvas.dataset.filterState=filterState;
-            canvas.hidden=false;
+            surface.hidden=true;
+            const enlarged=surface.closest('dialog') && dialog.querySelector('.detail-tools input').checked;
+            groups.forEach((group,i)=>drawPlot(blocks[i],group,img,enlarged));
           }));
         } catch {
           if (version!==revision) return;
-          for (const canvas of canvases.values()) canvas.hidden=true;
+          for (const [surface] of surfaces) resetSurface(surface);
           status.textContent='The filtered image could not load. The original plot is shown. Change the slider to retry.';
         }
       }
@@ -147,8 +181,12 @@ window.KuinaRhoLines = (() => {
         rows=matches(stats.rows,criterion.value,minimum);
         columns=matches(stats.columns,criterion.value,minimum);
         const useRows=direction.value!=='columns', useCols=direction.value!=='rows';
-        rowSpans=useRows ? runs(rows) : [];
-        colSpans=useCols ? runs(columns) : [];
+        groups=[];
+        for (const [axis,records] of [['row',useRows && rows],['col',useCols && columns]]) {
+          if (!records || !records.length) continue;
+          const indices=records.map(r=>r.index).sort((a,b)=>a-b);
+          groups.push({axis, indices, spans:runs(indices)});
+        }
         const totals=[];
         if (useRows) totals.push(format(rows.length)+' rows');
         if (useCols) totals.push(format(columns.length)+' columns');
@@ -157,8 +195,8 @@ window.KuinaRhoLines = (() => {
           if (original || (key==='strict') !== (criterion.value==='strict')) pictures.delete(key);
         }
         status.textContent=original ? 'Unfiltered matrices. Increase the slider to isolate lines.' :
-          totals.join(' and ')+' pass at '+share.value+'%. '+(rowSpans.length+colSpans.length ?
-          'Pale blue-grey areas are filtered out. Same-instrument comparisons are masked.' : 'No lines meet this setting.');
+          totals.join(' and ')+' pass at '+share.value+'%. '+(groups.length ?
+          'Passing lines are fitted against all '+format(n)+' fields on the other axis.' : 'No lines meet this setting.');
         limit=10; rankings(); schedule();
       }
 
@@ -167,8 +205,16 @@ window.KuinaRhoLines = (() => {
         share.value='0'; direction.value='rows'; criterion.value='win'; update();
       });
       more.addEventListener('click',()=>{limit+=10;rankings();});
-      const observer=new ResizeObserver(schedule);
-      for (const f of figures) observer.observe(f.querySelector('.plot-preview'));
+      const widths=new WeakMap();
+      const observer=new ResizeObserver(entries=>{
+        let changed=false;
+        for (const {target,contentRect} of entries) {
+          if (widths.get(target)!==contentRect.width) changed=true;
+          widths.set(target,contentRect.width);
+        }
+        if (changed) schedule();
+      });
+      for (const f of figures) observer.observe(f);
       statistics.then(data=>{
         stats=data[view];
         for (const axis of ['rows','columns']) {
@@ -176,17 +222,17 @@ window.KuinaRhoLines = (() => {
         }
         panel.disabled=false; update();
       }).catch(()=>{status.textContent='Line counts unavailable. Reload to retry.';});
+      dialog.querySelector('.detail-tools input').addEventListener('change',()=>{ if (detailMetric) schedule(); });
       const detailSurface=dialog.querySelector('.plot-preview');
       controllers.set(section, {
         open(metric) {
           detailMetric=metric;
           dialog.querySelector('.detail-pane').before(panel);
-          observer.observe(detailSurface); schedule();
+          observer.observe(detailSurface.parentElement); schedule();
         },
         close() {
-          detailMetric=null; observer.unobserve(detailSurface); revision++;
-          const canvas=canvases.get(detailSurface);
-          if (canvas) {canvas.remove();canvases.delete(detailSurface);}
+          detailMetric=null; observer.unobserve(detailSurface.parentElement); revision++;
+          resetSurface(detailSurface);
           home.append(panel); schedule();
         }
       });
