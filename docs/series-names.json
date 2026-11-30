@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
-  "assessment_utc": "2026-11-30T11:10:32.305876+00:00",
-  "counts_sha256": "1907a4cfced8c65fb1968fc10098f004768cbbd49499a005787a86624c64cc80",
-  "catalogue_sha256": "166e930340305725c69563ac867e3054dc43dcd1415961b6f4edf49723c27fd7",
+  "assessment_utc": "2026-11-30T15:05:46.084161+00:00",
+  "counts_sha256": "e2e032a5097abc1e4f8eb08fac412a321aebafd0c8de3ce2eff61afcc4b929cf",
+  "catalogue_sha256": "8d73b8209a0e38dbebe0c60695d27de30f8010fca7c863a3759a6eec134705fe",
   "types": [
     {
       "id": "stocks",
@@ -64230,6 +64230,22 @@
           "mask": 1
         },
         {
+          "id": "02a45548b8ad31b5db20a958fa4b19c0f8c98f6172711dbcd3a5eee315c123f1",
+          "label": "RENDERUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "06a84e224b6747731dc86e33ebb53a13ec9a86765c63050f9aa0bcff8c0263fa",
+          "label": "PEPEUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "06fe84869d2235fba6ace426cbbd30b00a6d7799f3e9ccd852068e4f45085c4d",
           "label": "LTC/EUR",
           "variable": "low",
@@ -64246,11 +64262,59 @@
           "mask": 1
         },
         {
+          "id": "07db8919d5d0396dc0603616edbe055f3ca88e78eeb3d53d6456790a58931d51",
+          "label": "BATUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "083dabc531c82401e3d8727fe9bc4308865dd7912ff327c2b43cd4897f4910f8",
+          "label": "PEPEUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "0aa4bbbb08cac79317061f573c4209bf4fd5c3bc6a64e8afd00f15e8c01d3e63",
+          "label": "BATUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "0e201e9fc6327cf499873321fb2e84a05a7195cec3945d2922cb286fba586fcd",
+          "label": "ADAUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "0eb126e8f4da6ca45554c86c7b9800291a456e9057db3121590339d105df1756",
+          "label": "SHIBUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "0f3368cac63effd8545a5b924a4e53701fb6ccb1cb5f4cd5c504a91e9a959a4a",
           "label": "BCH/USD",
           "variable": "high",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "0f497839635611f7d1bd603a52472b056a1c5570a986c35a1df7b8432ec242d0",
+          "label": "SOLUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64270,6 +64334,30 @@
           "mask": 1
         },
         {
+          "id": "119ab30c2fc5be7741b787cb733d9a18c92ee3bea13837bcaf3a261587b74bd6",
+          "label": "ADAUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "11d161698bc98113e09de85edb71206e4a2b891f5cf25e031e62993aaa1bbc32",
+          "label": "POLUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "130c8fdc226baf77927ebe56298e4b27c67bb480cc757cfab51a7e410d96fb20",
+          "label": "USDTUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "1336b91b91cf776d6950a6801a1dff6bd7a081ae401571896eb75947bf71f810",
           "label": "SOL/USD",
           "variable": "volume",
@@ -64283,6 +64371,38 @@
           "variable": "low",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "13cb0590373f7a0d5ace3934addebd672d64b7a61b4d880ae5d387ff2ebe5511",
+          "label": "ONDOUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "14e7a8c3a33ec3a4e09d3a6f8cd163e09d2ab810c87db377b548eb1670d78b6c",
+          "label": "XBTUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "1693a70ed46bbb8a23ca9316e94e7a1e59115bc3196a6ba09e6eef152f7e9966",
+          "label": "LDOUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "16ac923eb148bc2b04ecdf28406ef9d6d6ef3718e528c8aa3f36829bc6208ad0",
+          "label": "FILUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64318,10 +64438,26 @@
           "mask": 1
         },
         {
+          "id": "1be03de89c89b476739960dd1a6e6b4be12b66bebf5c9ffa9812f9e8e227451a",
+          "label": "LINKUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "1c0de0402be69dc71a082e8d302e8c4f3f77924dc6b35e4f03de398e43d41e24",
           "label": "BCH/USD",
           "variable": "trade_count",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "1c4666c49542085f48f0096f0ee3f04df1568410522a7fd9d3a16d2e4bf1bbc4",
+          "label": "SOLUSD",
+          "variable": "close",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64342,6 +64478,22 @@
           "mask": 1
         },
         {
+          "id": "1f2ca2bfc8850daaecaa0214dde6454b402afc4fa38127f193fecc80b2aa4817",
+          "label": "BCHUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "1fc0f79b5b289b77f1a6cfa24994510900f3d744b9c7d5813823d3b359c65661",
+          "label": "POLUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "21dd31b2b23783374548783a0026ff7e83ef36c6a75f44b80a262ffbbc736838",
           "label": "XLM/CHF",
           "variable": "high",
@@ -64358,6 +64510,14 @@
           "mask": 1
         },
         {
+          "id": "25dc4b61382ed84df8fc548a18ea6ea30a5c65bfc9f53fe5f1c0bd1bd0644d4a",
+          "label": "XRPUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "2621725b0192d7e2e7fd4de1f6452b5b698013abd134c4a1fdc2be43b4642824",
           "label": "USDC/USD",
           "variable": "trade_count",
@@ -64370,6 +64530,22 @@
           "label": "GRT/USD",
           "variable": "volume",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "2781fed0bc1269dc669c0318ddb56bda16c2c4cab1135377505240c1299731ae",
+          "label": "PAXGUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "27b4138e4b4a611f53e2d8bf13971c273394c0b4dbd1afc200f4c3d11e7f354f",
+          "label": "XDGUSD",
+          "variable": "low",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64406,6 +64582,22 @@
           "mask": 1
         },
         {
+          "id": "2b3fe135d05ef70b80bac03e663eafc17002c0524a64dc6ab2acc5376f333422",
+          "label": "LTCUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "2bcef0562260c91cf4fa6530d57087961a4bfaac49a8323e6410530112472488",
+          "label": "GRTUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "2d28c8143ca512916337342fdb21ff98e4f159994ab594972887fc89f9a3092f",
           "label": "BCH/USD",
           "variable": "low",
@@ -64430,6 +64622,14 @@
           "mask": 1
         },
         {
+          "id": "2fe08deb5ae52a0759657c37cfe82eedf8c2683a045fb431c54f34bacff1d907",
+          "label": "SOLUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "30dc9b48d78ecaf732cc7eaec585ea6803f96e4a2876598e11c613ec3f0c49ef",
           "label": "LTC/CHF",
           "variable": "low",
@@ -64446,6 +64646,14 @@
           "mask": 1
         },
         {
+          "id": "325481887dcd709163ebf22634c1e8d0ef003bff6aaf03c30fc5eeb14c0700a9",
+          "label": "LTCUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "335f527c8e31a58dfc9383c163894b3a0c833537b442251d2e6912f7bec00d1c",
           "label": "BCH/EUR",
           "variable": "high",
@@ -64458,6 +64666,14 @@
           "label": "SHIB/USD",
           "variable": "trade_count",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "34ffd53499faebfd586daf4996b76eefd87b67fea6777c2f7dead63ef15526ff",
+          "label": "ETHUSD",
+          "variable": "high",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64478,6 +64694,22 @@
           "mask": 1
         },
         {
+          "id": "370af50f0c8f7b01f937c44a196da5a707fda3937b40aaa63f2ffe6e07084861",
+          "label": "GRTUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "37990914c9c24f72b1e47aa6b94cb3c761400d423e047616516c7b05452ce42b",
+          "label": "XDGUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "3d7c80d27178c706970763e288edfbcb8ee93178a0f6abb9bb2b3baca7410d4a",
           "label": "LTC/CHF",
           "variable": "open",
@@ -64486,10 +64718,26 @@
           "mask": 1
         },
         {
+          "id": "3e31288964dd63fbab0e565652bfd6b2f54223d69e467456a273b38faed6d31b",
+          "label": "BONKUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "3fb08e39d8e76b47c52d21be04a583cd3af653cee1297573ecfaeab28fbf7ea4",
           "label": "YFI/USD",
           "variable": "volume",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "4019b4b5b33004a8400930a78a7c8a5a4969886375856c38ac3549a0f3648e36",
+          "label": "ADAUSD",
+          "variable": "open",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64542,6 +64790,54 @@
           "mask": 1
         },
         {
+          "id": "443d554264f2dc420b8157a10dc0575432088482a7d1f63d2f70994eaa994f2f",
+          "label": "ONDOUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "45bfc22698168d18fcc0c0c18a361317cebedaa27f49952d6c85fa57c86fd0d0",
+          "label": "FILUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "4973ca3f301beeedc09e5b7bfd32a6712d59007fa6b6ba99875e6d610bc2d513",
+          "label": "AVAXUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "4a4742fae1071fed4afd91645a6e3b81dd7b43f137f3d2292daa79f4b30c405b",
+          "label": "DOTUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "4b109df572ca1063d9e475e7c375b87c1bbcb0b743061d825b911de45814e823",
+          "label": "POLUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "4b2894998c070ab398ba8cbb2b59fe5c7d90fefe9769df8d0db2b3397f7b268d",
+          "label": "LINKUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "4b8326d3ea4bedf7cbd4525abb313a4dce639d6158918647b05661a845e7c06a",
           "label": "LTC/USD",
           "variable": "high",
@@ -64550,11 +64846,27 @@
           "mask": 1
         },
         {
+          "id": "4bf52fbf10fddf312c516af145172fead8ed206a038c60d4c7d4b2d537a76749",
+          "label": "PEPEUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "4d456465bc759742c8dc1f723beac7d345c8ba406268950173ff8106d3f7822f",
           "label": "LNK/USD",
           "variable": "low",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "4e845e7e3332bebea19534776825317cd1b872e5bd43f7c956f4140c645d003f",
+          "label": "ETHUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64598,10 +64910,50 @@
           "mask": 1
         },
         {
+          "id": "5aaa48f7617525e34c7d02f58f22fd9565e2eb851f5ea3c0cb736800c676373c",
+          "label": "BATUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "5b9a26470e52d023a09ccd8ab769c7b9fc3cd42245c411548408b98238ab08a9",
+          "label": "DOTUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "5d408f8f8da08e8a3a99317529bd38995b1338ffef4d6006d642b364c7f27880",
+          "label": "PAXGUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "5d9fd32981db54af178804238a983a6bb51a3c98be823e596a1bbcb7be4cea84",
+          "label": "DOTUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "5fde7b87bc250bc7ba6e431b0984fe7060e55fff3a7607e8194bbf6bb9144035",
           "label": "BAT/USD",
           "variable": "volume",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "6011eba8c47aaef481dee65da478c5106583189b49c409ad0af2625aa1a93d64",
+          "label": "USDCUSD",
+          "variable": "open",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64614,10 +64966,26 @@
           "mask": 1
         },
         {
+          "id": "64f5142bad195081e046e1a50c135536f9aa5087206011cb42cbd2ac77693d2b",
+          "label": "WIFUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "65307948982421c90d5252ff6d9d1d61b33567ff9c6715c65669f0b9ef566c66",
           "label": "UNI/USD",
           "variable": "volume",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "65656ce2144412a866bd9f02b80f50d6a5ee51bfa2adc6f1d8564f13b0fd0c67",
+          "label": "USDCUSD",
+          "variable": "high",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64630,11 +64998,27 @@
           "mask": 1
         },
         {
+          "id": "69572c2765020e301eab70e5f14cae88c352e47e42c27fd6ab1b81a086179d17",
+          "label": "ETHUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "6986cacd850886769b8a40f6b08dfaa88edb64cae9b08cae6ad6f932d2e9a136",
           "label": "BCH/EUR",
           "variable": "low",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "6a6cf8cc52602609c73219430223ee4ac580155f1a468e44222bb06b322720f9",
+          "label": "CRVUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64646,11 +65030,27 @@
           "mask": 1
         },
         {
+          "id": "6b8505fada241acd1a16c89e705216f73181d6132415b2d460cd1700c4be6781",
+          "label": "XRPUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "6ba15d25ac20f541c3e84a3e5b871119e335890c69016d52c8a47ea0188ef898",
           "label": "BCH/CHF",
           "variable": "open",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "6beb0e37c0b169983849633ec4be835fa3c900c66d375ef1b2d2c134a9295ea7",
+          "label": "ONDOUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64678,6 +65078,38 @@
           "mask": 1
         },
         {
+          "id": "6f8e87680ddd96cbb86a11aed3b75a5380fa6515159528bc998a2fc5f6009e4e",
+          "label": "PEPEUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "6fc84e0bce4a62a7637e5901b7e6e5fb17da24186f5e75ad6b2c8c38758b60a1",
+          "label": "LINKUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "7049f57a54c32c81ac7977760939de51cc2f686c6b03d8f28af05c9d7d3498eb",
+          "label": "SHIBUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "71aced72e71afe47c5d275976dfd249467a12f3c6a69e0d3e4c8a66b225367d1",
+          "label": "RENDERUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "720ad895d2346597b535c7b79875152c6e96689e6c6e796d7000e384c8293f9a",
           "label": "SUSHI/USD",
           "variable": "trade_count",
@@ -64694,10 +65126,82 @@
           "mask": 1
         },
         {
+          "id": "72a0c7882a07bec1cfcda45f2c877d1cb52630e505bc43ad6c11726efa7229c2",
+          "label": "AAVEUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "72ddcf221107e94db70930a192e371ee7904255c0f2f1fc6acd48a23458ecea2",
+          "label": "CRVUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "73284ccda77002e0171240044791a39bf68d9e35a267d825cc26068c95d8658c",
+          "label": "WIFUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "7425de70edcfc86bb3e42fc83efd8465ceffe4338233bc40df453887127e094e",
+          "label": "UNIUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "756486db713388db559319873ef5ca95fbe18bb192c000806031310fe0ca33b9",
+          "label": "USDTUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "77a9f71bed4e2d1d38df4282c66131bbeb3e4c9bedfbde41835482d6be92cd9b",
+          "label": "AVAXUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "78cad1a3bcb27be94246764e30a90dc508937bda7c402639e8668759fabea658",
           "label": "CRV/USD",
           "variable": "trade_count",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "7c97309a7d6951fcf2c3e0e9c35b23ce5d7c35947e2e4b7bb2d8cbcae4f3a3ea",
+          "label": "ARBUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "7e0e510904bec807f88ba6d3396d3a2b1030204889dc6a7119f209685025578f",
+          "label": "GRTUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "812e51fc96684fbdb57a86b06fa53d35562354efb0bc11db746d8f3cc976cc68",
+          "label": "FILUSD",
+          "variable": "high",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64742,11 +65246,43 @@
           "mask": 1
         },
         {
+          "id": "85ce38be14af40dd4c429fd2e81de764f606539f93990319b5fe5f24d5532ee5",
+          "label": "BONKUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "85ea5d5945ef73cd31ce7c94a461b8dda613ce343baff938d8c87823e76f79e7",
           "label": "LTC/USD",
           "variable": "open",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "879412691e8cae0afafb0b4ad05e3fe017e12516bc5ea0c652f6f4fa8b4107b5",
+          "label": "RENDERUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "87be49d79352a4a3091fdbdab88647eb18f50aa668bf3741f9de900e6be80175",
+          "label": "UNIUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "888901a9f8436acfeb2dd1ee6a1e0c1206913145b4b137c3704d482138c5c8f5",
+          "label": "AVAXUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64766,11 +65302,67 @@
           "mask": 1
         },
         {
+          "id": "8fe6b9bdd27bf9aa39f552b538a56f670ef6ee9052650cbd1e73cfd4e7d4f4ef",
+          "label": "WIFUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "9148bc37354e8fdbc8d009e2c00eaea80e6d397d081cdac6b796ed34849a686b",
+          "label": "XDGUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "91905f23b2092e6befd3202f951a67b8c4b5b6403886db80d5b589c62edf01ea",
+          "label": "GRTUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "91bce38bbe07870e5a1c940c24d1e52488bdfeb1c4d2b4608fdff38916642bd9",
           "label": "LTC/USD",
           "variable": "close",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "91d7a9f1c6608f41f662a554cd6bce98bdd7fd8e276383c28827f4a63c9806dc",
+          "label": "BCHUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "937a8412953a22d8f0904a3c4158130523548c82f0cd6386f8c47e4b72c706b1",
+          "label": "BCHUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "93f699e8d5d431e407fc7355cb7f40f5909e8ad5d20f1f60e10aecdc08deb929",
+          "label": "XRPUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "941f3cee5cc7fd654e64b904b66fbb9f39b98a667ec1d5b19f231a06f74b9313",
+          "label": "XRPUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64782,11 +65374,35 @@
           "mask": 1
         },
         {
+          "id": "98173708f3703557548a01821d9edc5637b9640cdeaa8217ccddf33dcacc4053",
+          "label": "CRVUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "9878e4c84dccc677368d673f78d0370bf1d61f11ffc4f582e9a2f3aa097a8dd3",
+          "label": "LTCUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "9974624aeed60c0865dff1b4097c5cc64116504c1f8b16abfc1f2b513517e56d",
           "label": "BCH/CHF",
           "variable": "close",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "99ba3831be6ef9d4d9bfdaf8038c62cff2a9a3ad175c13d66472a833b324cdea",
+          "label": "ARBUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64802,6 +65418,14 @@
           "label": "USDC/USD",
           "variable": "volume",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "9de9c7bd6684c104768e8cdac9048ac41c35e288fe94ea10465a38382fc63170",
+          "label": "SOLUSD",
+          "variable": "low",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64838,6 +65462,14 @@
           "mask": 1
         },
         {
+          "id": "a66bb8952d752e44427cba8f27ed3f026539904a4b893aa1048fe1507d537fa2",
+          "label": "LTCUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "a883e692f15617c31570058ce28eca3ffc766adcc7cce0ed4d1aff8e258b336a",
           "label": "UNI/USD",
           "variable": "close",
@@ -64870,10 +65502,58 @@
           "mask": 1
         },
         {
+          "id": "ad025fb56abc313a5f5f20962d974d5291595f7f9cfa7b44db717cb5df1719f4",
+          "label": "WIFUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "b0c682771454678a8353ef463484a00599fe94b4a14e6a818b07a058ff3183cb",
+          "label": "SHIBUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "b32c8963e02a6767a537862173d3b6f3b40d4d094ceb4f655130e399af72ba00",
           "label": "AVAX/USD",
           "variable": "volume",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "b40375973cae8dc6de9dc5faf3a07dc08013984376c4f7564a0d7e8eeeaab6a3",
+          "label": "LDOUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "b44b6fdf124d3b4c6bfc97233d38f66424fc852de77b24fc4b70e30067c4cee6",
+          "label": "POLUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "b526ef7ed7350fa4368705952c34261eb8acd8af995412dbde4f37efa43f2193",
+          "label": "XBTUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "b64e287f0b3cea52a9de70150148406031d9c34692070830f3cdf4ad3d8b2978",
+          "label": "AAVEUSD",
+          "variable": "open",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -64894,11 +65574,27 @@
           "mask": 1
         },
         {
+          "id": "bc49d3a690f7b5fea7aef5b764eb50c1fbe97721a31d4b29953a0a0fba27c514",
+          "label": "AAVEUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "bc8126289571f20b09fb892f080d56b4613c4b1d19247902767b6bd9bcee9518",
           "label": "BCH/GBP",
           "variable": "high",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "bca6760daa631af8e10a2996637943673ff2e3311b42e92dade208b61c831b9b",
+          "label": "UNIUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64918,11 +65614,27 @@
           "mask": 1
         },
         {
+          "id": "c0cbd646c8c9efd31e6fceabc5ba104edc7daa2f47df98e06960f4eb88b808f6",
+          "label": "AVAXUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "c21e4c6829fe1efe9901a7f9ba929695064e0b26a131d41045b97b12bfd439cb",
           "label": "LTC/CHF",
           "variable": "high",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "c31af12c9acb48d56038e4531a2816e4e7e9387334c53ebf52a5fa4111d0ad0c",
+          "label": "USDTUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -64982,6 +65694,22 @@
           "mask": 1
         },
         {
+          "id": "cf0a19882d7c46846528f4565bb98606477f47db9b449aba088e558ec91290de",
+          "label": "BONKUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "d0251c2dd455b16beb831e052980f9ad654789fd99f39f36caab5665bad8e980",
+          "label": "BONKUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "d0473f2d672fcd12c4cea49e6cadd9919dff25421b68b28db81f636e279eeeec",
           "label": "BCH/USD",
           "variable": "open",
@@ -64990,11 +65718,35 @@
           "mask": 1
         },
         {
+          "id": "d05b05056e357c6e39ea8a5953b36ab8021a5c4e3568dc4b6c9d2bcdfa5ef3df",
+          "label": "XDGUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "d0dd4004dc1df98148c942b770dd16356f9a5ff04d91d771953aeb9e7b88112d",
+          "label": "LINKUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "d1cee15065c127a16ccee5955f65ac198c7f9ba0c5a705fa15cb1f29fccdfafb",
           "label": "BCH/GBP",
           "variable": "open",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "d2b9c542e70aba145b93390bf5e0f9d88b9960db5a6e530dd5a5fcbc6473037a",
+          "label": "RENDERUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -65018,6 +65770,62 @@
           "label": "BTC/USD",
           "variable": "trade_count",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "d4f3e75e954dbfac2e30c0bfe987c65764a7ee509f86dcb32eb88bf6c24c96b5",
+          "label": "PAXGUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "d52d0e58fdb865f1865dc64d09aef32b32e572eb202ee4875fafccd0ec3e525d",
+          "label": "USDTUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "d67263288341d7cb4e288c6de937e8e87642da226f98ec84e27eb4b374936a52",
+          "label": "PAXGUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "d686c16de253db747cd9c44d059a891e76c527974b05ee899d97aa5e7301e42c",
+          "label": "BCHUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "d93e6a0e8870db8fafe4274ded234b6ab81dbfb3aa23df8be1a85dfd183e5f86",
+          "label": "ETHUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "da0ef6cfd0ee5d675c953c6ac7c6494c5418d6d0c53a7732c0112aae8ed6987d",
+          "label": "ARBUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "dc214edc36066b82a160d13d8836803d7a225ced8da3b75ef137524bbf3f9a96",
+          "label": "XBTUSD",
+          "variable": "open",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -65054,6 +65862,14 @@
           "mask": 1
         },
         {
+          "id": "e0e56c74e0c19757b564b69700d2a303ff826fd5c5d6ee09f6c4dc3e5ef207ee",
+          "label": "BATUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "e4e2c8211a857314ca0e06d8ef97676b14d90ffc15ea359cc281ada22fbf22f3",
           "label": "XLM/EUR",
           "variable": "low",
@@ -65062,11 +65878,27 @@
           "mask": 1
         },
         {
+          "id": "e76c8278a1423410ee7179fb9da6af9e9b8eaf1e375b671f560aa2ebabc3b169",
+          "label": "FILUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "e794499ab533e4884b75f8dfe335a2306a88089c4b2430ae012f398ac93a554f",
           "label": "LTC/CHF",
           "variable": "close",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 1
+        },
+        {
+          "id": "e7f2b2d15fc16e9f3c3420bb153131dbdf89bd0920595d572ee1ad8062909074",
+          "label": "USDCUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 1
         },
         {
@@ -65086,6 +65918,46 @@
           "mask": 1
         },
         {
+          "id": "ee279260bcbdd974af45bc831a2a80c8a0057eab4a12fe7ff72318f9ea3fe5c8",
+          "label": "UNIUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "efb2307ca2f0716f6f0f365c3b611b566074784ed65f7c41841224aca9b06951",
+          "label": "XBTUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "f06184d9c1556f4b19073e4fc825cb2b3f7c8d05a9ade729491f0ed6eff6d2a8",
+          "label": "LDOUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "f269e8d9556f067441582beb26971781b2216460f988d362ee57124daf1bfba7",
+          "label": "USDCUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "f2920b800e7ba0643a1a0e3e5355504a158ae99b0258996f13f305f933048c04",
+          "label": "AAVEUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "f30a88747ede0f87a788cbc94fe1513de964c761809a2fe65e1df3e6cf02df57",
           "label": "UNI/USD",
           "variable": "open",
@@ -65102,6 +65974,30 @@
           "mask": 1
         },
         {
+          "id": "f5ca7fcfabcf2099f535dbda38455f697f06ae63b833de3e14b2eccd22a4b712",
+          "label": "LDOUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "f662e9d3bf49f0cb57a5a62086035f74015e32a05893dca9dbf740147bf4a49b",
+          "label": "ADAUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "f663914d055f88ea01923356ef83098dd315228f57dcbf5ea17a3b3008110ab5",
+          "label": "ONDOUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "f66521e460cc61a9292a9a4e0d39ebf481b9d04707b64af7a54c1ea982ebceeb",
           "label": "TRX/USD",
           "variable": "open",
@@ -65114,6 +66010,30 @@
           "label": "YFI/USD",
           "variable": "trade_count",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "fa16c6df80d237404774ea7a4e7455c0ff9c8c5aac5efe376d84b9da065d3cb6",
+          "label": "ARBUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "fb622b3c8f6cf60cfc1c65a5c21cc7d61961801e29b23b365e9fa687db9394c4",
+          "label": "CRVUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
+          "id": "fb6ec4ea3729f50616593a3562ad0bd84a6780f6443d1eafe1fa142e831fe041",
+          "label": "SHIBUSD",
+          "variable": "low",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 1
         },
@@ -65142,12 +66062,116 @@
           "mask": 1
         },
         {
+          "id": "ff00ccf7d1d4baef47e495f23b7c8a4407bbb2bbb301d74f15aaf7437423291c",
+          "label": "DOTUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 1
+        },
+        {
           "id": "ff2844de6e9e2a07c2828bcd181b76865f145642fd780446c5b223dc600b41b2",
           "label": "AAVE/USD",
           "variable": "volume",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 1
+        },
+        {
+          "id": "0529481b7dc4dcc05d236d39474870116ae8ef05cbdad93f4ece27481e60ee65",
+          "label": "SUSHIUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "0bb7c7e490af8871d414fd33849b5eef8dc5ff4a694f2ced61605aa5f88d9c82",
+          "label": "SUSHIUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "292401b77a0af3363dff6ca4a169cc1dc42a8d1b00a559a77018396bdf805682",
+          "label": "XTZUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "2af79fe822368e2964c9934a5d287cdbfe430c0696a4b09e3460c726977f9e07",
+          "label": "SUSHIUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "3e530144f6034619e5aa47206e7f634411b74586db557604d79db343d6eff29e",
+          "label": "YFIUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "548a136f3397411a53bb01530b8f1a3054a90e93fdb01fb8e7d0f0e112873a38",
+          "label": "YFIUSD",
+          "variable": "open",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "8c8da66ba97950624597f370116a8789f331f9c6f7b5c8edee090cfc55fd5b17",
+          "label": "XTZUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "91a8a6b0f750564d482726622ccdce8a7d668f0f5438d30d1a1396deb3e9c9f9",
+          "label": "YFIUSD",
+          "variable": "low",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "beb06a0c36974bdf22365351c0fc291743b3c21d09eab86ebb7ff289bf578335",
+          "label": "SUSHIUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "f4fc59148433e312e080c21a518000c7b20375ca98a7d7e95d231c0e0848c873",
+          "label": "XTZUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "f9db15632e207bee7751220f55e10baba25bf717b1e70cec0414dba7459d278b",
+          "label": "XTZUSD",
+          "variable": "high",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
+        },
+        {
+          "id": "fb3695017f178348a027327be45924cd5827bb31d30f0cfeae1d5585360e8ed0",
+          "label": "YFIUSD",
+          "variable": "close",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 5
         },
         {
           "id": "21016f61bcaba8fb3d9ed1c0a7e775fdc58d643ed04b123cf4a41af7e1656333",
@@ -65210,6 +66234,14 @@
           "label": "ETH/USDT",
           "variable": "vwap",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "05a115a57a8ac414da2b5ca8b2590596e27328773d461074cb02310a6dcdb517",
+          "label": "PAXGUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -65286,6 +66318,14 @@
           "mask": 9
         },
         {
+          "id": "09e7068bfe7da6973689efb536fd62a2fdb8a2991a785fcf7a4833ab7d22b57e",
+          "label": "LINKUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "09fb2de8bb1e7cc7c88663cafe678f5d00c2a7846bb52ed8f21a04933ec10e2d",
           "label": "SKY/USD",
           "variable": "high",
@@ -65322,6 +66362,30 @@
           "label": "RENDER/USD",
           "variable": "close",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "0cf259844141221e75ceae97cc247540189d61914b739a860d9a105c6a558a84",
+          "label": "XBTUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "0d0aae42b29c0bd38179189e90fc1fa22c6724bc412f8029414045b7cdf7c062",
+          "label": "SOLUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "0f61faa4c8270b7de2d766f782fc7936d3b34098bbf95309bd0627e65aee91e8",
+          "label": "AVAXUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -65414,6 +66478,14 @@
           "mask": 9
         },
         {
+          "id": "1689ade15a965b8fb51e4255b1f6fd804e1e1eeed6f2af303cbec346d95972ce",
+          "label": "DOTUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "1696940f2f1ba2e24c1648cea7784276a574dc596c2338c9ca9e5c26b2258c9b",
           "label": "YFI/USD",
           "variable": "low",
@@ -65427,6 +66499,14 @@
           "variable": "volume",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 9
+        },
+        {
+          "id": "16c306645ed14991c9888b4d2024c608254676be612cfe2763137677e2796ed8",
+          "label": "CRVUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 9
         },
         {
@@ -65458,6 +66538,14 @@
           "label": "ETH/USD",
           "variable": "open",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "18a27b5887ef27f763d041e30e353671d695c16c4ed8119e0bf83f9517d5d855",
+          "label": "RENDERUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -65514,6 +66602,14 @@
           "label": "DOT/USDC",
           "variable": "trade_count",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "1c6edfeeed287143f1674840e57978f574c308e55ea60bab20839f8b830332b5",
+          "label": "BCHUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -65658,6 +66754,14 @@
           "label": "DOT/USDC",
           "variable": "volume",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "2223289d30a2a6fd8e29fa6fb1908205a5f8556b6e452f7bf9858ca732900329",
+          "label": "PAXGUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -65910,6 +67014,14 @@
           "mask": 9
         },
         {
+          "id": "323fd72382c631e404120b04ddddf06bc092d0e0c469bbf120663a172bc04f8c",
+          "label": "AVAXUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "328f7b5343801cd44457d9f03e57c9f0458637c5a5469e2c127e24c59fb50d8e",
           "label": "UNI/USD",
           "variable": "close",
@@ -65922,6 +67034,14 @@
           "label": "DOGE/USD",
           "variable": "high",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "32f121a84b550f1b71763a6cdd19a6e15ab18dd52c75482f3691edb4aa1decb3",
+          "label": "LDOUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -65974,6 +67094,14 @@
           "mask": 9
         },
         {
+          "id": "37c9544a2a05b065ab52b7bb3b225b2e60a9ee6cfe25df437a8a209d69fa9d8d",
+          "label": "LTCUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "383fdbe64ed0317e95d91ef367ec6ead2ba6a813a25befb337bd9e2e70223bac",
           "label": "BTC/USD",
           "variable": "open",
@@ -66018,6 +67146,14 @@
           "label": "ETH/USDT",
           "variable": "high",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "3efb0004d85bdda20d272bd470a574de8ad59852ef0360d3d5d0a8577f670947",
+          "label": "GRTUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -66134,10 +67270,34 @@
           "mask": 9
         },
         {
+          "id": "46978f6f3312bf58597f88f1b3063e37c6dd824d71641c9388f6c18854922c08",
+          "label": "BONKUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "46ff2b714b9bb699bcc482578c7ac16688dd0a0c157ca25df106152b86235442",
+          "label": "SHIBUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "471628a8fb8d629aaca271c193ac42bdeefb4f8344609835f5e913a78b83196c",
           "label": "BCH/USD",
           "variable": "close",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "479b22fadc10fb3f326c5119469bcaea4713eb7078ea0eacfe43e049328eea10",
+          "label": "XDGUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -66222,10 +67382,50 @@
           "mask": 9
         },
         {
+          "id": "51f813e501cd8e00556d9fd1c36672001f10eb9efcf2c9f493689bc42999700d",
+          "label": "SOLUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "51fbb82a21191cd8b68fcdcd85f1e38b6583c34ca7dac442430e6e9a9adea09d",
+          "label": "ARBUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "52212d3cf957c3cbd9da98c93c54cef2546eef4d7f414d23ba8666cd2862dce7",
+          "label": "SHIBUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "52e2f76af28b9bebe883472a1d31eade31ac35935472ce8195c5abe74b27e7bf",
           "label": "YFI/USDC",
           "variable": "close",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "532b2d84fa1f10d3bfdf8da5345a73217bf7f914077ed6918ece6d6066ba9e1a",
+          "label": "ETHUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "5349a56852c3cf583b555e6c8284221327c378ff55916476a1ac8a2c76d34504",
+          "label": "LINKUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -66446,6 +67646,14 @@
           "mask": 9
         },
         {
+          "id": "6030441451810d8f7279dbea478562523540e8ab322f01b12a1af50a7f1be12d",
+          "label": "ARBUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "607edf16880d4b1e1951b4b2976eab6e4e52fd8093433ccdc050b1cad92c1d0c",
           "label": "ARB/USD",
           "variable": "vwap",
@@ -66542,6 +67750,14 @@
           "mask": 9
         },
         {
+          "id": "672b05ac8ef34c37da83eecd6654fbf8fbde20d5b273dec9c6da80daca2ebf98",
+          "label": "BONKUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "674cd7db7df1a76db893f01cf85b0c861f5fafbee638b265aeb5fcb6b9a7ef4e",
           "label": "ETH/USDC",
           "variable": "volume",
@@ -66562,6 +67778,14 @@
           "label": "LTC/BTC",
           "variable": "close",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "679ede138d2aee27e4fefc84b65df7a9d4efbfa6e199bb2a1b5597a8164c7459",
+          "label": "WIFUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -66902,10 +68126,26 @@
           "mask": 9
         },
         {
+          "id": "7ae33294e094923fb760765819473d0db30f8c3770b505aef883dc0f5ebbe9a5",
+          "label": "USDCUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "7ae9056b1a5697bbe3a6eae7cf9b9a801ae6a00ae642ad1ea8a7e6abc24e6843",
           "label": "SOL/USDT",
           "variable": "open",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "7c29a843326a3306b7cb04125e09a49c421f81bb8f660b44a2222990bf390616",
+          "label": "DOTUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -66923,6 +68163,14 @@
           "variable": "low",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 9
+        },
+        {
+          "id": "7dec19d3349dc79dccccbbd94e93c73d7ede53fac5c89dc8fc29ed4e1bc37912",
+          "label": "WIFUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 9
         },
         {
@@ -66982,6 +68230,14 @@
           "mask": 9
         },
         {
+          "id": "8495a48585c5077eda01c2c92519c10110f1da475b48788b4e61dac9ca4c9282",
+          "label": "USDTUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "84a87f43b5eba317c541059ac8db33dbec860f8fefdc25c73246d73a1c08b4e2",
           "label": "AVAX/USDT",
           "variable": "high",
@@ -67010,6 +68266,14 @@
           "label": "ONDO/USD",
           "variable": "low",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "86ef5b60d08a53eb1d7ebf734ec8b860a860c2f8395a0c11ca932901e9eb8b87",
+          "label": "XBTUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -67074,6 +68338,14 @@
           "label": "XTZ/USDC",
           "variable": "close",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "8acd1105443586025dba3cfb9b7efaae268c236a23568f6ece0bbe734e5d06f7",
+          "label": "XDGUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -67230,6 +68502,14 @@
           "mask": 9
         },
         {
+          "id": "91f4eb4ce460ee8c4ae4afbb11c368eaf98df972e473d37dc2851000ad3a9e77",
+          "label": "USDCUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "92765462b83b1f1a41f8bbb85ff087cd3bae5929471b3f05891dda08f8c6a2c4",
           "label": "DOT/USD",
           "variable": "vwap",
@@ -67302,6 +68582,14 @@
           "mask": 9
         },
         {
+          "id": "967e413d097fda8abd4a7986c4e04101f6181ce7fdb7a15c9b5333955e79dd74",
+          "label": "LTCUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "96c57c315a9f5946a46cb5377cb8e68074799bced16b6ad98fd6d4dae4ddf600",
           "label": "PAXG/USD",
           "variable": "open",
@@ -67326,10 +68614,26 @@
           "mask": 9
         },
         {
+          "id": "973e308b1b72798af721fb7806aacd578c2fac552658983d062f7230a7538158",
+          "label": "FILUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "9753b69a0ae9e7e464c6b318911bbf98156ba6c6fb70fc9693d568dd0b26b4e8",
           "label": "LDO/USD",
           "variable": "open",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "9778b7cfeef5f3b50b7ace39aac387777cd9e3286b439a3dfd23c4894dddd007",
+          "label": "UNIUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -67382,6 +68686,14 @@
           "mask": 9
         },
         {
+          "id": "99dea56d1d9b3470389386d1573c70ef635217a5e9c8d685c566accac7846a0e",
+          "label": "GRTUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "9a925d52c4afaeb0e7a46cb80e3f5d84e40b175b71f03b0ac34a1d91086f8700",
           "label": "BCH/USDT",
           "variable": "open",
@@ -67422,6 +68734,14 @@
           "mask": 9
         },
         {
+          "id": "9de61cf5f8ed81444647f0ad3664d4b1a2dd14c4e4458fb4316c17d0d90037d7",
+          "label": "LDOUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "9e11681aaeae1afeb79a7b042ddd74656cd053a4501806fee17296fceb2163a3",
           "label": "SHIB/USD",
           "variable": "vwap",
@@ -67434,6 +68754,14 @@
           "label": "BCH/BTC",
           "variable": "low",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "9fb690171bfd03be3923747081cee6a38546c2fb70c6deca30a57f17111750f7",
+          "label": "USDTUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -67662,6 +68990,14 @@
           "mask": 9
         },
         {
+          "id": "acf363a969e9959ae91adb3291b64a8417f8bf9ffcac678fb30b52755d9f22ba",
+          "label": "UNIUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "adf794ae355b30bed7fea09122facfaede1e12beb1d732a8fc6c4492b1c040e5",
           "label": "ETH/USDT",
           "variable": "open",
@@ -67758,6 +69094,14 @@
           "mask": 9
         },
         {
+          "id": "b2ce8043bfab87e65c43ee277891247b98f3e18a9bafe43af45846bd13d40396",
+          "label": "BATUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "b39f5116dbba13a9fd7dc59287e345a73781d189431f794551d5d8b7aa970945",
           "label": "ETH/GBP",
           "variable": "high",
@@ -67811,6 +69155,14 @@
           "variable": "high",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 9
+        },
+        {
+          "id": "b623ff24d088f76411496fb432c2f237da83fc74a7ebbf8752b5c593630fd915",
+          "label": "ETHUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 9
         },
         {
@@ -67910,6 +69262,14 @@
           "mask": 9
         },
         {
+          "id": "bc335fea5f0fba1e833b63371b942d2976071e0e81fd5326aff7558f437610f1",
+          "label": "POLUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "be65ab6819af12fdd9fbe2b8b7c282e97674443a4969457dcc240137108f968b",
           "label": "BTC/USDC",
           "variable": "low",
@@ -67923,6 +69283,14 @@
           "variable": "low",
           "source": "Dukascopy bank CSV",
           "native_seconds": 60.0,
+          "mask": 9
+        },
+        {
+          "id": "beae00e9aac7e52f2e443157414036df5dd35c1e869ea25bc8279c7e847f8520",
+          "label": "ONDOUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
           "mask": 9
         },
         {
@@ -68038,6 +69406,14 @@
           "mask": 9
         },
         {
+          "id": "c437431bca9d6ae9ef4d384aa9969061136078c454cdc555186e586cc4bce716",
+          "label": "AAVEUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "c4ad03767f29ac9085a8adc33bdde1e9c4bf6b561d5bc3ad9292f7ee0883ae37",
           "label": "DOT/USDC",
           "variable": "low",
@@ -68126,10 +69502,26 @@
           "mask": 9
         },
         {
+          "id": "c9a21702fc3c86e3b1b0cc4e853a37085a7bce9febaa57b2f22d0da5fb0830b9",
+          "label": "PEPEUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "c9b809e97b08c2e5e510331a6050e2ae711761f0a284b27773135de8238e38a5",
           "label": "LTC/USDC",
           "variable": "low",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "caed91ccb3686cd7dd2a37c2e77ed95abbe1eb8da090f12f377815f6fd8a1b96",
+          "label": "BATUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -68158,10 +69550,26 @@
           "mask": 9
         },
         {
+          "id": "cb782f2af2847644b1608be5d7735aa871271f216dc20fc0d12ec2d431f28a12",
+          "label": "ONDOUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "cb96a0b2921e6ddfd6f2e14439b57ee88f576a1e3d9e06a84a97723bc8336c1c",
           "label": "SHIB/USDT",
           "variable": "open",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "cc87426e6f035ce0cb8d20d0d0fd2af7575b59b75a81b945fabe93f0457deba8",
+          "label": "XRPUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -68194,6 +69602,14 @@
           "label": "SUSHI/USDC",
           "variable": "high",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "ce131cfb1a0c581a1d181bfcd49b93b010e34bf1ade1791ccf9b1d2f522c2d18",
+          "label": "ADAUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -68718,6 +70134,14 @@
           "mask": 9
         },
         {
+          "id": "ee3a7764f752ad0516a9b15f5a788fcb07800a9e91fef02f9eab7f6eb6eeca2e",
+          "label": "BCHUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "ee9562a4292f81dbd159b7dc260b302eb0a0d08c4e2d0f0f101f4a5579343174",
           "label": "CRV/USDC",
           "variable": "vwap",
@@ -68742,6 +70166,14 @@
           "mask": 9
         },
         {
+          "id": "ef4ea7a1cbc3f1039e317f2acd77cb8f61f44530ba5c07ba4bdcd71ab778b279",
+          "label": "POLUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "efa12356d08e46093c6e77cbe857585b2ddd3f97e38612f898927421eb56c97f",
           "label": "AVAX/USDT",
           "variable": "open",
@@ -68762,6 +70194,14 @@
           "label": "AVAX/USD",
           "variable": "vwap",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "f091b892c95a0f870a047c422944cb5702d1b2296b6f13baccc8aa2a5bea9b5e",
+          "label": "FILUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -68794,6 +70234,14 @@
           "label": "LINK/USD",
           "variable": "low",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "f49d76c563016be34d557c5177cc94fe919a3cd251fa8fd955b7f35bb210eacd",
+          "label": "AAVEUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -68850,6 +70298,22 @@
           "label": "POL/USD",
           "variable": "open",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "f6e1b16a2211ce8df38a7d896da0d457ec33d71ec9a46fa255e18648fcad9d21",
+          "label": "RENDERUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "f6e5acaa76377141960b9517ed1a1fe4afe12e75e725968e78a92815eb3d05f7",
+          "label": "XRPUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -68998,10 +70462,34 @@
           "mask": 9
         },
         {
+          "id": "fe26d35386898eaee492494926d3de7aeaf7c2cbffa9b20c2c62b6f76e0c959b",
+          "label": "ADAUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
           "id": "ff85cdef1c026462961e87be6a2ee048ad4d927b4529f71032362e3adc322e6d",
           "label": "USDC/USD",
           "variable": "open",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "ff9cfd9735a903b58395d56b4a36ce07116cb4776c32849abc9a39ac7b955681",
+          "label": "CRVUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 9
+        },
+        {
+          "id": "fff3d00b7df9c945e9cc93c22a95a350f1775186e18cd3d449c8e2a2b9f3e68d",
+          "label": "PEPEUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 9
         },
@@ -71382,6 +72870,14 @@
           "mask": 10
         },
         {
+          "id": "00a30a8fa807a7cb9d703171e2cab07895067d0950019cfac5add6259d28a0a5",
+          "label": "YFIUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 13
+        },
+        {
           "id": "00bd80abbc6c9a18982e1b543a6ca4b58566cdfed3cd67026e75f4003fba7391",
           "label": "POL/USD",
           "variable": "vwap",
@@ -71846,6 +73342,14 @@
           "mask": 13
         },
         {
+          "id": "4ed061196971f7d0ef344a51d2fd6739e3ccbd61946d614dae921eee3c039fbb",
+          "label": "SUSHIUSD",
+          "variable": "trades",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 13
+        },
+        {
           "id": "5090d849a6c93f8bd44abbe1e25e802f25674f3b6e58e4e0570af9cecaef5120",
           "label": "PEPE/USD",
           "variable": "trade_count",
@@ -71882,6 +73386,14 @@
           "label": "BONK/USD",
           "variable": "open",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 13
+        },
+        {
+          "id": "5a1d50b034bd08648e3d3b91b09052dbe3e6f7f741ddede40ca2072ba9b85d40",
+          "label": "XTZUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 13
         },
@@ -72062,6 +73574,14 @@
           "mask": 13
         },
         {
+          "id": "74fd181b932bf110efa7038b5b02937cd98ba462544a262904f4ef3fcbb65004",
+          "label": "SUSHIUSD",
+          "variable": "volume",
+          "source": "Kraken",
+          "native_seconds": 900.0,
+          "mask": 13
+        },
+        {
           "id": "767b512fea54d6ae2818fb5a29d3124b56522bff6280f18d5ba01b4061d4a67d",
           "label": "TRUMP/USD",
           "variable": "high",
@@ -72202,6 +73722,14 @@
           "label": "HYPE/USD",
           "variable": "low",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 13
+        },
+        {
+          "id": "9976a783e7d6f51dc6ea816be5626d998885554deb3c71121515168e74aa201d",
+          "label": "YFIUSD",
+          "variable": "volume",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 13
         },
@@ -72682,6 +74210,14 @@
           "label": "LTC/USDT",
           "variable": "vwap",
           "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 13
+        },
+        {
+          "id": "fc25c26d1e383950fc64cd695364818eea3829291c8aee2882a740132432969a",
+          "label": "XTZUSD",
+          "variable": "trades",
+          "source": "Kraken",
           "native_seconds": 900.0,
           "mask": 13
         },

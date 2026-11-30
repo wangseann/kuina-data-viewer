@@ -1,5 +1,5 @@
 {
-  "assessment_utc": "2026-11-30T11:10:32.305876+00:00",
+  "assessment_utc": "2026-11-30T15:05:46.084161+00:00",
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
   "requirements": {
     "max_native_seconds": 900,
@@ -119,20 +119,24 @@
     {
       "confirmed_series": 90,
       "confirmed_units": 18,
-      "excluded_measured": 1069,
+      "excluded_measured": 1261,
       "excluded_missing_evidence": 2,
-      "excluded_series": 1071,
+      "excluded_series": 1263,
       "failure_masks": [
         {
-          "count": 117,
+          "count": 233,
           "mask": 1
+        },
+        {
+          "count": 12,
+          "mask": 5
         },
         {
           "count": 2,
           "mask": 8
         },
         {
-          "count": 480,
+          "count": 538,
           "mask": 9
         },
         {
@@ -140,7 +144,7 @@
           "mask": 10
         },
         {
-          "count": 165,
+          "count": 171,
           "mask": 13
         },
         {
@@ -151,7 +155,7 @@
       "id": "crypto",
       "issues": [
         {
-          "count": 2,
+          "count": 66,
           "id": "availability_unverified"
         },
         {
@@ -171,7 +175,11 @@
           "id": "completeness_unverified"
         },
         {
-          "count": 365,
+          "count": 64,
+          "id": "context_gaps"
+        },
+        {
+          "count": 493,
           "id": "hourly_gaps"
         },
         {
@@ -179,7 +187,7 @@
           "id": "invalid_values"
         },
         {
-          "count": 365,
+          "count": 493,
           "id": "long_gaps"
         },
         {
@@ -203,7 +211,7 @@
           "id": "series_type_unknown"
         },
         {
-          "count": 175,
+          "count": 193,
           "id": "short_history"
         }
       ],
