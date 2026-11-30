@@ -47,3 +47,9 @@ td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
 .detail-pane { max-height: 65dvh; overflow: auto; }
 .detail-pane img { display: block; width: 100%; height: auto; }
 #matrix-detail:has(input:checked) .plot-preview { width: max(100%, 7200px); }
+.sector-panel { margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px solid #d5e0e6; border-radius: .55rem; background: white; }
+.sector-panel h2 { font-size: 1.25rem; }
+.sector-key { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding: 0; margin: .8rem 0; list-style: none; }
+.sector-key li { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
+.sector-panel summary { cursor: pointer; color: #125879; }
+.sector-panel td p { max-width: 50ch; }

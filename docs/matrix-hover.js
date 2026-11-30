@@ -32,7 +32,7 @@ function hit(x, y) {
 
 async function start() {
   const hint = document.querySelector('#matrix-help');
-  const response = await fetch('assets/matrix-series-20261130.json');
+  const response = await fetch(document.querySelector('main').dataset.matrixIndex || 'assets/matrix-series-20261130.json');
   if (!response.ok) throw Error('Index unavailable');
   const names = await response.json();
   if (names.length !== count || !names.every(row => Array.isArray(row) && row.length === 3 &&
