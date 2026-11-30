@@ -100,14 +100,66 @@
     const decision = record.mask === 0 ? 'Eligible' : 'Excluded: ' + REASONS.filter(([bit]) => record.mask & bit).map(([,label]) => label).join('; ');
     return record.label + ' · ' + record.variable + '\n' + markets.detail(type,record.label) + '\nSource: ' + record.source + '\n' + interval + '\n' + decision;
   }
+  function projectedBindings(grids,index) {
+    const records=new Map(index.types.flatMap(type => type.series.map(record => [record.id,{type:type.id,record}])));
+    const seen=new Set();const changes=[];
+    for (const grid of grids) {
+      const {seriesMarket,seriesState}=grid.dataset;
+      if (!Object.hasOwn(markets.overviewGroups,seriesMarket) || !['eligible','excluded'].includes(seriesState)) throw Error('Invalid market grid');
+      for (const tile of grid.querySelectorAll('.square')) {
+        const saved=records.get(tile.dataset.seriesId);
+        if (!saved || seen.has(tile.dataset.seriesId)) throw Error('Unknown or duplicate projected square');
+        const {type,record}=saved;
+        if (tile.dataset.sourceType!==type || Number(tile.dataset.failureMask)!==record.mask ||
+            (seriesState==='eligible')!==(record.mask===0) || markets.groupFor(type,record.label)!==seriesMarket) throw Error('Projected square differs from audited identity');
+        seen.add(record.id);changes.push([tile,tooltip(record,type),type,record]);
+      }
+    }
+    if (seen.size!==records.size) throw Error('Projected view omitted named squares');
+    return changes;
+  }
+  function regroupOverview(document,changes) {
+    const status=document.getElementById('series-names-status');
+    const region=document.getElementById('market-series-view') || (document.title==='Kuina · Data overview' ? status?.parentElement : null);
+    if (!region || !region.replaceChildren) return;
+    const rows=new Map(Object.keys(markets.overviewGroups).map(key => [key,{eligible:[],excluded:[]}]));
+    for (const [tile,,type,record] of changes) {
+      tile.dataset.seriesId=record.id;tile.dataset.sourceType=type;tile.dataset.failureMask=String(record.mask);
+      rows.get(markets.groupFor(type,record.label))[record.mask===0?'eligible':'excluded'].push(tile);
+    }
+    const fragment=document.createDocumentFragment();
+    const heading=document.createElement('h2');heading.textContent='Time series by market exposure';fragment.append(heading);
+    const note=document.createElement('p');note.textContent='One square per identified numeric series. Green = eligible. Original failure colours are retained. Commodity-linked funds appear in Commodities, bond funds in Bonds, and company shares and equity funds in Stocks. Each square appears once. Counts describe displayed squares; exclusions are sampled. Hover for instrument type and original audit dataset.';fragment.append(note,status);
+    for (const [key,states] of rows) {
+      const good=states.eligible.length,bad=states.excluded.length;if (!good && !bad) continue;
+      const section=document.createElement('section');section.dataset.marketGroup=key;
+      const title=document.createElement('h3');title.textContent=markets.overviewGroups[key]+' · '+good.toLocaleString('en-US')+' eligible shown · '+bad.toLocaleString('en-US')+' excluded shown';section.append(title);
+      for (const state of ['eligible','excluded']) {
+        if (!states[state].length) continue;
+        const grid=document.createElement('div');grid.className='series-grid';grid.dataset.seriesMarket=key;grid.dataset.seriesState=state;
+        grid.setAttribute('role','group');grid.setAttribute('aria-label',states[state].length.toLocaleString('en-US')+' '+state+' squares shown');
+        for (const tile of states[state]) grid.append(tile);
+        section.append(grid);
+      }
+      fragment.append(section);
+    }
+    region.dataset.marketView='exposure';region.replaceChildren(fragment);
+  }
   async function apply(document, index, summary) {
     const quotas = await validate(index,summary);
     const page = document.getElementById('series-names-status')?.dataset;
     if (!page || page.countsSha256 !== index.counts_sha256 || page.auditUtc !== index.audit_utc || page.assessmentUtc !== index.assessment_utc) throw Error('Names differ from rendered page');
+    const grids=[...document.querySelectorAll('.series-grid')];
+    const projected=grids.some(grid => Boolean(grid.dataset.seriesMarket));
+    if (projected) {
+      const changes=projectedBindings(grids,index);
+      for (const [tile,label] of changes) {tile.setAttribute('title',label);tile.setAttribute('aria-label',label);}
+      return changes.length;
+    }
     const records = new Map(index.types.map(type => [type.id,type.series]));
     const seen = new Set();
     const changes = [];
-    for (const grid of document.querySelectorAll('.series-grid')) {
+    for (const grid of grids) {
       const {seriesType,seriesState} = grid.dataset;
       const key = seriesType + ':' + seriesState;
       if (!quotas.has(seriesType) || !['eligible','excluded'].includes(seriesState) || seen.has(key)) throw Error('Unexpected series grid');
@@ -118,7 +170,7 @@
       for (let i=0; i<tiles.length; i++) {
         const mask = seriesState === 'eligible' ? 0 : Number(tiles[i].dataset.failureMask);
         if (mask !== names[i].mask) throw Error('Grid failure differs from names');
-        changes.push([tiles[i],tooltip(names[i],seriesType)]);
+        changes.push([tiles[i],tooltip(names[i],seriesType),seriesType,names[i]]);
       }
     }
     for (const [id,masks] of quotas) {
@@ -129,6 +181,7 @@
       tile.setAttribute('title',label);
       tile.setAttribute('aria-label',label);
     }
+    regroupOverview(document,changes);
     return changes.length;
   }
   async function fetchJSON(fetcher, path, limit) {

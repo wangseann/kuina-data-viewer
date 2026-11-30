@@ -75,6 +75,12 @@ to paid access, a new provider or unbounded execution.
 
 The 30 November matrix dashboard request authorizes rendered relationship plots and short public summaries of their scores. Keep the numeric matrices, time series and private run records off the public site.
 
+The overview square sections group by economic market exposure: commodity-linked
+ETPs belong under Commodities, bond funds under Bonds, and company equities and
+equity funds under Stocks. Preserve each square's original audit identity and
+failure mask. Displayed excluded samples do not establish full market totals.
+The detailed audit retains its original source-category accounting.
+
 All series views use `docs/market-taxonomy.js` for display classification. Keep
 audited dataset type, instrument type, economic exposure and company sector
 distinct. A commodity-linked ETP or bond ETF remains a listed fund; mining-company

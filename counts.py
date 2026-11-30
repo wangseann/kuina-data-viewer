@@ -396,9 +396,20 @@ def render_series_blocks(data):
     coloured = data['schema'] == 4
     rows = {row['id']: row for row in data['types']}
     grids = []
-    for identifier, label in LABELS.items():
-        row = rows[identifier]
-        grids.append('<section><h3>'+html.escape(label)+f" · {row['confirmed_series']:,} eligible · {row['excluded_series']:,} excluded</h3>"+(eligible_grid(row['confirmed_series'],identifier)if coloured else waffle(row['confirmed_series']))+(failure_waffle(row['failure_masks'],identifier)if coloured else failed_waffle(row['excluded_series']))+'</section>')
+    projection = None
+    try:
+        from market_projection import render as render_market_projection
+    except ModuleNotFoundError as error:
+        if error.name != 'market_projection':
+            raise
+    else:
+        projection = render_market_projection(data,Path(__file__).parent/'docs')
+    if projection is not None:
+        grids.append(projection)
+    else:
+        for identifier, label in LABELS.items():
+            row = rows[identifier]
+            grids.append('<section><h3>'+html.escape(label)+f" · {row['confirmed_series']:,} eligible · {row['excluded_series']:,} excluded</h3>"+(eligible_grid(row['confirmed_series'],identifier)if coloured else waffle(row['confirmed_series']))+(failure_waffle(row['failure_masks'],identifier)if coloured else failed_waffle(row['excluded_series']))+'</section>')
     legend='<span class="legend-green">Green = eligible.</span> <span class="legend-red">Red = excluded, including missing mandatory evidence.</span>'
     if coloured:
         legend='<span class="legend-green">Green = eligible.</span> '+ ' '.join('<span style="color:'+colour+'">'+html.escape(label)+'.</span>'for label,colour in FAILURE_COLOURS.values())+' Several colours in one square mean that series failed several requirements.'
@@ -412,7 +423,8 @@ def render_series_blocks(data):
             f'data-assessment-utc="{html.escape(data["assessment_utc"],quote=True)}">'
             'Loading series names…</p>'
         )
-    return '<section class="panel"><h2>One square per identified numeric series</h2><p>'+legend+' No unverified series is included in the eligible total.</p><p>Dataset types describe instruments, not their economic exposure. Stocks / ETFs includes equity, bond and commodity-linked funds. Hover for instrument type, exposure and company sector; fund prices are distinct from underlying commodity or bond prices.</p>'+names_status+''.join(grids)+'</section>'
+    mode = 'exposure' if projection is not None else 'audit'
+    return '<section class="panel" id="market-series-view" data-market-view="'+mode+'"><h2>Time series by market exposure</h2><p>One square per identified numeric series. '+legend+' No unverified series is included in the eligible total.</p><p>Commodity-linked funds are grouped with Commodities; bond funds with Bonds; company shares and equity funds with Stocks. Instrument type and original audit dataset remain on hover. Each square appears once. Group counts describe displayed squares; excluded squares are sampled. Exact audit totals remain in the detailed audit.</p>'+names_status+''.join(grids)+'</section>'
 
 
 def render_audit_details(data):

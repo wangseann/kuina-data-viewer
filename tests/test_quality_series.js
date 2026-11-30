@@ -33,6 +33,28 @@ function fixture() {
   await quality.apply(fund.document,fund.index,fund.summary);
   assert.match(fund.tiles[0].attributes.title,/Commodity-linked ETP/);
   assert.match(fund.tiles[0].attributes.title,/Gold bullion/);
+  function projectedFixture() {
+    const d=fixture();
+    d.index.types[0].series[0].label='GLD';
+    d.grids[0].dataset={seriesMarket:'commodities',seriesState:'eligible'};
+    d.grids[1].dataset={seriesMarket:'equities',seriesState:'excluded'};
+    d.tiles.forEach((tile,i) => Object.assign(tile.dataset,{seriesId:d.index.types[0].series[i].id,sourceType:'stocks',failureMask:String(d.index.types[0].series[i].mask)}));
+    return d;
+  }
+  const projected=projectedFixture();
+  await quality.apply(projected.document,projected.index,projected.summary);
+  assert.match(projected.tiles[0].attributes.title,/Market group: Commodities/);
+  for (const edit of [
+    d => d.grids[0].dataset.seriesMarket='equities',
+    d => d.tiles[0].dataset.failureMask='8',
+    d => d.tiles[0].dataset.sourceType='commodities',
+    d => d.tiles[1].dataset.seriesId=d.tiles[0].dataset.seriesId,
+    d => d.grids.pop()
+  ]) {
+    const bad=projectedFixture();edit(bad);
+    await assert.rejects(() => quality.apply(bad.document,bad.index,bad.summary));
+    assert.deepEqual(bad.tiles.map(t=>t.attributes),[{},{}],'projected validation precedes labels');
+  }
   for (const mutate of [
     d => d.index.counts_sha256 = 'd'.repeat(64),
     d => d.index.assessment_utc = '2026-11-11T00:00:00+00:00',

@@ -601,176 +601,218 @@
 };
   const funds = {
   "BXSL": {
-    "kind": "Fund / investment vehicle",
-    "exposure": "Unclassified"
+    "kind": "Credit investment company (BDC)",
+    "exposure": "Private corporate loans",
+    "market": "bonds",
+    "reference": "https://www.bxsl.com/investor-services-faqs/"
   },
   "COPX": {
     "kind": "Equity ETF",
     "exposure": "Copper-mining companies",
-    "reference": "https://www.globalxetfs.com/funds/copx/"
+    "reference": "https://www.globalxetfs.com/funds/copx/",
+    "market": "equities"
   },
   "DBC": {
     "kind": "Commodity-linked ETP",
     "exposure": "Diversified commodity futures",
-    "reference": "https://www.invesco.com/us/en/financial-products/etfs/invesco-db-commodity-index-tracking-fund.html"
+    "reference": "https://www.invesco.com/us/en/financial-products/etfs/invesco-db-commodity-index-tracking-fund.html",
+    "market": "commodities"
   },
   "DNP": {
-    "kind": "Fund / investment vehicle",
-    "exposure": "Unclassified"
+    "kind": "Multi-asset closed-end fund",
+    "exposure": "Utilities equities and fixed income",
+    "market": "multi-asset",
+    "reference": "https://www.dpimc.com/assets/files/br/frequently-asked-questions-dnp-1.29.21.pdf"
   },
   "GDX": {
     "kind": "Equity ETF",
     "exposure": "Gold-mining companies",
-    "reference": "https://www.vaneck.com/us/en/investments/gold-miners-etf-gdx/overview"
+    "reference": "https://www.vaneck.com/us/en/investments/gold-miners-etf-gdx/overview",
+    "market": "equities"
   },
   "GLD": {
     "kind": "Commodity-linked ETP",
     "exposure": "Gold bullion",
-    "reference": "https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-shares-gld"
+    "reference": "https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-shares-gld",
+    "market": "commodities"
   },
   "GOF": {
-    "kind": "Fund / investment vehicle",
-    "exposure": "Unclassified"
+    "kind": "Multi-asset closed-end fund",
+    "exposure": "Debt and equity strategies",
+    "market": "multi-asset",
+    "reference": "https://portal.guggenheiminvestments.com/cef/fund/gof"
   },
   "IAU": {
     "kind": "Commodity-linked ETP",
     "exposure": "Gold bullion",
-    "reference": "https://www.ishares.com/us/products/etf-investments"
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "commodities"
   },
   "IWM": {
     "kind": "Equity ETF",
     "exposure": "US small-cap equities",
-    "reference": "https://www.ishares.com/us/products/etf-investments"
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "equities"
   },
   "NEA": {
-    "kind": "Fund / investment vehicle",
-    "exposure": "Unclassified"
+    "kind": "Bond / credit closed-end fund",
+    "exposure": "Municipal bonds",
+    "market": "bonds",
+    "reference": "https://www.nuveen.com/en-us/closed-end-funds/nea-nuveen-amt-free-quality-municipal-income-fund"
   },
   "PDBC": {
     "kind": "Commodity-linked ETP",
     "exposure": "Diversified commodity futures",
-    "reference": "https://www.invesco.com/us/en/financial-products/etfs/invesco-optimum-yield-diversified-commodity-strategy-no-k-1-etf.html"
+    "reference": "https://www.invesco.com/us/en/financial-products/etfs/invesco-optimum-yield-diversified-commodity-strategy-no-k-1-etf.html",
+    "market": "commodities"
   },
   "PDI": {
-    "kind": "Fund / investment vehicle",
-    "exposure": "Unclassified"
+    "kind": "Bond / credit closed-end fund",
+    "exposure": "Multi-sector fixed income",
+    "market": "bonds",
+    "reference": "https://www.sec.gov/Archives/edgar/data/1510599/000119312526382436/R1.htm"
   },
   "PTY": {
-    "kind": "Fund / investment vehicle",
-    "exposure": "Unclassified"
+    "kind": "Bond / credit closed-end fund",
+    "exposure": "Multi-sector fixed income",
+    "market": "bonds",
+    "reference": "https://www.sec.gov/Archives/edgar/data/1190935/000119312526382411/R1.htm"
   },
   "QQQ": {
     "kind": "Equity ETF",
     "exposure": "Nasdaq-100 equities",
-    "reference": "https://www.invesco.com/qqq-etf/en/home.html"
+    "reference": "https://www.invesco.com/qqq-etf/en/home.html",
+    "market": "equities"
   },
   "SLV": {
     "kind": "Commodity-linked ETP",
     "exposure": "Silver bullion",
-    "reference": "https://www.ishares.com/us/products/etf-investments"
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "commodities"
   },
   "SPY": {
     "kind": "Equity ETF",
     "exposure": "Broad US large-cap equities",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "UNG": {
     "kind": "Commodity-linked ETP",
     "exposure": "Natural gas futures",
-    "reference": "https://www.uscfinvestments.com/ung"
+    "reference": "https://www.uscfinvestments.com/ung",
+    "market": "commodities"
   },
   "USO": {
     "kind": "Commodity-linked ETP",
     "exposure": "WTI crude oil futures",
-    "reference": "https://www.uscfinvestments.com/uso"
+    "reference": "https://www.uscfinvestments.com/uso",
+    "market": "commodities"
   },
   "VIGI": {
     "kind": "Equity ETF",
     "exposure": "International dividend-growth equities",
-    "reference": "https://investor.vanguard.com/investment-products/etfs/profile/vigi"
+    "reference": "https://investor.vanguard.com/investment-products/etfs/profile/vigi",
+    "market": "equities"
   },
   "XLE": {
     "kind": "Equity ETF",
     "exposure": "Energy companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XME": {
     "kind": "Equity ETF",
     "exposure": "Metals and mining companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "TLT": {
     "kind": "Bond ETF",
     "exposure": "Long-duration US Treasury bonds",
-    "reference": "https://www.ishares.com/us/products/etf-investments"
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "bonds"
   },
   "TIP": {
     "kind": "Bond ETF",
     "exposure": "US inflation-linked bonds",
-    "reference": "https://www.ishares.com/us/products/etf-investments"
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "bonds"
   },
   "LQD": {
     "kind": "Bond ETF",
     "exposure": "Investment-grade corporate bonds",
-    "reference": "https://www.ishares.com/us/products/etf-investments"
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "bonds"
   },
   "HYG": {
     "kind": "Bond ETF",
     "exposure": "High-yield corporate bonds",
-    "reference": "https://www.ishares.com/us/products/etf-investments"
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "bonds"
   },
   "XLC": {
     "kind": "Equity ETF",
     "exposure": "Communication services companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLP": {
     "kind": "Equity ETF",
     "exposure": "Consumer staples companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLU": {
     "kind": "Equity ETF",
     "exposure": "Utilities companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLB": {
     "kind": "Equity ETF",
     "exposure": "Materials companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLV": {
     "kind": "Equity ETF",
     "exposure": "Health care companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLRE": {
     "kind": "Equity ETF",
     "exposure": "Real estate companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLF": {
     "kind": "Equity ETF",
     "exposure": "Financial companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLI": {
     "kind": "Equity ETF",
     "exposure": "Industrial companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLK": {
     "kind": "Equity ETF",
     "exposure": "Technology companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   },
   "XLY": {
     "kind": "Equity ETF",
     "exposure": "Consumer discretionary companies",
-    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder"
+    "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
+    "market": "equities"
   }
 };
 
+  const overviewGroups = {"equities":"Stocks / equity funds","commodities":"Commodities","bonds":"Bonds / credit funds","multi-asset":"Multi-asset / income funds","crypto":"Crypto","currencies":"Currencies","derivatives":"Derivatives","economics":"Economics","gdelt":"GDELT / news","prediction-markets":"Prediction markets","sentiment":"Tweets / Sentiments","emotions":"Emotions","trade":"Trade","weather":"Weather / rivers","reddit":"Reddit","other-markets":"Indices / other markets","unclassified":"Unclassified market exposure"};
   const kinds = {crypto:'Crypto series',commodities:'Commodity series',currencies:'Currency series',
     derivatives:'Derivative contract',economics:'Economic indicator',gdelt:'News signal',
     'prediction-markets':'Prediction-market contract',sentiment:'Sentiment / tweet signal',
@@ -792,9 +834,15 @@
     }
     return result;
   }
+  function groupFor(category,label) {
+    if (category!=='stocks') return Object.hasOwn(overviewGroups,category)?category:'unclassified';
+    const symbol=String(label).split(' · ')[0].trim();
+    if (Object.hasOwn(funds,symbol)) return funds[symbol].market;
+    return Object.hasOwn(companySectors,symbol)?'equities':'unclassified';
+  }
   function detail(category,label) {
     const item=describe(category,label);
-    const lines=['Dataset type: '+item.category,'Instrument: '+item.kind];
+    const lines=['Market group: '+overviewGroups[groupFor(category,label)],'Audit dataset type: '+item.category,'Instrument: '+item.kind];
     if (category==='stocks' || item.exposure!=='Unclassified') lines.push('Exposure: '+item.exposure);
     if (item.sector) lines.push('Company sector: '+item.sector+' ('+item.sectorScheme+')');
     return lines.join('\n');
@@ -808,7 +856,7 @@
     const symbols = new Set(series.filter(row => row[2].split(' · ')[0]==='stocks').map(row => row[0]));
     return [...symbols].filter(symbol => Object.hasOwn(funds,symbol)).sort().map(symbol => ({symbol,...describe('stocks',symbol)}));
   }
-  const api={labels,describe,detail,snapshotText,fundRows};
+  const api={labels,describe,detail,snapshotText,fundRows,groupFor,overviewGroups};
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   else root.KuinaMarkets=api;
 })(globalThis);
