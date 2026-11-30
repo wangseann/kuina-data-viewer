@@ -28,6 +28,11 @@ function fixture() {
   assert.match(data.tiles[1].attributes.title,/Missing data \/ gaps/);
   assert.match(data.tiles[1].attributes.title,/Coarser than 15 minutes/);
   assert.equal(data.tiles[0].attributes['aria-label'],data.tiles[0].attributes.title);
+  const fund = fixture();
+  fund.index.types[0].series[0].label='GLD';
+  await quality.apply(fund.document,fund.index,fund.summary);
+  assert.match(fund.tiles[0].attributes.title,/Commodity-linked ETP/);
+  assert.match(fund.tiles[0].attributes.title,/Gold bullion/);
   for (const mutate of [
     d => d.index.counts_sha256 = 'd'.repeat(64),
     d => d.index.assessment_utc = '2026-11-11T00:00:00+00:00',

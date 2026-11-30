@@ -1,6 +1,7 @@
 /* Public names only: validate the complete snapshot before labelling any square. */
 (function (root) {
   'use strict';
+  let markets = typeof module !== 'undefined' && module.exports ? require('./market-taxonomy.js') : root.KuinaMarkets;
   const TYPES = ['stocks','crypto','commodities','currencies','derivatives','economics','gdelt','prediction-markets','sentiment','emotions','trade','weather','reddit','other-markets'];
   const HASH = /^[a-f0-9]{64}$/;
   const PRIVATE = /\/(?:datashare|flash|bucket|Users|home|private|mnt|scratch|tmp|var)\/|(?:^|[\s=,:;])\/[^\s/]*\/|[A-Za-z][A-Za-z0-9+.-]*:\/\/|[A-Za-z]:\\/i;
@@ -94,10 +95,10 @@
     }
     return quotas;
   }
-  function tooltip(record) {
+  function tooltip(record, type) {
     const interval = record.native_seconds === null ? 'Native interval unknown' : 'Native interval: ' + record.native_seconds + ' seconds';
     const decision = record.mask === 0 ? 'Eligible' : 'Excluded: ' + REASONS.filter(([bit]) => record.mask & bit).map(([,label]) => label).join('; ');
-    return record.label + ' · ' + record.variable + '\nSource: ' + record.source + '\n' + interval + '\n' + decision;
+    return record.label + ' · ' + record.variable + '\n' + markets.detail(type,record.label) + '\nSource: ' + record.source + '\n' + interval + '\n' + decision;
   }
   async function apply(document, index, summary) {
     const quotas = await validate(index,summary);
@@ -117,7 +118,7 @@
       for (let i=0; i<tiles.length; i++) {
         const mask = seriesState === 'eligible' ? 0 : Number(tiles[i].dataset.failureMask);
         if (mask !== names[i].mask) throw Error('Grid failure differs from names');
-        changes.push([tiles[i],tooltip(names[i])]);
+        changes.push([tiles[i],tooltip(names[i],seriesType)]);
       }
     }
     for (const [id,masks] of quotas) {
@@ -159,6 +160,13 @@
   async function load(document, fetcher) {
     const status = document.getElementById('series-names-status');
     try {
+      // Older pinned publishers can regenerate pages without the new script
+      // tag. Load the same local module before using their audited names.
+      if (!markets) {
+        await import('./market-taxonomy.js');
+        markets = root.KuinaMarkets;
+        if (!markets) throw Error('Market descriptions unavailable');
+      }
       const [summary,index] = await Promise.all([fetchJSON(fetcher,'summary.json',2*1024*1024),fetchJSON(fetcher,'series-names.json',32*1024*1024)]);
       const total = await apply(document,index,summary);
       if (status) status.textContent = 'Hover over a square for its series name, field and eligibility (' + total.toLocaleString() + ' shown).';

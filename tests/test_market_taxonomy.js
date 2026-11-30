@@ -1,0 +1,37 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const market = require('../docs/market-taxonomy.js');
+const gld = market.describe('stocks','GLD');
+assert.equal(gld.category,'Stocks / ETFs');
+assert.equal(gld.kind,'Commodity-linked ETP');
+assert.match(gld.exposure,/gold/i);
+assert.equal(gld.sector,null);
+assert.equal(market.describe('stocks','COPX').kind,'Equity ETF');
+assert.match(market.describe('stocks','COPX').exposure,/mining compan/i);
+assert.equal(market.describe('stocks','GDX').kind,'Equity ETF');
+assert.equal(market.describe('stocks','XLE').kind,'Equity ETF');
+assert.equal(market.describe('stocks','TLT').kind,'Bond ETF');
+assert.match(market.describe('stocks','TIP').exposure,/inflation-linked bonds/i);
+assert.equal(market.describe('stocks','AAPL').sector,'Technology');
+assert.match(market.describe('stocks','AAPL').sectorScheme,/Nasdaq/);
+assert.match(market.describe('stocks','ARI').sectorScheme,/Issuer/);
+assert.equal(market.describe('stocks','UNKNOWN-TICKER').kind,'Listed instrument — unclassified');
+assert.equal(market.describe('crypto','GLD').kind,'Crypto series');
+assert.match(market.describe('commodities','BRENT.CMD/USD').kind,/CFD/);
+assert.equal(market.describe('stocks','GLD · Trade').exposure,gld.exposure);
+assert.match(market.detail('stocks','USO'),/Commodity-linked ETP/);
+assert.match(market.detail('stocks','USO'),/crude oil futures/i);
+assert.match(market.detail('stocks','BXSL'),/Exposure: Unclassified/);
+assert.match(market.snapshotText(3972,4042),/70 newer eligible series/);
+assert.match(market.snapshotText(3972,3972),/3,972/);
+assert.equal(market.fundRows([['GLD','close','stocks · Funds & ETPs'],['GLD','open','stocks'],['AAPL','close','stocks']]).length,1);
+const matrix=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../docs/assets/matrix-sector-index-20261130.json'),'utf8'));
+assert.equal(market.fundRows(matrix).length,21);
+for (const category of ['stocks','crypto','commodities','currencies','derivatives','economics','gdelt','prediction-markets','sentiment','emotions','trade','weather','reddit','other-markets']) assert.ok(market.labels[category]);
+for (const file of ['index.html','quality-details.html','explorer.html','matrices.html']) {
+ const page=fs.readFileSync(require('node:path').join(__dirname,'../docs',file),'utf8');
+ assert.ok(!page.includes('<<<<<<<') && !page.includes('>>>>>>>'),file+' must have no merge markers');
+ assert.ok(page.includes('market-taxonomy.js'),file+' must load the shared classifier');
+}
+console.log('market taxonomy tests passed');

@@ -4,7 +4,7 @@ const K = KuinaInspection;
 const $ = id => document.getElementById(id);
 const state = {manifest:null,files:new Map(),records:[],selected:null,preview:null,page:0,generation:0,chunk:0,browse:false,cache:new Map(),legacyPages:new Map(),legacyPreviews:new Map()};
 const ROWS = 40;
-const TYPE_LABELS = {stocks:'Stocks / ETFs',crypto:'Crypto',commodities:'Commodities',currencies:'Currencies',derivatives:'Derivatives',economics:'Economics',gdelt:'GDELT / news','prediction-markets':'Prediction markets',sentiment:'Tweets / Sentiments',emotions:'Emotions',trade:'Trade',weather:'Weather / rivers',reddit:'Reddit','other-markets':'Indices / bonds / other'};
+const TYPE_LABELS = KuinaMarkets.labels;
 function element(tag,text,className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -123,7 +123,7 @@ function renderRows() {
   const body=$('series-list');body.replaceChildren();
   for(const record of visible()) {
     const row=element('tr');row.tabIndex=0;if(state.selected?.id===record.id)row.className='selected';
-    const name=element('td',record.label);name.append(element('small',record.variable));row.append(name);
+    const name=element('td',record.label);name.append(element('small',record.variable));name.title=KuinaMarkets.detail(dataset().type,record.label);row.append(name);
     const status=element('td');status.append(statusSquare(record),element('span',K.eligible(record)?'Eligible':(state.manifest.legacy?'Earlier snapshot · not a current pass':'Needs fixing'),K.eligible(record)?'badge complete':'badge unknown'));row.append(status);
     row.append(element('td',interval(record.nativeSeconds)),element('td',(record.historyStart||'Unknown')+' → '+(record.historyEnd||'Unknown')),element('td',record.preview?'Available':'Not generated / unavailable'));
     row.addEventListener('click',()=>select(record));row.addEventListener('keydown',event=>{if(event.key==='Enter')select(record);});body.append(row);
@@ -156,7 +156,7 @@ async function loadVisiblePreviews(generation=state.generation) {
 async function select(record) {
   const generation=state.generation;state.selected=record;state.preview=null;renderRows();
   $('selected-title').textContent=record.label+' · '+record.variable;
-  $('selected-source').textContent=[record.source,record.datasetName,interval(record.nativeSeconds),'units: '+(record.units||'Not established'),record.quoteSide,record.priceConstruction,record.adjustment].filter(Boolean).join(' · ');
+  $('selected-source').textContent=[KuinaMarkets.detail(dataset().type,record.label).replaceAll('\n',' · '),record.source,record.datasetName,interval(record.nativeSeconds),'units: '+(record.units||'Not established'),record.quoteSide,record.priceConstruction,record.adjustment].filter(Boolean).join(' · ');
   renderReview(record);
   $('brief').disabled=K.eligible(record)||state.manifest.legacy;$('brief-status').textContent='';$('checks').replaceChildren();
   const failures=(record.checks||[]).filter(check=>check.status==='FAIL');

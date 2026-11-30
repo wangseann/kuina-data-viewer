@@ -74,3 +74,12 @@ still require a fresh matching independent audit. Do not generalise this policy
 to paid access, a new provider or unbounded execution.
 
 The 30 November matrix dashboard request authorizes rendered relationship plots and short public summaries of their scores. Keep the numeric matrices, time series and private run records off the public site.
+
+All series views use `docs/market-taxonomy.js` for display classification. Keep
+audited dataset type, instrument type, economic exposure and company sector
+distinct. A commodity-linked ETP or bond ETF remains a listed fund; mining-company
+equities are not commodity prices. Do not change audit counts or matrix identities
+to fix a label. Unknown exposures stay explicit. Label company-sector provenance
+and the matrix's own frozen series snapshot; a newer overview count does not mean
+the saved matrices contain the new series. Keep the shared classifier static so
+the private inspector continues to work without network access.

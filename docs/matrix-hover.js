@@ -38,6 +38,18 @@ async function start() {
       row.every(value => typeof value === 'string' && value) && typeof instruments[row[0]] === 'string' &&
       Object.hasOwn(fieldNames, row[1]))) throw Error('Invalid series names');
 
+  const fundKey = document.querySelector('#matrix-fund-exposures');
+  if (fundKey) {
+    for (const fund of KuinaMarkets.fundRows(names)) {
+      const row = document.createElement('li');
+      const name = document.createElement(fund.reference ? 'a' : 'strong');
+      name.textContent = fund.symbol;
+      if (fund.reference) name.href = fund.reference;
+      row.append(name,' · '+fund.kind+' · '+fund.exposure);
+      fundKey.append(row);
+    }
+  }
+
   const dialog = document.querySelector('#matrix-detail');
   const detailImage = dialog.querySelector('img');
   const zoom = dialog.querySelector('input');
@@ -81,9 +93,10 @@ async function start() {
       line.setAttribute(attr + '1', pos);
       line.setAttribute(attr + '2', pos);
       const [label, field, category] = names[index];
+      const type = category.split(' · ')[0];
       words.push((horizontal ? 'Row ' : 'Column ') + (index + 1).toLocaleString('en-US') +
         ' · ' + instruments[label] + (category === 'weather' ? '' : ' [' + label + ']') +
-        ' · ' + fieldNames[field] + ' (' + category + ')');
+        ' · ' + fieldNames[field] + '\n' + KuinaMarkets.detail(type,label));
     }
     const host = surface.closest('dialog') || document.body;
     if (tip.parentElement !== host) host.append(tip);
@@ -177,6 +190,17 @@ async function start() {
   document.addEventListener('scroll', clear, true);
   window.addEventListener('resize', clear);
   hint.textContent = 'Hover or tap a cell to identify both series. Use the left or bottom axis for one series. Tab to a plot and use the arrow keys to move one index at a time.';
+  const snapshot = document.querySelector('#matrix-snapshot');
+  if (snapshot) {
+    snapshot.textContent = KuinaMarkets.snapshotText(count);
+    fetch('summary.json',{cache:'no-store'}).then(response => {
+      if (!response.ok) throw Error('Current counts unavailable');
+      return response.json();
+    }).then(summary => {
+      const current = summary.types.reduce((total,item) => total + item.confirmed_series,0);
+      snapshot.textContent = KuinaMarkets.snapshotText(count,current);
+    }).catch(() => { snapshot.textContent += ' See the overview for the current inventory.'; });
+  }
 }
 
 start().catch(() => { document.querySelector('#matrix-help').textContent = 'Series labels could not load. Reload to retry.'; });
