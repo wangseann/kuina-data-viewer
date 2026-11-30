@@ -66,6 +66,7 @@ td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
 .line-slider output { font-variant-numeric: tabular-nums; }
 .line-filter p.line-rule { font-size: .88rem; margin-top: .75rem; }
 .line-status { font-weight: 600; }
+.line-rank select { max-width: 100%; font: inherit; }
 .line-rank summary { cursor: pointer; color: #125879; }
 .line-lists { align-items: start; }
 .line-lists > div { flex: 1 1 18rem; min-width: 0; }

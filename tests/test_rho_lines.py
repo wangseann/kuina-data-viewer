@@ -30,3 +30,22 @@ class MatrixLineCounts(unittest.TestCase):
             for name in ("signed", "red", "strict"):
                 with (folder / view / (name + ".png")).open("rb") as image:
                     self.assertEqual(struct.unpack(">II", image.read(24)[16:]), (len(rows), len(rows)))
+
+    def test_strength_cutoffs_agree_with_public_image_and_original_counts(self):
+        from build_rho_strength import palette_rows
+
+        folder = ASSETS / "rho-lines-20261130"
+        base = json.loads((folder / "line-counts.json").read_text())
+        for view in ("levels", "returns_changes"):
+            strength = json.loads((folder / view / "strength-counts.json").read_text())
+            self.assertEqual(strength["index_sha256"], base["index_sha256"])
+            self.assertEqual(strength["bins_per_rho"], 32)
+            for rule, image, field in (("win", "red", 2), ("strict", "strict", 3)):
+                pixels = palette_rows(folder / view / (image + ".png"), 3972)
+                for axis, records in strength[rule].items():
+                    self.assertEqual([r[0] for r in records], [r[field] for r in base[view][axis]])
+                    self.assertTrue(all(len(r) == 64 and r == sorted(r, reverse=True) for r in records))
+                    for index in (0, 513, 2758, 3971):
+                        line = pixels[index] if axis == "rows" else [row[index] for row in pixels]
+                        self.assertEqual(records[index], [sum(64+k < pixel <= 128 for pixel in line)
+                                                          for k in range(64)])
