@@ -1,4 +1,4 @@
-"""Count public heatmap colour bins by row and column for the strength slider."""
+"""Count public heatmap colour bins by row and column for median advantage rankings."""
 from collections import Counter
 import json
 from pathlib import Path

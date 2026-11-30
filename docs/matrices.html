@@ -7,7 +7,7 @@
   <title>Relationship matrices · Kuina data</title>
   <link rel="stylesheet" href="matrices.css?v=rho-strength">
   <script defer src="market-taxonomy.js"></script>
-  <script defer src="rho-lines.js?v=rho-strength"></script>
+  <script defer src="rho-lines.js?v=share-only"></script>
   <script defer src="matrix-hover.js?v=rho-strength"></script>
 </head>
 <body>
@@ -59,12 +59,11 @@
       <div class="line-filter-slot" id="changes-rho-filter">
         <fieldset class="line-filter" data-line-view="returns_changes" disabled>
           <legend>Filter the rho difference matrices</legend>
-          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. A field counts toward the share only when its cross-map rho exceeds its signed Pearson rho by more than the selected advantage. Raising the advantage mutes weaker cells in both plots. Choose both directions to see each in its own plot.</p>
+          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. The slider sets the share of other fields that must meet the selected rule. Choose both directions to see each in its own plot.</p>
           <div class="line-controls">
             <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds signed Pearson rho</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
             <label>Keep<select name="direction"><option value="rows">Horizontal rows</option><option value="columns">Vertical columns</option><option value="either">Rows or columns</option></select></label>
             <label class="line-slider">Minimum share of other fields <output data-share>0%</output><input name="share" type="range" min="0" max="100" step="0.1" value="0"></label>
-            <label class="line-slider">Minimum cross-map advantage <output data-strength>0</output><input name="strength" type="range" min="0" max="2" step="0.03125" value="0"></label>
             <button type="button" data-reset>Reset</button>
           </div>
           <p class="line-rule">A strongly negative correlation can also produce a large advantage. To focus on weak correlation, the stricter rule requires |Pearson rho| ≤ 0.10 and cross-map rho ≥ 0.50. Both must hold for the same pair. These patterns can also arise from shared drivers or trading schedules.</p>
@@ -118,12 +117,11 @@
       <div class="line-filter-slot" id="levels-rho-filter">
         <fieldset class="line-filter" data-line-view="levels" disabled>
           <legend>Filter the rho difference matrices</legend>
-          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. A field counts toward the share only when its cross-map rho exceeds its signed Pearson rho by more than the selected advantage. Raising the advantage mutes weaker cells in both plots. Choose both directions to see each in its own plot.</p>
+          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. The slider sets the share of other fields that must meet the selected rule. Choose both directions to see each in its own plot.</p>
           <div class="line-controls">
             <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds signed Pearson rho</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
             <label>Keep<select name="direction"><option value="rows">Horizontal rows</option><option value="columns">Vertical columns</option><option value="either">Rows or columns</option></select></label>
             <label class="line-slider">Minimum share of other fields <output data-share>0%</output><input name="share" type="range" min="0" max="100" step="0.1" value="0"></label>
-            <label class="line-slider">Minimum cross-map advantage <output data-strength>0</output><input name="strength" type="range" min="0" max="2" step="0.03125" value="0"></label>
             <button type="button" data-reset>Reset</button>
           </div>
           <p class="line-rule">A strongly negative correlation can also produce a large advantage. To focus on weak correlation, the stricter rule requires |Pearson rho| ≤ 0.10 and cross-map rho ≥ 0.50. Both must hold for the same pair. These patterns can also arise from shared drivers or trading schedules.</p>

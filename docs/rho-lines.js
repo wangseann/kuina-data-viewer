@@ -8,23 +8,23 @@ window.KuinaRhoLines = (() => {
   const steps = 32; // The palette stores positive advantages in (k/32, (k+1)/32].
   const indexHash = '79a8e0f3f0f53010fdc2bdc49df28be4c5f7fc1a02938a0a09d81b2b5be20cc5';
 
-  function medianLowerBound(counts, cutoff, hits) {
+  function medianLowerBound(counts, hits) {
     // Locate both middle matches, including even-sized samples spanning two bins.
     function middleBin(rank) {
-      let bin=cutoff;
+      let bin=0;
       while (bin+1<counts.length && counts[bin+1]>=rank) bin++;
       return bin;
     }
     return (middleBin(Math.ceil(hits/2))+middleBin(Math.floor(hits/2)+1))/(2*steps);
   }
 
-  function matches(records, distribution, cutoff, minimum, order) {
+  function matches(records, distribution, minimum, order) {
     const selected=[];
     for (const [index,[total]] of records.entries()) {
       const bins=distribution[index];
-      const hits=bins[cutoff] || 0;
+      const hits=bins[0];
       if (hits && 1000*hits>=minimum*total) {
-        selected.push({index,total,hits,median:medianLowerBound(bins,cutoff,hits)});
+        selected.push({index,total,hits,median:medianLowerBound(bins,hits)});
       }
     }
     return selected.sort((a,b)=>(order==='median' && b.median-a.median) ||
@@ -35,31 +35,6 @@ window.KuinaRhoLines = (() => {
     const response=await fetch(url);
     if (!response.ok) throw Error('Missing counts');
     return response.json();
-  }
-
-  // Recolour the existing indexed PNG before resizing, so muted cells never bleed red.
-  // Only the palette and its PNG checksum change. Source pixels and missing values are preserved.
-  function thresholdPNG(bytes, cutoff) {
-    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
-    for (let offset=8; offset+12<=bytes.length;) {
-      const size=view.getUint32(offset);
-      if (view.getUint32(offset+4)===0x504c5445) { // PLTE
-        if (size<130*3 || size>768) throw Error('Unexpected colour palette');
-        const chunk=bytes.slice(offset+4,offset+8+size);
-        const neutral=chunk.slice(4+64*3,7+64*3);
-        for (let bin=0;bin<=cutoff;bin++) chunk.set(neutral,4+(64+bin)*3);
-        let crc=0xffffffff;
-        for (const byte of chunk) {
-          crc^=byte;
-          for (let bit=0;bit<8;bit++) crc=(crc>>>1)^((crc&1) ? 0xedb88320 : 0);
-        }
-        const checksum=new DataView(new ArrayBuffer(4));
-        checksum.setUint32(0,~crc);
-        return new Blob([bytes.subarray(0,offset+4),chunk,checksum.buffer,bytes.subarray(offset+12+size)],{type:'image/png'});
-      }
-      offset+=size+12;
-    }
-    throw Error('Missing heatmap palette');
   }
 
   function runs(indices) {
@@ -86,11 +61,10 @@ window.KuinaRhoLines = (() => {
       const share = form('share'), criterion = form('criterion'), direction = form('direction');
       const status = panel.querySelector('.line-status'), lists = panel.querySelector('.line-lists');
       const more = panel.querySelector('[data-more]');
-      const strength=form('strength'), rankBy=form('rank');
-      const originals=new Map();
+      const rankBy=form('rank');
       const pictures = new Map();
       const plots = new Map();
-      let stats, distributions, rows, columns, groups, detailMetric, frame, paintTimer, limit = 10, revision = 0;
+      let stats, distributions, rows, columns, groups, detailMetric, frame, limit = 10, revision = 0;
 
       function resetSurface(surface) {
         for (const block of plots.get(surface) || []) block.remove();
@@ -142,43 +116,30 @@ window.KuinaRhoLines = (() => {
         }
       }
 
-      function picture(key,cutoff) {
-        const url=root+view+'/'+key+'.png';
-        const cacheKey=key+':'+cutoff;
-        if (pictures.has(cacheKey)) return pictures.get(cacheKey);
-        if (!originals.has(key)) {
-          const bytes=fetch(url).then(response=>{
-            if (!response.ok) throw Error('Missing heatmap');
-            return response.arrayBuffer();
-          }).catch(error=>{originals.delete(key); throw error;});
-          originals.set(key,bytes);
+      function picture(key) {
+        if (!pictures.has(key)) {
+          const img = new Image();
+          img.src = root+view+'/'+key+'.png';
+          pictures.set(key,img.decode().then(() => {
+            if (img.naturalWidth!==n || img.naturalHeight!==n) throw Error('Matrix image mismatch');
+            return img;
+          }).catch(error => { pictures.delete(key); throw error; }));
         }
-        const decoded=originals.get(key).then(buffer=>{
-          const blob=cutoff ? thresholdPNG(new Uint8Array(buffer),cutoff) : new Blob([buffer],{type:'image/png'});
-          return createImageBitmap(blob);
-        }).then(img=>{
-          if (img.width!==n || img.height!==n) throw Error('Matrix image mismatch');
-          return img;
-        }).catch(error=>{if (pictures.get(cacheKey)===decoded) pictures.delete(cacheKey); throw error;});
-        pictures.set(cacheKey,decoded);
-        return decoded;
+        return pictures.get(key);
       }
 
       async function paint() {
         if (!stats) return;
         const version = ++revision;
-        const cutoff=Math.round(Number(strength.value)*steps);
-        const active = cutoff>0 || Number(share.value)>0 || criterion.value==='strict';
-        const filterState = [criterion.value, direction.value, share.value].join(':')+(cutoff ? ':'+cutoff : '');
+        const active = Number(share.value)>0 || criterion.value==='strict';
+        const filterState = [criterion.value, direction.value, share.value].join(':');
         const surfaces = figures.map(f => [f.querySelector('.plot-preview'), f.dataset.lineMetric]);
         if (detailMetric) surfaces.push([dialog.querySelector('.plot-preview'),detailMetric]);
         try {
           await Promise.all(surfaces.map(async ([surface,metric]) => {
             if (!active) { resetSurface(surface); return; }
-            let key=metric;
-            if (criterion.value==='strict') key='strict';
-            else if (cutoff) key='red';
-            const img = groups.length ? await picture(key,cutoff) : null;
+            const key = criterion.value==='strict' ? 'strict' : metric;
+            const img = groups.length ? await picture(key) : null;
             if (version!==revision) return;
             let blocks=plots.get(surface);
             if (!blocks || surface.dataset.filterState!==filterState) {
@@ -206,12 +167,10 @@ window.KuinaRhoLines = (() => {
         }
       }
 
-      function schedule(delay=0) {
+      function schedule() {
         revision++;
-        clearTimeout(paintTimer);
         cancelAnimationFrame(frame);
-        if (delay) paintTimer=setTimeout(()=>{frame=requestAnimationFrame(paint);},delay);
-        else frame=requestAnimationFrame(paint);
+        frame=requestAnimationFrame(paint);
       }
 
       function rankings() {
@@ -236,15 +195,13 @@ window.KuinaRhoLines = (() => {
         more.hidden=!groups.some(([,records])=>records.length>limit);
       }
 
-      function update(event) {
+      function update() {
         if (!stats) return;
         const minimum=Math.round(Number(share.value)*10);
-        const cutoff=Math.round(Number(strength.value)*steps);
         panel.querySelector('[data-share]').textContent=share.value+'%';
-        panel.querySelector('[data-strength]').textContent=strength.value;
         const distribution=distributions[criterion.value];
-        rows=matches(stats.rows,distribution.rows,cutoff,minimum,rankBy.value);
-        columns=matches(stats.columns,distribution.columns,cutoff,minimum,rankBy.value);
+        rows=matches(stats.rows,distribution.rows,minimum,rankBy.value);
+        columns=matches(stats.columns,distribution.columns,minimum,rankBy.value);
         const useRows=direction.value!=='columns', useCols=direction.value!=='rows';
         groups=[];
         for (const [axis,records] of [['row',useRows && rows],['col',useCols && columns]]) {
@@ -255,27 +212,21 @@ window.KuinaRhoLines = (() => {
         const totals=[];
         if (useRows) totals.push(format(rows.length)+' rows');
         if (useCols) totals.push(format(columns.length)+' columns');
-        const original=minimum===0 && !cutoff && criterion.value==='win';
+        const original=minimum===0 && criterion.value==='win';
         for (const key of pictures.keys()) {
-          const [metric,bin]=key.split(':');
-          if (original || Number(bin)!==cutoff || (metric==='strict') !== (criterion.value==='strict')) {
-            const stale=pictures.get(key);
-            pictures.delete(key);
-            stale.then(image=>image.close(),()=>{});
-          }
+          if (original || (key==='strict') !== (criterion.value==='strict')) pictures.delete(key);
         }
         status.textContent=original ? 'Unfiltered matrices. Increase the slider to isolate lines.' :
-          totals.join(' and ')+' pass at '+share.value+'% with an advantage above '+strength.value+'. '+(groups.length ?
+          totals.join(' and ')+' pass at '+share.value+'%. '+(groups.length ?
           'Passing lines are fitted against all '+format(n)+' fields on the other axis.' : 'No lines meet this setting.');
         limit=10;
         rankings();
-        // Counts update on every input. Avoid decoding a full-size PNG for each thumb movement.
-        schedule(event?.target===strength ? 90 : 0);
+        schedule();
       }
 
-      for (const control of [share, strength, direction, criterion, rankBy]) control.addEventListener('input', update);
+      for (const control of [share, direction, criterion, rankBy]) control.addEventListener('input', update);
       panel.querySelector('[data-reset]').addEventListener('click',()=>{
-        share.value='0'; strength.value='0'; rankBy.value='breadth'; direction.value='rows'; criterion.value='win'; update();
+        share.value='0'; rankBy.value='breadth'; direction.value='rows'; criterion.value='win'; update();
       });
       more.addEventListener('click',()=>{limit+=10;rankings();});
       const widths=new WeakMap();
