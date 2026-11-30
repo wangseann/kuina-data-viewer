@@ -34,3 +34,16 @@ th, td { padding: .55rem .7rem; text-align: left; border-bottom: 1px solid #dde5
 td:nth-child(n+3), th:nth-child(n+3) { text-align: right; }
 .method { background: #e8f1f5; border-left: 4px solid #23748b; padding: .2rem 1.2rem; margin-top: 1.5rem; }
 @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+.plot-preview[tabindex] { cursor: crosshair; }
+.plot-preview:focus-visible { outline: 3px solid #176586; }
+.matrix-guides line { stroke: #163e52; stroke-width: 1px; stroke-dasharray: 3 2; }
+.series-tooltip { position: fixed; z-index: 10; pointer-events: none; max-width: min(32rem, calc(100vw - 12px)); padding: .5rem .75rem; color: white; background: #183648; border: 1px solid #aec4cf; border-radius: .35rem; white-space: pre-line; font: 500 .88rem/1.45 system-ui,sans-serif; box-shadow: 0 3px 12px #18364844; }
+#matrix-detail { width: min(96vw, 1500px); max-height: 94dvh; padding: 1rem; border: 1px solid #abc0cb; border-radius: .6rem; color: inherit; }
+#matrix-detail::backdrop { background: #112b3b99; }
+.detail-header, .detail-tools { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.detail-header h2 { font-size: 1.25rem; }
+.detail-header button { padding: .4rem .8rem; cursor: pointer; }
+.detail-tools { justify-content: flex-start; gap: 1.5rem; margin-bottom: .5rem; }
+.detail-pane { max-height: 65dvh; overflow: auto; }
+.detail-pane img { display: block; width: 100%; height: auto; }
+#matrix-detail:has(input:checked) .plot-preview { width: max(100%, 7200px); }
