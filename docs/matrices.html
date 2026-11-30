@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Relationship matrices · Kuina data</title>
-  <link rel="stylesheet" href="matrices.css">
+  <link rel="stylesheet" href="matrices.css?v=instrument-blocks">
 </head>
 <body>
 <main>
@@ -13,7 +13,7 @@
   <header>
     <h1>Relationship matrices</h1>
     <p><strong>3,972 eligible series</strong> · 1 October 2024 through 30 September 2026 (UTC)</p>
-    <p>Each square compares two recorded fields. In the directional plots, the row supplies the history used to reconstruct the column at the same time. All four plots use the same series order. The coloured strips mark 10 commodity, 90 crypto, 6 derivative, 3,865 stock and 1 weather field. The diagonal from top left to bottom right compares each field with itself. Every plot shows those cells as zero so the other relationships are easier to see. Grey cells elsewhere have no defined score.</p>
+    <p>Each square compares two recorded fields. In the directional plots, the row supplies the history used to reconstruct the column at the same time. All four plots use the same series order. The coloured strips mark 10 commodity, 90 crypto, 6 derivative, 3,865 stock and 1 weather field. Fields for each instrument sit next to one another on both axes. In the main plots, every comparison within the same instrument label and dataset category is displayed as zero (off-white). For example, both a stock’s close versus itself and its high versus its close appear off-white. A thin off-white guide marks the diagonal in the small previews. Grey means the score is undefined.</p>
   </header>
   <nav class="views" aria-label="Jump to a view"><a href="#changes">15-minute returns and changes</a><a href="#levels">Recorded levels</a></nav>
   <aside class="method"><p><strong>Looking for relationships that ordinary correlation misses?</strong>
@@ -24,19 +24,23 @@
     <div class="grid">
       <figure>
         <figcaption><h3>Pearson correlation</h3><p>How closely the two series move together over their shared observations in the full two-year window. A value near zero means little linear association.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/returns_changes/pearson.png?v=zero-diagonal"><img src="assets/matrices-20261130/returns_changes/pearson.png?v=zero-diagonal" alt="Pearson correlation heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size pearson correlation plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/returns_changes/pearson.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/returns_changes/pearson.png" alt="Pearson correlation heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size pearson correlation plot</a>
+        <a href="assets/matrices-20261130/returns_changes/pearson.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
       <figure>
         <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Higher positive scores mean closer agreement with the observed values.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/returns_changes/cxm.png?v=zero-diagonal"><img src="assets/matrices-20261130/returns_changes/cxm.png?v=zero-diagonal" alt="Cross-map skill heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size cross-map skill plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/returns_changes/cxm.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/returns_changes/cxm.png" alt="Cross-map skill heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size cross-map skill plot</a>
+        <a href="assets/matrices-20261130/returns_changes/cxm.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
       <figure>
         <figcaption><h3>CCM gain</h3><p>How much cross-map skill changes when the library grows from 5% to 100% of the available training examples. Positive values mean the larger library improved reconstruction.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/returns_changes/ccm_delta.png?v=zero-diagonal"><img src="assets/matrices-20261130/returns_changes/ccm_delta.png?v=zero-diagonal" alt="CCM gain heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size ccm gain plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/returns_changes/ccm_delta.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/returns_changes/ccm_delta.png" alt="CCM gain heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size ccm gain plot</a>
+        <a href="assets/matrices-20261130/returns_changes/ccm_delta.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
       <figure>
         <figcaption><h3>Correlation minus cross-map skill</h3><p>Signed Pearson correlation minus directional cross-map skill, on a scale from −2 to +2. Blue means cross-map skill was higher. The two scores use different evaluation periods.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/returns_changes/difference.png?v=zero-diagonal"><img src="assets/matrices-20261130/returns_changes/difference.png?v=zero-diagonal" alt="Correlation minus cross-map skill heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size correlation minus cross-map skill plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/returns_changes/difference.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/returns_changes/difference.png" alt="Correlation minus cross-map skill heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size correlation minus cross-map skill plot</a>
+        <a href="assets/matrices-20261130/returns_changes/difference.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
     </div>
     <details class="examples" id="changes-examples" open>
@@ -58,19 +62,23 @@
     <div class="grid">
       <figure>
         <figcaption><h3>Pearson correlation</h3><p>How closely the two series move together over their shared observations in the full two-year window. A value near zero means little linear association.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/levels/pearson.png?v=zero-diagonal"><img src="assets/matrices-20261130/levels/pearson.png?v=zero-diagonal" alt="Pearson correlation heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size pearson correlation plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/levels/pearson.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/levels/pearson.png" alt="Pearson correlation heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size pearson correlation plot</a>
+        <a href="assets/matrices-20261130/levels/pearson.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
       <figure>
         <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Higher positive scores mean closer agreement with the observed values.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/levels/cxm.png?v=zero-diagonal"><img src="assets/matrices-20261130/levels/cxm.png?v=zero-diagonal" alt="Cross-map skill heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size cross-map skill plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/levels/cxm.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/levels/cxm.png" alt="Cross-map skill heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size cross-map skill plot</a>
+        <a href="assets/matrices-20261130/levels/cxm.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
       <figure>
         <figcaption><h3>CCM gain</h3><p>How much cross-map skill changes when the library grows from 5% to 100% of the available training examples. Positive values mean the larger library improved reconstruction.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/levels/ccm_delta.png?v=zero-diagonal"><img src="assets/matrices-20261130/levels/ccm_delta.png?v=zero-diagonal" alt="CCM gain heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size ccm gain plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/levels/ccm_delta.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/levels/ccm_delta.png" alt="CCM gain heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size ccm gain plot</a>
+        <a href="assets/matrices-20261130/levels/ccm_delta.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
       <figure>
         <figcaption><h3>Correlation minus cross-map skill</h3><p>Signed Pearson correlation minus directional cross-map skill, on a scale from −2 to +2. Blue means cross-map skill was higher. The two scores use different evaluation periods.</p></figcaption>
-        <a class="figure-link" href="assets/matrices-20261130/levels/difference.png?v=zero-diagonal"><img src="assets/matrices-20261130/levels/difference.png?v=zero-diagonal" alt="Correlation minus cross-map skill heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size correlation minus cross-map skill plot</a>
+        <a class="figure-link" href="assets/matrices-between-instruments/levels/difference.png"><span class="plot-preview"><img src="assets/matrices-between-instruments/levels/difference.png" alt="Correlation minus cross-map skill heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span>Open full-size correlation minus cross-map skill plot</a>
+        <a href="assets/matrices-20261130/levels/difference.png?v=zero-diagonal">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
     </div>
     <details class="examples" id="levels-examples" open>

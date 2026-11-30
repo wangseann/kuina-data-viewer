@@ -24,6 +24,8 @@ figure, .examples { margin: 0; padding: clamp(.9rem, 2vw, 1.45rem); border: 1px 
 figure img { display: block; width: 100%; height: auto; }
 figcaption p { margin: .5rem 0; color: #405364; }
 .figure-link { display: block; }
+.plot-preview { position: relative; display: block; }
+.plot-preview svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .examples { margin-top: 1rem; }
 .examples summary { cursor: pointer; color: #125879; font-weight: 650; }
 .table-scroll { overflow-x: auto; }
