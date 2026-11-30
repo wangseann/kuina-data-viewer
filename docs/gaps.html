@@ -23,6 +23,12 @@
   <h1>What happens if we allow missing data?</h1>
   <p>This comparison starts with the <strong>3,972 eligible numeric series</strong> in the saved quality snapshot and shows how many more could qualify under different gap limits. The analysis covers <strong>1 October 2024 to 30 September 2026</strong>.</p>
   <p class="notice"><strong>The eligibility rules have not changed.</strong> Every additional series still needs 15-minute or finer native resolution, two actual years of history and a pass on every non-gap check.</p>
+  <section class="panel" id="one-percent-matrices" aria-labelledby="matrix-cohort-title">
+    <h2 id="matrix-cohort-title">Relationship matrices with up to 1% missing and a one-hour maximum gap</h2>
+    <p>The 30 November release has <strong>4,042 series under the existing rules</strong>. Allowing both limits adds <strong>2,006 stock fields</strong>, bringing the expected matrix cohort to <strong>6,048 series</strong>. The window runs from 1 October 2024 through 30 September 2026. Scheduled market closures end a gap.</p>
+    <p>The 4,042 already include 70 newly qualified fields from 14 stock-sector and bond ETFs. Each contributes opening, high, low, closing and volume-weighted average prices.</p>
+    <p><strong>Matrix results pending.</strong> The <a href="matrices.html">published 3,972-series matrices</a> use the earlier cohort.</p>
+  </section>
   <section class="panel" aria-labelledby="figure-title">
     <h2 id="figure-title">Missing percentage and longest gap</h2>
     <p>Choose a column for the amount of missing data and a row for the longest gap. A series must meet both limits. The table beneath the heatmap shows which dataset types would benefit.</p>
