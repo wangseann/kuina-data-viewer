@@ -1,7 +1,13 @@
-// Axes rectangle in the renderer's 828 × 756 SVG viewBox, shared by all 16 images.
+// Axes rectangle in the renderer's 828 × 756 SVG viewBox, shared by all matrix images.
 const bounds = { x: 115.92, y: 101.81034, side: 469.21932 };
 const count = 3972;
-const ticks = Array.from({length: 10}, (_, i) => Math.floor(i * (count - 1) / 9));
+const fieldNames = {
+  open: 'Opening price', high: 'High price', low: 'Low price', close: 'Closing price',
+  volume: 'Trading volume', trade_count: 'Number of trades', trades: 'Number of trades',
+  vwap: 'Volume-weighted average price', quote_volume: 'Trading volume in quote currency',
+  taker_buy_base: 'Taker buy volume in base currency', taker_buy_quote: 'Taker buy volume in quote currency',
+  value: 'Water level above gauge zero (cm)'
+};
 const clamp = n => Math.max(0, Math.min(count - 1, n));
 const position = (index, start) => start + (index + 0.5) * bounds.side / count;
 
@@ -11,32 +17,26 @@ function hit(x, y) {
   const col = x >= left && x < right ? clamp(Math.floor((x - left) * count / side)) : null;
   const row = y >= top && y < bottom ? clamp(Math.floor((y - top) * count / side)) : null;
   if (row !== null && col !== null) return {row, col};
-  // Lettering spans several fields at this scale. Identify the printed tick itself.
-  const tickAt = (coord, start) => ticks.find(i => Math.abs(coord - position(i, start)) < 3.8);
-  if (x >= 0 && x < left) {
-    if (x < left - 9) {
-      const tick = tickAt(y, top);
-      if (tick !== undefined) return {row: tick, col: null};
-    }
-    if (row !== null && x >= left - 9) return {row, col: null};
-  }
-  if (y >= bottom && y < 744) {
-    if (y > bottom + 4) {
-      const tick = tickAt(x, left);
-      if (tick !== undefined) return {row: null, col: tick};
-    } else if (col !== null) return {row: null, col};
-  }
+  if (row !== null && x >= left - 14 && x < left) return {row, col: null};
+  if (col !== null && y >= bottom && y < bottom + 10) return {row: null, col};
   if (col !== null && y >= top - 9 && y < top) return {row: null, col};
   return null;
 }
 
 async function start() {
   const hint = document.querySelector('#matrix-help');
-  const response = await fetch(document.querySelector('main').dataset.matrixIndex || 'assets/matrix-series-20261130.json');
-  if (!response.ok) throw Error('Index unavailable');
-  const names = await response.json();
+  async function readIndex(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw Error('Index unavailable');
+    return response.json();
+  }
+  const [names, instruments] = await Promise.all([
+    readIndex(document.querySelector('main').dataset.matrixIndex || 'assets/matrix-series-20261130.json'),
+    readIndex('assets/matrix-instrument-names-20261130.json')
+  ]);
   if (names.length !== count || !names.every(row => Array.isArray(row) && row.length === 3 &&
-      row.every(value => typeof value === 'string' && value))) throw Error('Invalid index');
+      row.every(value => typeof value === 'string' && value) && typeof instruments[row[0]] === 'string' &&
+      Object.hasOwn(fieldNames, row[1]))) throw Error('Invalid series names');
 
   const dialog = document.querySelector('#matrix-detail');
   const detailImage = dialog.querySelector('img');
@@ -82,7 +82,8 @@ async function start() {
       line.setAttribute(attr + '2', pos);
       const [label, field, category] = names[index];
       words.push((horizontal ? 'Row ' : 'Column ') + (index + 1).toLocaleString('en-US') +
-        ' · ' + label + ' / ' + field + ' (' + category + ')');
+        ' · ' + instruments[label] + (category === 'weather' ? '' : ' [' + label + ']') +
+        ' · ' + fieldNames[field] + ' (' + category + ')');
     }
     const host = surface.closest('dialog') || document.body;
     if (tip.parentElement !== host) host.append(tip);
