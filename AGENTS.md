@@ -72,3 +72,5 @@ provisional qualification allowance when metadata is insufficient. Keep existing
 claims, frozen definitions and actual overlap checks. Eligibility and green counts
 still require a fresh matching independent audit. Do not generalise this policy
 to paid access, a new provider or unbounded execution.
+
+The 30 November matrix dashboard request authorizes rendered relationship plots and short public summaries of their scores. Keep the numeric matrices, time series and private run records off the public site.

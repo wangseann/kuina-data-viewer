@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Relationship matrices · Kuina data</title>
+  <link rel="stylesheet" href="matrices.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="sources.html">Find new data</a><a href="unique.html">Assignments</a><a href="matrices.html" aria-current="page">Matrix plots</a></nav>
+  <header>
+    <h1>Relationship matrices</h1>
+    <p><strong>3,972 eligible series</strong> · 1 October 2024 through 30 September 2026 (UTC)</p>
+    <p>Each square compares two recorded fields. In the directional plots, the row supplies the history used to reconstruct the column at the same time. All four plots use the same series order. The coloured strips mark 10 commodity, 90 crypto, 6 derivative, 3,865 stock and 1 weather field. Grey cells have no defined score.</p>
+  </header>
+  <nav class="views" aria-label="Jump to a view"><a href="#changes">15-minute returns and changes</a><a href="#levels">Recorded levels</a></nav>
+  <aside class="method"><p><strong>Looking for relationships that ordinary correlation misses?</strong>
+    See the weak-correlation examples for <a href="#changes-examples">15-minute changes</a> or <a href="#levels-examples">recorded levels</a>. Blue in the difference matrix means cross-map skill exceeds signed correlation. A strongly negative correlation can also create a blue cell. Cross-map skill and CCM gain can flag relationships worth testing, including ones driven by a common market factor. Neither establishes cause and effect.</p></aside>
+  <section id="changes" aria-labelledby="changes-title">
+    <h2 id="changes-title">15-minute returns and changes</h2>
+    <p>Prices use log returns. Quantities and water level use changes in their original units. Every change requires two adjacent observations 15 minutes apart.</p>
+    <div class="grid">
+      <figure>
+        <figcaption><h3>Pearson correlation</h3><p>How closely the two series move together over their shared observations in the full two-year window. A value near zero means little linear association.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/returns_changes/pearson.png"><img src="assets/matrices-20261130/returns_changes/pearson.png" alt="Pearson correlation heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size pearson correlation plot</a>
+      </figure>
+      <figure>
+        <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Higher positive scores mean closer agreement with the observed values.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/returns_changes/cxm.png"><img src="assets/matrices-20261130/returns_changes/cxm.png" alt="Cross-map skill heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size cross-map skill plot</a>
+      </figure>
+      <figure>
+        <figcaption><h3>CCM gain</h3><p>How much cross-map skill changes when the library grows from 5% to 100% of the available training examples. Positive values mean the larger library improved reconstruction.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/returns_changes/ccm_delta.png"><img src="assets/matrices-20261130/returns_changes/ccm_delta.png" alt="CCM gain heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size ccm gain plot</a>
+      </figure>
+      <figure>
+        <figcaption><h3>Correlation minus cross-map skill</h3><p>Signed Pearson correlation minus directional cross-map skill, on a scale from −2 to +2. Blue means cross-map skill was higher. The two scores use different evaluation periods.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/returns_changes/difference.png"><img src="assets/matrices-20261130/returns_changes/difference.png" alt="Correlation minus cross-map skill heatmap for 15-minute returns and changes, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size correlation minus cross-map skill plot</a>
+      </figure>
+    </div>
+    <details class="examples" id="changes-examples" open>
+      <summary>Strong cross-maps with weak correlation · 15-minute returns and changes</summary>
+      <p>Up to five instrument-label pairs ranked by cross-map skill, requiring |Pearson correlation| ≤ 0.10 and cross-map skill ≥ 0.50. Each pair appears once, with its highest-scoring field combination and direction.</p>
+      <p>Every example below uses a closing-price return to reconstruct an opening-price return. The history includes the previous close, which can track the next open closely for related instruments. Check that timing before interpreting the scores.</p>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Reconstruct from</th><th scope="col">Reconstruct this field</th><th scope="col">Pearson</th><th scope="col">Cross-map</th><th scope="col">Difference</th></tr></thead><tbody>
+        <tr><td>GLD / close</td><td>IAU / open</td><td>0.032</td><td>0.987</td><td>-0.955</td></tr>
+        <tr><td>USO / close</td><td>LIGHT.CMD/USD / open</td><td>-0.019</td><td>0.941</td><td>-0.960</td></tr>
+        <tr><td>LIGHT.CMD/USD / close</td><td>BRENT.CMD/USD / open</td><td>-0.004</td><td>0.923</td><td>-0.927</td></tr>
+        <tr><td>QQQ / close</td><td>SPY / open</td><td>-0.030</td><td>0.920</td><td>-0.950</td></tr>
+        <tr><td>USO / close</td><td>BRENT.CMD/USD / open</td><td>-0.009</td><td>0.905</td><td>-0.914</td></tr>
+      </tbody></table></div>
+    </details>
+  </section>
+  <section id="levels" aria-labelledby="levels-title">
+    <h2 id="levels-title">Recorded levels</h2>
+    <p>These plots use the values as recorded. Shared long-term trends can produce high scores even when short-term movements differ.</p>
+    <div class="grid">
+      <figure>
+        <figcaption><h3>Pearson correlation</h3><p>How closely the two series move together over their shared observations in the full two-year window. A value near zero means little linear association.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/levels/pearson.png"><img src="assets/matrices-20261130/levels/pearson.png" alt="Pearson correlation heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size pearson correlation plot</a>
+      </figure>
+      <figure>
+        <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Higher positive scores mean closer agreement with the observed values.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/levels/cxm.png"><img src="assets/matrices-20261130/levels/cxm.png" alt="Cross-map skill heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size cross-map skill plot</a>
+      </figure>
+      <figure>
+        <figcaption><h3>CCM gain</h3><p>How much cross-map skill changes when the library grows from 5% to 100% of the available training examples. Positive values mean the larger library improved reconstruction.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/levels/ccm_delta.png"><img src="assets/matrices-20261130/levels/ccm_delta.png" alt="CCM gain heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size ccm gain plot</a>
+      </figure>
+      <figure>
+        <figcaption><h3>Correlation minus cross-map skill</h3><p>Signed Pearson correlation minus directional cross-map skill, on a scale from −2 to +2. Blue means cross-map skill was higher. The two scores use different evaluation periods.</p></figcaption>
+        <a class="figure-link" href="assets/matrices-20261130/levels/difference.png"><img src="assets/matrices-20261130/levels/difference.png" alt="Correlation minus cross-map skill heatmap for recorded levels, grouped by dataset category" width="2070" height="1890" loading="lazy">Open full-size correlation minus cross-map skill plot</a>
+      </figure>
+    </div>
+    <details class="examples" id="levels-examples" open>
+      <summary>Strong cross-maps with weak correlation · Recorded levels</summary>
+      <p>Up to five instrument-label pairs ranked by cross-map skill, requiring |Pearson correlation| ≤ 0.10 and cross-map skill ≥ 0.50. Each pair appears once, with its highest-scoring field combination and direction.</p>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Reconstruct from</th><th scope="col">Reconstruct this field</th><th scope="col">Pearson</th><th scope="col">Cross-map</th><th scope="col">Difference</th></tr></thead><tbody>
+        <tr><td>OGN / low</td><td>MOD / high</td><td>-0.094</td><td>0.910</td><td>-1.004</td></tr>
+        <tr><td>OKLO / trade_count</td><td>OGE / trade_count</td><td>0.082</td><td>0.902</td><td>-0.820</td></tr>
+        <tr><td>LAC / trade_count</td><td>PRU / trade_count</td><td>0.056</td><td>0.896</td><td>-0.840</td></tr>
+        <tr><td>IONQ / trade_count</td><td>DTM / trade_count</td><td>0.019</td><td>0.895</td><td>-0.876</td></tr>
+        <tr><td>PLTR / trade_count</td><td>FHI / trade_count</td><td>0.095</td><td>0.893</td><td>-0.798</td></tr>
+      </tbody></table></div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

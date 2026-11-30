@@ -166,19 +166,23 @@
       if (status) status.textContent = 'Series names unavailable or out of date. The counts and failure colours remain valid.';
     }
   }
-  function addGapNavigation(document) {
+  function addNavigationLink(document, href, title) {
     const nav = document.querySelector('nav[aria-label="Main navigation"]');
-    if (!nav || nav.querySelector('a[href="gaps.html"]')) return false;
+    if (!nav || nav.querySelector('a[href="' + href + '"]')) return false;
     const link = document.createElement('a');
-    link.href = 'gaps.html';
-    link.textContent = 'Gap allowance';
+    link.href = href;
+    link.textContent = title;
     nav.append(' · ',link);
     return true;
+  }
+  function addGapNavigation(document) {
+    return addNavigationLink(document, 'gaps.html', 'Gap allowance');
   }
   const api = {canonicalJSON,validate,apply,load,visibleCounts,addGapNavigation};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else if (root.document) {
     addGapNavigation(root.document);
+    addNavigationLink(root.document, 'matrices.html', 'Matrix plots');
     load(root.document,root.fetch.bind(root));
   }
 })(globalThis);
