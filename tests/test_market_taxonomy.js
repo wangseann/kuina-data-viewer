@@ -59,4 +59,28 @@ for (const file of ['index.html','quality-details.html','explorer.html','matrice
  assert.ok(!page.includes('<<<<<<<') && !page.includes('>>>>>>>'),file+' must have no merge markers');
  assert.ok(page.includes('market-taxonomy.js'),file+' must load the shared classifier');
 }
+for (const symbol of ['NEE','DUK','SO','AEP','SRE','EXC','XEL','ED','WEC','D','PEG','ETR','DTE','PPL','AEE','ES']) {
+ const item=market.describe('stocks',symbol);
+ assert.equal(item.kind,'Company equity',symbol);
+ assert.equal(item.sector,'Utilities',symbol);
+ assert.match(item.sectorScheme,/Select Sector SPDR.*27 November 2026/);
+ assert.match(item.reference,/holdings-daily-us-en-xlu/);
+ assert.equal(market.groupFor('stocks',symbol),'equities');
+}
+for (const symbol of ['EWA','EWH','EWS','EWL','EWZ','EWW','EWP','EWI','EWN','EWD']) {
+ assert.equal(market.describe('stocks',symbol).kind,'Equity ETF',symbol);
+ assert.equal(market.groupFor('stocks',symbol),'equities');
+}
+for (const symbol of ['GOVT','AGG','BNDX','IAGG','VCIT','VCSH','JNK','SJNK','USHY','SGOV']) {
+ assert.equal(market.describe('stocks',symbol).kind,'Bond ETF',symbol);
+ assert.equal(market.groupFor('stocks',symbol),'bonds');
+}
+for (const symbol of ['DBB','PALL','USCI','UGA']) {
+ assert.equal(market.describe('stocks',symbol).kind,'Commodity-linked ETP',symbol);
+ assert.equal(market.groupFor('stocks',symbol),'commodities');
+}
+assert.match(market.describe('stocks','EWA').exposure,/Australia/);
+assert.match(market.describe('stocks','BNDX').exposure,/hedged/);
+assert.match(market.describe('stocks','UGA').exposure,/gasoline futures/i);
+assert.match(market.describe('stocks','PALL').exposure,/palladium/i);
 console.log('market taxonomy tests passed');

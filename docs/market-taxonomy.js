@@ -627,7 +627,23 @@
   "PFE": "Health Care",
   "AMGN": "Health Care",
   "BMY": "Health Care",
-  "EA": null
+  "EA": null,
+  "NEE": "Utilities",
+  "DUK": "Utilities",
+  "SO": "Utilities",
+  "AEP": "Utilities",
+  "SRE": "Utilities",
+  "EXC": "Utilities",
+  "XEL": "Utilities",
+  "ED": "Utilities",
+  "WEC": "Utilities",
+  "D": "Utilities",
+  "PEG": "Utilities",
+  "ETR": "Utilities",
+  "DTE": "Utilities",
+  "PPL": "Utilities",
+  "AEE": "Utilities",
+  "ES": "Utilities"
 };
   const companySectorReferences = [
   {
@@ -683,6 +699,28 @@
     ],
     "scheme": "Historical issuer equity · sector unverified",
     "reference": "https://www.sec.gov/Archives/edgar/data/712515/000162828026033617/ea-20260331.htm"
+  },
+  {
+    "symbols": [
+      "NEE",
+      "DUK",
+      "SO",
+      "AEP",
+      "SRE",
+      "EXC",
+      "XEL",
+      "ED",
+      "WEC",
+      "D",
+      "PEG",
+      "ETR",
+      "DTE",
+      "PPL",
+      "AEE",
+      "ES"
+    ],
+    "scheme": "Select Sector SPDR holdings · 27 November 2026",
+    "reference": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlu.xlsx"
   }
 ];
   const funds = {
@@ -991,6 +1029,150 @@
     "exposure": "US Treasury bonds with 1–3 years remaining maturity",
     "reference": "https://www.ishares.com/us/products/etf-investments",
     "market": "bonds"
+  },
+  "EWA": {
+    "kind": "Equity ETF",
+    "exposure": "Australia equities",
+    "reference": "https://www.ishares.com/us/products/239607/ishares-msci-australia-etf",
+    "market": "equities"
+  },
+  "EWH": {
+    "kind": "Equity ETF",
+    "exposure": "Hong Kong equities",
+    "reference": "https://www.ishares.com/us/products/239657/ishares-msci-hong-kong-etf",
+    "market": "equities"
+  },
+  "EWS": {
+    "kind": "Equity ETF",
+    "exposure": "Singapore equities",
+    "reference": "https://www.ishares.com/us/products/239678/ishares-msci-singapore-etf",
+    "market": "equities"
+  },
+  "EWL": {
+    "kind": "Equity ETF",
+    "exposure": "Switzerland equities",
+    "reference": "https://www.ishares.com/us/products/239685/ishares-msci-switzerland-etf",
+    "market": "equities"
+  },
+  "EWZ": {
+    "kind": "Equity ETF",
+    "exposure": "Brazil equities",
+    "reference": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf",
+    "market": "equities"
+  },
+  "EWW": {
+    "kind": "Equity ETF",
+    "exposure": "Mexico equities",
+    "reference": "https://www.ishares.com/us/products/239670/ishares-msci-mexico-etf",
+    "market": "equities"
+  },
+  "EWP": {
+    "kind": "Equity ETF",
+    "exposure": "Spain equities",
+    "reference": "https://www.ishares.com/us/products/239683/ishares-msci-spain-etf",
+    "market": "equities"
+  },
+  "EWI": {
+    "kind": "Equity ETF",
+    "exposure": "Italy equities",
+    "reference": "https://www.ishares.com/us/products/239664/ishares-msci-italy-etf",
+    "market": "equities"
+  },
+  "EWN": {
+    "kind": "Equity ETF",
+    "exposure": "Netherlands equities",
+    "reference": "https://www.ishares.com/us/products/239671/ishares-msci-netherlands-etf",
+    "market": "equities"
+  },
+  "EWD": {
+    "kind": "Equity ETF",
+    "exposure": "Sweden equities",
+    "reference": "https://www.ishares.com/us/products/239684/ishares-msci-sweden-etf",
+    "market": "equities"
+  },
+  "GOVT": {
+    "kind": "Bond ETF",
+    "exposure": "US Treasury bonds across maturities",
+    "reference": "https://www.ishares.com/us/products/239468/ishares-u-s-treasury-bond-etf",
+    "market": "bonds"
+  },
+  "AGG": {
+    "kind": "Bond ETF",
+    "exposure": "Broad US investment-grade bonds",
+    "reference": "https://www.ishares.com/us/products/239458/ishares-core-u-s-aggregate-bond-etf",
+    "market": "bonds"
+  },
+  "BNDX": {
+    "kind": "Bond ETF",
+    "exposure": "Non-US investment-grade bonds, USD hedged",
+    "reference": "https://fund-docs.vanguard.com/FA3711_MX.pdf",
+    "market": "bonds"
+  },
+  "IAGG": {
+    "kind": "Bond ETF",
+    "exposure": "International investment-grade bonds, USD hedged",
+    "reference": "https://www.ishares.com/us/products/279626/ishares-core-international-aggregate-bond-etf",
+    "market": "bonds"
+  },
+  "VCIT": {
+    "kind": "Bond ETF",
+    "exposure": "Intermediate-term US investment-grade corporate bonds",
+    "reference": "https://fund-docs.vanguard.com/F3146.pdf",
+    "market": "bonds"
+  },
+  "VCSH": {
+    "kind": "Bond ETF",
+    "exposure": "Short-term US investment-grade corporate bonds",
+    "reference": "https://fund-docs.vanguard.com/F3145.pdf",
+    "market": "bonds"
+  },
+  "JNK": {
+    "kind": "Bond ETF",
+    "exposure": "US high-yield corporate bonds",
+    "reference": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-bloomberg-high-yield-bond-etf-jnk",
+    "market": "bonds"
+  },
+  "SJNK": {
+    "kind": "Bond ETF",
+    "exposure": "Short-term US high-yield corporate bonds",
+    "reference": "https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-bloomberg-short-term-high-yield-bond-etf-sjnk",
+    "market": "bonds"
+  },
+  "USHY": {
+    "kind": "Bond ETF",
+    "exposure": "Broad US dollar high-yield corporate bonds",
+    "reference": "https://www.ishares.com/us/products/291299/ishares-broad-usd-high-yield-corporate-bond-etf",
+    "market": "bonds"
+  },
+  "SGOV": {
+    "kind": "Bond ETF",
+    "exposure": "US Treasury bills with 0–3 months remaining maturity",
+    "reference": "https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf",
+    "market": "bonds"
+  },
+  "DBB": {
+    "kind": "Commodity-linked ETP",
+    "exposure": "Base metals futures",
+    "reference": "https://www.invesco.com/us/en/financial-products/etfs/invesco-db-base-metals-fund.html",
+    "market": "commodities"
+  },
+  "PALL": {
+    "kind": "Commodity-linked ETP",
+    "exposure": "Physical palladium bullion",
+    "reference": "https://www.aberdeeninvestments.com/docs?editionId=0f2bbbf3-25ce-4024-9343-765d2e4e3e01",
+    "market": "commodities"
+  },
+  "USCI": {
+    "kind": "Commodity-linked ETP",
+    "exposure": "Diversified commodity futures",
+    "reference": "https://www.uscfinvestments.com/usci",
+    "market": "commodities"
+  },
+  "UGA": {
+    "kind": "Commodity-linked ETP",
+    "exposure": "Gasoline futures",
+    "reference": "https://secure.alpsinc.com/MarketingAPI/api/v1/Content/uscfinvestments/united-states-gasoline-fund-pro-20250425.pdf",
+    "market": "commodities"
   }
 };
 
