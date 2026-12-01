@@ -42,6 +42,27 @@ class AcquisitionTests(unittest.TestCase):
         for marker in ['Find new data','Free sources only','Market','Sector','Provider','Next check','No data downloaded','market-filter','sector-filter']:
             self.assertTrue(marker in rendered,'Missing source tracker element: '+marker)
 
+    def test_reviewed_new_origins_remain_narrow_and_reject_other_archive_repositories(self):
+        module=importlib.import_module('acquisition')
+        base=json.loads((Path(__file__).resolve().parents[1]/'docs/acquisition-sources.json').read_text())
+        urls=[
+            'https://www.swissgrid.ch/en/home/customers/topics/bgm/balance-energy.html',
+            'https://www.netztransparenz.de/de-de/Regelenergie/Ausgleichsenergiepreis/reBAP',
+            'https://www.caiso.com/notices/new-tool-now-available-on-caiso-oasis-website',
+            'https://www.iexindia.com/market-data/day-ahead-market/market-snapshot',
+            'https://huggingface.co/datasets/syncster-data/historical-market-data',
+        ]
+        for url in urls:
+            data=json.loads(json.dumps(base));data['sources'][0]['source_url']=url
+            with self.subTest(url=url):
+                try:
+                    module.validate(data)
+                except ValueError as error:
+                    self.fail('Reviewed documentation origin rejected: '+str(error))
+        data=json.loads(json.dumps(base))
+        data['sources'][0]['source_url']='https://huggingface.co/datasets/unreviewed/arbitrary'
+        with self.assertRaises(ValueError):module.validate(data)
+
     def test_source_log_rejects_credentials_private_fields_and_unproved_eligibility(self):
         module=importlib.import_module('acquisition')
         base=json.loads((Path(__file__).resolve().parents[1]/'docs/acquisition-sources.json').read_text())

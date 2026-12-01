@@ -23,6 +23,8 @@ HOSTS = {
     'www.cryptodatadownload.com', 'statics.deribit.com', 'www.aemo.com.au',
     'www.ercot.com', 'evtradelabs.com', 'hfdatalibrary.com',
     'www.icicidirect.com', 'opendata.elia.be', 'mis.nyiso.com', 'forexsb.com',
+    'www.swissgrid.ch', 'www.netztransparenz.de', 'www.caiso.com',
+    'www.iexindia.com', 'huggingface.co',
 }
 
 COVERAGE_PRIORITIES = (
@@ -31,13 +33,13 @@ COVERAGE_PRIORITIES = (
     ('Forex', 'G10 majors, non-USD crosses and emerging-market currencies',
      'Prioritise HistData, TrueFX and EV Trading Labs; verify each pair and quote variant.'),
     ('Commodities', 'Energy, precious and industrial metals, agriculture, softs and livestock',
-     'Expand beyond WTI/Brent. Elia adds a Belgian power lead alongside existing power and metal routes. Agriculture, softs and livestock gaps remain open; fund proxies are separate instruments.'),
+     'Swissgrid, Netztransparenz, CAISO and IEX add power-price leads alongside Elia, AEMO and NYISO. Agriculture, softs and livestock gaps remain open; fund proxies are separate instruments.'),
     ('Bonds / rates', 'Treasury duration, inflation-linked bonds, investment-grade and high-yield credit',
      'Free ETF-bar routes are supplementary proxies. They are not yields, policy rates or measured inflation.'),
     ('Indices', 'US, Europe and Asia',
      'HistData, Upstox and EV Trading Labs have leads. Broker/CFD quotes remain distinct from official cash-index values.'),
     ('Futures / options', 'Equity-index, rates, commodity and option-price coverage',
-     'No qualifying free direct-price archive confirmed across these sectors. Keep gaps visible; indicative quotes, short samples and expired short-lived contracts do not satisfy the requirement.'),
+     'No qualifying free direct-price archive confirmed across these sectors. Syncster advertises minute-level continuous futures; original provenance, roll rules and gaps need verification. Short samples and pooled short-lived contracts do not satisfy the requirement.'),
     ('Crypto', 'Economic families and useful existing price coverage',
      'Reuse existing qualified histories. Another venue for the same coin is lower priority than a missing market or sector.'),
 )
@@ -81,6 +83,8 @@ def validate(data):
             raise ValueError('Official HTTPS documentation without credentials required')
         if url.hostname=='github.com' and not url.path.startswith(('/binance/binance-public-data','/fxcm/MarketData')):
             raise ValueError('Official provider repository required')
+        if url.hostname=='huggingface.co' and url.path!='/datasets/syncster-data/historical-market-data':
+            raise ValueError('Reviewed public archive repository required')
         if any('/datashare/' in v or '/Users/' in v or '/flash/' in v for v in row.values()):
             raise ValueError('Private paths do not belong in source-search metadata')
     return data
