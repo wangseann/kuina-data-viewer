@@ -1,5 +1,5 @@
 {
-  "assessment_utc": "2026-12-01T05:19:33.842298+00:00",
+  "assessment_utc": "2026-12-01T08:47:29.817872+00:00",
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
   "requirements": {
     "max_native_seconds": 900,
@@ -8,14 +8,14 @@
   "schema": 4,
   "types": [
     {
-      "confirmed_series": 4155,
-      "confirmed_units": 668,
-      "excluded_measured": 130724,
-      "excluded_missing_evidence": 236,
-      "excluded_series": 130960,
+      "confirmed_series": 4305,
+      "confirmed_units": 698,
+      "excluded_measured": 130794,
+      "excluded_missing_evidence": 296,
+      "excluded_series": 131090,
       "failure_masks": [
         {
-          "count": 3581,
+          "count": 3631,
           "mask": 1
         },
         {
@@ -23,11 +23,11 @@
           "mask": 5
         },
         {
-          "count": 331,
+          "count": 391,
           "mask": 8
         },
         {
-          "count": 11,
+          "count": 31,
           "mask": 9
         },
         {
@@ -58,7 +58,7 @@
       "id": "stocks",
       "issues": [
         {
-          "count": 433,
+          "count": 513,
           "id": "availability_unverified"
         },
         {
@@ -82,11 +82,11 @@
           "id": "conflicting_duplicates"
         },
         {
-          "count": 4,
+          "count": 24,
           "id": "context_gaps"
         },
         {
-          "count": 4295,
+          "count": 4325,
           "id": "hourly_gaps"
         },
         {
@@ -98,7 +98,7 @@
           "id": "invalid_values"
         },
         {
-          "count": 6931,
+          "count": 6981,
           "id": "long_gaps"
         },
         {
