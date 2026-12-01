@@ -1,5 +1,5 @@
 {
-  "assessment_utc": "2026-12-01T03:38:56.713373+00:00",
+  "assessment_utc": "2026-12-01T05:19:33.842298+00:00",
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
   "requirements": {
     "max_native_seconds": 900,
@@ -8,22 +8,26 @@
   "schema": 4,
   "types": [
     {
-      "confirmed_series": 3965,
-      "confirmed_units": 630,
-      "excluded_measured": 130710,
-      "excluded_missing_evidence": 160,
-      "excluded_series": 130870,
+      "confirmed_series": 4155,
+      "confirmed_units": 668,
+      "excluded_measured": 130724,
+      "excluded_missing_evidence": 236,
+      "excluded_series": 130960,
       "failure_masks": [
         {
-          "count": 3576,
+          "count": 3581,
           "mask": 1
         },
         {
-          "count": 255,
+          "count": 5,
+          "mask": 5
+        },
+        {
+          "count": 331,
           "mask": 8
         },
         {
-          "count": 9,
+          "count": 11,
           "mask": 9
         },
         {
@@ -39,7 +43,7 @@
           "mask": 12
         },
         {
-          "count": 1466,
+          "count": 1468,
           "mask": 13
         },
         {
@@ -54,7 +58,7 @@
       "id": "stocks",
       "issues": [
         {
-          "count": 353,
+          "count": 433,
           "id": "availability_unverified"
         },
         {
@@ -78,7 +82,11 @@
           "id": "conflicting_duplicates"
         },
         {
-          "count": 4290,
+          "count": 4,
+          "id": "context_gaps"
+        },
+        {
+          "count": 4295,
           "id": "hourly_gaps"
         },
         {
@@ -90,11 +98,11 @@
           "id": "invalid_values"
         },
         {
-          "count": 6921,
+          "count": 6931,
           "id": "long_gaps"
         },
         {
-          "count": 8209,
+          "count": 8214,
           "id": "missing_months"
         },
         {
@@ -106,7 +114,7 @@
           "id": "price_definition_unverified"
         },
         {
-          "count": 116665,
+          "count": 116672,
           "id": "short_history"
         },
         {
