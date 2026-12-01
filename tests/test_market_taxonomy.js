@@ -22,6 +22,20 @@ for (const symbol of ['IEF','BND']) {
 }
 assert.match(market.describe('stocks','INDA').exposure,/India/);
 assert.match(market.describe('stocks','IEF').exposure,/Treasury/);
+for (const [symbol,sector] of [['KO','Consumer Staples'],['META','Communication Services'],['UNH','Health Care']]) {
+ const item=market.describe('stocks',symbol);
+ assert.equal(item.kind,'Company equity');
+ assert.equal(item.sector,sector);
+ assert.match(item.sectorScheme,/Select Sector SPDR.*27 November 2026/);
+ assert.match(item.reference,/holdings-daily-us-en-/);
+ assert.equal(market.groupFor('stocks',symbol),'equities');
+}
+assert.equal(market.describe('stocks','EA').kind,'Company equity');
+assert.equal(market.describe('stocks','EA').sector,null);
+assert.match(market.detail('stocks','EA'),/Company sector: Unverified/);
+for (const symbol of ['MUB','EMB','BKLN','SHY']) assert.equal(market.groupFor('stocks',symbol),'bonds');
+for (const symbol of ['EWG','EWJ','EWY','EWT','EWC','EWU']) assert.equal(market.groupFor('stocks',symbol),'equities');
+assert.equal(market.describe('stocks','BKLN').kind,'Loan ETF');
 assert.match(market.describe('stocks','TIP').exposure,/inflation-linked bonds/i);
 assert.equal(market.describe('stocks','AAPL').sector,'Technology');
 assert.match(market.describe('stocks','AAPL').sectorScheme,/Nasdaq/);

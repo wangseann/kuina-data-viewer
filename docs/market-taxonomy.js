@@ -1,6 +1,6 @@
 /* Shared display taxonomy. Audit category/identity/eligibility never change here.
  * Instrument type and economic exposure are distinct. No holdings inferred.
- * Company sectors: Nasdaq21Nov2026 snapshot plus five issuer-based overrides;
+ * Company sectors: Nasdaq21Nov2026, SPDR holdings27Nov2026 and issuer references;
  * this is a display classification, not GICS.
  * Fund exposures: issuer descriptions checked30Nov–1Dec2026; unknown stays explicit.
  * Static module: works in the private offline inspector without network access.
@@ -597,8 +597,94 @@
   "WFRD": "Consumer Discretionary",
   "WLK": "Industrials",
   "WMB": "Utilities",
-  "XOM": "Energy"
+  "XOM": "Energy",
+  "KO": "Consumer Staples",
+  "PEP": "Consumer Staples",
+  "WMT": "Consumer Staples",
+  "COST": "Consumer Staples",
+  "PM": "Consumer Staples",
+  "CL": "Consumer Staples",
+  "KMB": "Consumer Staples",
+  "GIS": "Consumer Staples",
+  "KHC": "Consumer Staples",
+  "SYY": "Consumer Staples",
+  "KR": "Consumer Staples",
+  "MDLZ": "Consumer Staples",
+  "T": "Communication Services",
+  "VZ": "Communication Services",
+  "TMUS": "Communication Services",
+  "CMCSA": "Communication Services",
+  "DIS": "Communication Services",
+  "META": "Communication Services",
+  "GOOGL": "Communication Services",
+  "UNH": "Health Care",
+  "JNJ": "Health Care",
+  "MRK": "Health Care",
+  "ABBV": "Health Care",
+  "ABT": "Health Care",
+  "TMO": "Health Care",
+  "DHR": "Health Care",
+  "PFE": "Health Care",
+  "AMGN": "Health Care",
+  "BMY": "Health Care",
+  "EA": null
 };
+  const companySectorReferences = [
+  {
+    "symbols": [
+      "KO",
+      "PEP",
+      "WMT",
+      "COST",
+      "PM",
+      "CL",
+      "KMB",
+      "GIS",
+      "KHC",
+      "SYY",
+      "KR",
+      "MDLZ"
+    ],
+    "scheme": "Select Sector SPDR holdings · 27 November 2026",
+    "reference": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlp.xlsx"
+  },
+  {
+    "symbols": [
+      "T",
+      "VZ",
+      "TMUS",
+      "CMCSA",
+      "DIS",
+      "META",
+      "GOOGL"
+    ],
+    "scheme": "Select Sector SPDR holdings · 27 November 2026",
+    "reference": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlc.xlsx"
+  },
+  {
+    "symbols": [
+      "UNH",
+      "JNJ",
+      "MRK",
+      "ABBV",
+      "ABT",
+      "TMO",
+      "DHR",
+      "PFE",
+      "AMGN",
+      "BMY"
+    ],
+    "scheme": "Select Sector SPDR holdings · 27 November 2026",
+    "reference": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlv.xlsx"
+  },
+  {
+    "symbols": [
+      "EA"
+    ],
+    "scheme": "Historical issuer equity · sector unverified",
+    "reference": "https://www.sec.gov/Archives/edgar/data/712515/000162828026033617/ea-20260331.htm"
+  }
+];
   const funds = {
   "BXSL": {
     "kind": "Credit investment company (BDC)",
@@ -845,6 +931,66 @@
     "exposure": "Broad US investment-grade bonds",
     "reference": "https://advisors.vanguard.com/investments/products/bnd/vanguard-total-bond-market-etf",
     "market": "bonds"
+  },
+  "EWG": {
+    "kind": "Equity ETF",
+    "exposure": "Germany equities",
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "equities"
+  },
+  "EWJ": {
+    "kind": "Equity ETF",
+    "exposure": "Japan equities",
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "equities"
+  },
+  "EWY": {
+    "kind": "Equity ETF",
+    "exposure": "South Korea equities",
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "equities"
+  },
+  "EWT": {
+    "kind": "Equity ETF",
+    "exposure": "Taiwan equities",
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "equities"
+  },
+  "EWC": {
+    "kind": "Equity ETF",
+    "exposure": "Canada equities",
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "equities"
+  },
+  "EWU": {
+    "kind": "Equity ETF",
+    "exposure": "United Kingdom equities",
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "equities"
+  },
+  "MUB": {
+    "kind": "Bond ETF",
+    "exposure": "US investment-grade municipal bonds",
+    "reference": "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf",
+    "market": "bonds"
+  },
+  "EMB": {
+    "kind": "Bond ETF",
+    "exposure": "USD-denominated emerging-market bonds",
+    "reference": "https://www.ishares.com/us/literature/product-brief/ishares-emerging-market-bond-etf-emb-en-us.pdf",
+    "market": "bonds"
+  },
+  "BKLN": {
+    "kind": "Loan ETF",
+    "exposure": "US senior secured leveraged loans",
+    "reference": "https://www.invesco.com/us/en/financial-products/etfs/invesco-senior-loan-etf.html",
+    "market": "bonds"
+  },
+  "SHY": {
+    "kind": "Bond ETF",
+    "exposure": "US Treasury bonds with 1–3 years remaining maturity",
+    "reference": "https://www.ishares.com/us/products/etf-investments",
+    "market": "bonds"
   }
 };
 
@@ -860,8 +1006,11 @@
     if (category==='stocks') {
       if (Object.hasOwn(funds,symbol)) Object.assign(result,funds[symbol]);
       else if (Object.hasOwn(companySectors,symbol)) {
-        const scheme=['ARI','BKH','CFR','ET','RAMP'].includes(symbol)?'Issuer-based display classification':'Nasdaq display snapshot · 21 November 2026';
-        Object.assign(result,{kind:'Company equity',exposure:'Company equity',sector:companySectors[symbol],sectorScheme:scheme});
+        let scheme='Nasdaq display snapshot · 21 November 2026';
+        if (['ARI','BKH','CFR','ET','RAMP'].includes(symbol)) scheme='Issuer-based display classification';
+        const source=companySectorReferences.find(item=>item.symbols.includes(symbol));
+        if (source) scheme=source.scheme;
+        Object.assign(result,{kind:'Company equity',exposure:'Company equity',sector:companySectors[symbol],sectorScheme:scheme,reference:source?source.reference:null});
       }
       else result.kind='Listed instrument — unclassified';
     } else if (category==='commodities' && ['BRENT.CMD/USD','LIGHT.CMD/USD'].includes(symbol)) {
@@ -881,6 +1030,7 @@
     const lines=['Market group: '+overviewGroups[groupFor(category,label)],'Audit dataset type: '+item.category,'Instrument: '+item.kind];
     if (category==='stocks' || item.exposure!=='Unclassified') lines.push('Exposure: '+item.exposure);
     if (item.sector) lines.push('Company sector: '+item.sector+' ('+item.sectorScheme+')');
+    else if (item.kind==='Company equity') lines.push('Company sector: Unverified');
     return lines.join('\n');
   }
   function snapshotText(plotted,current) {
