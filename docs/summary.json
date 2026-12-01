@@ -1,5 +1,5 @@
 {
-  "assessment_utc": "2026-11-30T15:05:46.084161+00:00",
+  "assessment_utc": "2026-12-01T03:38:56.713373+00:00",
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
   "requirements": {
     "max_native_seconds": 900,
@@ -8,18 +8,18 @@
   "schema": 4,
   "types": [
     {
-      "confirmed_series": 3935,
-      "confirmed_units": 624,
+      "confirmed_series": 3965,
+      "confirmed_units": 630,
       "excluded_measured": 130710,
-      "excluded_missing_evidence": 148,
-      "excluded_series": 130858,
+      "excluded_missing_evidence": 160,
+      "excluded_series": 130870,
       "failure_masks": [
         {
           "count": 3576,
           "mask": 1
         },
         {
-          "count": 243,
+          "count": 255,
           "mask": 8
         },
         {
@@ -54,7 +54,7 @@
       "id": "stocks",
       "issues": [
         {
-          "count": 341,
+          "count": 353,
           "id": "availability_unverified"
         },
         {

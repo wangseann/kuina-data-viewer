@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
-  "assessment_utc": "2026-11-30T15:05:46.084161+00:00",
-  "counts_sha256": "e2e032a5097abc1e4f8eb08fac412a321aebafd0c8de3ce2eff61afcc4b929cf",
-  "catalogue_sha256": "8d73b8209a0e38dbebe0c60695d27de30f8010fca7c863a3759a6eec134705fe",
+  "assessment_utc": "2026-12-01T03:38:56.713373+00:00",
+  "counts_sha256": "3523fa9bee67f3a5eb920280e45051d10f024121197c492cd8d1712bc3418ffb",
+  "catalogue_sha256": "d06b6e6899c35d0707726c51fddb679cf5afee29669e8eee40e9e5b19612aa96",
   "types": [
     {
       "id": "stocks",
@@ -1425,6 +1425,14 @@
           "mask": 0
         },
         {
+          "id": "0bfa61707ef6c5f5021bde37b5b5da6e5ac3a8665eaffcc6e4785f368b322f41",
+          "label": "IEF",
+          "variable": "high",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "0c013e14868ae46174c9a2ae467903e55e04d1c534135099ee215e711d4970e8",
           "label": "MSI",
           "variable": "close",
@@ -1665,6 +1673,14 @@
           "mask": 0
         },
         {
+          "id": "0d8ea3545507e485dd264b4051a08e7e487d2aca2902529c32bc1ed23fb38a63",
+          "label": "INDA",
+          "variable": "vwap",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "0d92fdfc79048ef71b68f664d92d2b2f9c1c87e7fce2586f0258beb625717cab",
           "label": "XLV",
           "variable": "low",
@@ -1849,6 +1865,14 @@
           "mask": 0
         },
         {
+          "id": "0e91c45cd12246f62392a6c4b90f9649db4dfa1ed014e49a99d3767a06432e39",
+          "label": "IEF",
+          "variable": "vwap",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "0ea1bb854897d5c10fdeaf681b7c5d424e539fc17fd114f7e34c87c1833ec424",
           "label": "DAR",
           "variable": "open",
@@ -1900,6 +1924,14 @@
           "id": "0ef94136e9853fe43f884cccade0c69b0f570ad06bc91f9388dae0e631900b1d",
           "label": "PB",
           "variable": "trade_count",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "0f07cd9c60917b69f6ce0e97fd7106b1aadf175868c89060790c58c4e2044bee",
+          "label": "FXI",
+          "variable": "high",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -3769,6 +3801,14 @@
           "mask": 0
         },
         {
+          "id": "200c16edb66985a66053aa592ceeeb15c9518007638084870d35766e62db6feb",
+          "label": "IEF",
+          "variable": "close",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "200c45f85e6b4b62331001cf9092a3611742c35b92149f0aba87af1399de789f",
           "label": "MFA",
           "variable": "vwap",
@@ -3955,6 +3995,14 @@
         {
           "id": "219bb0e3cbe4906410271790bb3f557800a24ccdbd4eb6496c80f9c818c74df7",
           "label": "PANW",
+          "variable": "vwap",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "21a442d5ae427886a2838e9876d442ac10dafcab7ce23552d0c3f709f154e4f1",
+          "label": "BND",
           "variable": "vwap",
           "source": "Alpaca",
           "native_seconds": 900.0,
@@ -4625,6 +4673,14 @@
           "mask": 0
         },
         {
+          "id": "280349afbcf77066e12f73ca0627611cd72945b0fc529033d4593d4f31b77e6f",
+          "label": "INDA",
+          "variable": "high",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "280a25f8724ac083170bbb0e0f022754685a1981bdc06dc2a1f0b0dc29b1aa70",
           "label": "FCPT",
           "variable": "volume",
@@ -5084,6 +5140,14 @@
           "id": "2b2824cd7b5967817ccd4b41cbfd12848962d3bd233566d81d8b289ed04c9a3e",
           "label": "BANC",
           "variable": "volume",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "2b3123119991618bf3f1fcda9ce02f4cd5504dee891d11d467f173ff2539726d",
+          "label": "IEF",
+          "variable": "open",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -6140,6 +6204,14 @@
           "id": "33b507c9bd493f41fd181b3a0d186c679a760e0a8a0da2602017b71529be92c0",
           "label": "ADMA",
           "variable": "low",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "33c1850621babb99faec1f4c0a07522c27f0f80b0a3989ca97fd6a68571fb6bd",
+          "label": "BND",
+          "variable": "open",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -7612,6 +7684,14 @@
           "id": "3f6263d2f05c8952a8f05a625cde40d89626e2f104916403185f68299137ad71",
           "label": "MOS",
           "variable": "close",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "3f7618af19a8f72991844b4f29f3d1be783a83072a2824d6f528a3b8efb91631",
+          "label": "FXI",
+          "variable": "open",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -9777,6 +9857,14 @@
           "mask": 0
         },
         {
+          "id": "4fb4b96f679f68f8a1ce6ded224e406921b9d4f4a4c4bd8151eb61df6429a34c",
+          "label": "IEF",
+          "variable": "low",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "4fbd39912ae07b4ff97be1523e5c72ffeb35f217ad32e01ffdfe4814990bbfac",
           "label": "OR",
           "variable": "vwap",
@@ -11817,6 +11905,14 @@
           "mask": 0
         },
         {
+          "id": "6034cd5bb1a717901c27c6001e8a8234027264af41463a06ffbb7e8e8ff174a1",
+          "label": "VEA",
+          "variable": "high",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "603d3f7b7d0a4b48b4a213ba1ed9de453955f6ce598bb4c3d111f235812955a5",
           "label": "LITE",
           "variable": "open",
@@ -13489,6 +13585,14 @@
           "mask": 0
         },
         {
+          "id": "6e2c4dc69015f1389ff140dda7a851985da737ae7eeca7ae6fa80f953b207dcd",
+          "label": "BND",
+          "variable": "low",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "6e3531a2737494a61277947a8ec7a2d0445a8b8202156ecdf1eb517844912fd2",
           "label": "REZI",
           "variable": "vwap",
@@ -14457,6 +14561,14 @@
           "mask": 0
         },
         {
+          "id": "74def2c2e703a9c614be846cfacef893b55f847bb283767fc4d8decb130208ca",
+          "label": "VEA",
+          "variable": "vwap",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "74efd2983397755f82625da2cac78d30f68ed7c548f80c49eb72d3c0a6c00519",
           "label": "LEU",
           "variable": "high",
@@ -15041,6 +15153,14 @@
           "mask": 0
         },
         {
+          "id": "79366c4debf198b9a7d5256796a7474fc0f436263f95c40913c2db054cad678b",
+          "label": "FXI",
+          "variable": "low",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "794151bcf734803266c6aa6376572b757c36ab1d0a1ebfff533162b7e0646bf1",
           "label": "CTVA",
           "variable": "vwap",
@@ -15436,6 +15556,14 @@
           "id": "7d1c85755fb1d26f03575580bade7fb0c1f4c529b70ef9008211ecc7c163c4de",
           "label": "ESTC",
           "variable": "volume",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "7d3c5997a198e9603be2d968310c32fdb6de2d2e896120e3daf9416ea3400f3d",
+          "label": "VEA",
+          "variable": "close",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -16921,6 +17049,14 @@
           "mask": 0
         },
         {
+          "id": "8920ce3ed2a3adcf85ee5c85a1b2d88f4b3983b3aa54ef9be31d71a7904c2c70",
+          "label": "INDA",
+          "variable": "open",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "892afec5e03c335ef543c8592472d1280532dfa85698810cd7ffe952fcd5fe2d",
           "label": "PSX",
           "variable": "close",
@@ -17441,6 +17577,14 @@
           "mask": 0
         },
         {
+          "id": "8cd19723b3b26c384ee0991332fdbf330eaa6fc64ed4a7c865148ea1b2e06dac",
+          "label": "FXI",
+          "variable": "close",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "8ceb827a356de8ce8347f9338162b84284e90b87cfbf3d62b91d9f04aa117162",
           "label": "CRC",
           "variable": "vwap",
@@ -17644,6 +17788,14 @@
           "id": "8e215dd8e78080456fc29e3745124843ed8a2d86716c795971ea90cb08fddb9c",
           "label": "HAYW",
           "variable": "open",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "8e257ec42a9a3d215c7afa559bd7a3dc0fd12392a2ff3d9e38dfd3a0a47349d8",
+          "label": "FXI",
+          "variable": "vwap",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -18467,6 +18619,14 @@
         {
           "id": "957b099471d3b27fee55fc338f34be15754af9051199d342cd7fa138e8f7cbf3",
           "label": "QTWO",
+          "variable": "vwap",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "9583e5021142bfbcf6a0a59a3eafa56cc556fabbade3eff39d6a5a09446cbe21",
+          "label": "EEM",
           "variable": "vwap",
           "source": "Alpaca",
           "native_seconds": 900.0,
@@ -21665,6 +21825,14 @@
           "mask": 0
         },
         {
+          "id": "b026e5aa2b8f4e1f1a2f41c8c63e3f4af920760fec36b89ade885919acdaafd0",
+          "label": "EEM",
+          "variable": "close",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "b0273201d8fb37efe8f764a1e290487d6571df5613f84bf621cbfcc9cca6e3c8",
           "label": "EAT",
           "variable": "trade_count",
@@ -21899,6 +22067,14 @@
         {
           "id": "b25cb137ee1f3c71217c4ed4e42cb61d9dee311364da7f61cc091f1e5310bdfc",
           "label": "PUMP",
+          "variable": "high",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "b263468c9c01d6b186582d8556d167a1f57a923b8fb19d29fcfe4bc4db4a09f2",
+          "label": "BND",
           "variable": "high",
           "source": "Alpaca",
           "native_seconds": 900.0,
@@ -22900,6 +23076,22 @@
           "id": "ba6089747dd4daa0135dc99f9b82450bb972c8a8bb8215584f1ba7895d60984b",
           "label": "SPGI",
           "variable": "volume",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "ba71a1006e26280044c57fb100c924e2a67fe06852e85e253d8c8bb7b00ca39b",
+          "label": "INDA",
+          "variable": "close",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "ba9531a67062506e7f8c6ad9873d14e72a4cd2628d2b09f57c05e1ca94e57d77",
+          "label": "EEM",
+          "variable": "high",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -24116,6 +24308,14 @@
           "id": "c5b0a8d46b6116994fb2629e5a1edb18f9511a44c8fd90d47df279c77f9436be",
           "label": "NFG",
           "variable": "close",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "c5bf7784568bdbceb631c41c04a6865470e578a5aba40459803208e7b2d4df24",
+          "label": "VEA",
+          "variable": "low",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -26041,6 +26241,14 @@
           "mask": 0
         },
         {
+          "id": "d3e2698675df784c4c736c8d0071cdfb2dab354777930a608c8053ace66b735e",
+          "label": "EEM",
+          "variable": "low",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "d402d3bdfb7fe8ec19b0c65e280d7c112d5e94ced1dedeaf53d6770060de3392",
           "label": "SA",
           "variable": "volume",
@@ -26052,6 +26260,14 @@
           "id": "d40e030c5e2dfe10447d7dbdf0ce5882ea93f158d38c671f0d28244dc3a59db9",
           "label": "NKE",
           "variable": "low",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "d4268892092eba9abe38741fef447e460322eda4169b10882db160a9f3be57c9",
+          "label": "VEA",
+          "variable": "open",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -27132,6 +27348,14 @@
           "id": "de1eb2371fdd68ca5966d8c555a15a677c891e69aee08374d3b9853de083779a",
           "label": "DOLE",
           "variable": "trade_count",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "de273d9535d4631a938dfded639c11b3f3b17e1ce43f1f13ae56a7f439b735ce",
+          "label": "EEM",
+          "variable": "open",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -29705,6 +29929,14 @@
           "mask": 0
         },
         {
+          "id": "f16ecb2e41f9a6a84312e00245346c0c6781b20ddd6b6e21ac2f6e0ee9a4e2a4",
+          "label": "INDA",
+          "variable": "low",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
           "id": "f179e08bb31f41a279619e6c1c88b250999b41851f6b1ef15d495074c6630690",
           "label": "AVNT",
           "variable": "open",
@@ -31004,6 +31236,14 @@
           "id": "fbbf0b05eece1aff8c5df451ee6eb881ce02ffd71b501ec954ee9077a678f27a",
           "label": "PDBC",
           "variable": "high",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
+          "mask": 0
+        },
+        {
+          "id": "fbc64079f94583206e258459d77db466e7abac51ec762d2f2b08aa7dd0df2e9d",
+          "label": "BND",
+          "variable": "close",
           "source": "Alpaca",
           "native_seconds": 900.0,
           "mask": 0
@@ -32430,6 +32670,14 @@
           "variable": "adf_short_volume_exempt",
           "source": "Massive",
           "native_seconds": null,
+          "mask": 8
+        },
+        {
+          "id": "0f78116d5740034dd43199db6bbe694b3592bc1729e8faca0f658c4dc13a2bc2",
+          "label": "TLT",
+          "variable": "volume",
+          "source": "Alpaca",
+          "native_seconds": 900.0,
           "mask": 8
         },
         {
@@ -61868,14 +62116,6 @@
           "id": "07c4756cb682b4a2e97a7838888676424069ce9a64aa897e6ec8c5243b62eed6",
           "label": "6BF.F \u00b7 market=Frankfurt, source=Yahoo chart query2, currency=EUR",
           "variable": "close",
-          "source": "Daily global equity export",
-          "native_seconds": 86400.0,
-          "mask": 14
-        },
-        {
-          "id": "07c58e7558ec5254fd7e892d570b0d7b3dea4c14fb8dae56ca102ffe4394f170",
-          "label": "900902.SS \u00b7 market=Shanghai, source=Yahoo chart query2, currency=USD",
-          "variable": "open",
           "source": "Daily global equity export",
           "native_seconds": 86400.0,
           "mask": 14
