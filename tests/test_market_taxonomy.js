@@ -12,6 +12,16 @@ assert.match(market.describe('stocks','COPX').exposure,/mining compan/i);
 assert.equal(market.describe('stocks','GDX').kind,'Equity ETF');
 assert.equal(market.describe('stocks','XLE').kind,'Equity ETF');
 assert.equal(market.describe('stocks','TLT').kind,'Bond ETF');
+for (const symbol of ['EEM','VEA','INDA','FXI']) {
+ assert.equal(market.describe('stocks',symbol).kind,'Equity ETF');
+ assert.equal(market.groupFor('stocks',symbol),'equities');
+}
+for (const symbol of ['IEF','BND']) {
+ assert.equal(market.describe('stocks',symbol).kind,'Bond ETF');
+ assert.equal(market.groupFor('stocks',symbol),'bonds');
+}
+assert.match(market.describe('stocks','INDA').exposure,/India/);
+assert.match(market.describe('stocks','IEF').exposure,/Treasury/);
 assert.match(market.describe('stocks','TIP').exposure,/inflation-linked bonds/i);
 assert.equal(market.describe('stocks','AAPL').sector,'Technology');
 assert.match(market.describe('stocks','AAPL').sectorScheme,/Nasdaq/);

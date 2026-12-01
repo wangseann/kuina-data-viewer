@@ -2,7 +2,7 @@
  * Instrument type and economic exposure are distinct. No holdings inferred.
  * Company sectors: Nasdaq21Nov2026 snapshot plus five issuer-based overrides;
  * this is a display classification, not GICS.
- * Fund exposures: issuer descriptions checked30Nov2026; unknown stays explicit.
+ * Fund exposures: issuer descriptions checked30Nov–1Dec2026; unknown stays explicit.
  * Static module: works in the private offline inspector without network access.
  */
 (function(root) {
@@ -809,6 +809,42 @@
     "exposure": "Consumer discretionary companies",
     "reference": "https://www.ssga.com/us/en/intermediary/fund-finder",
     "market": "equities"
+  },
+  "EEM": {
+    "kind": "Equity ETF",
+    "exposure": "Emerging-market equities",
+    "reference": "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf",
+    "market": "equities"
+  },
+  "VEA": {
+    "kind": "Equity ETF",
+    "exposure": "Developed-market equities outside the US",
+    "reference": "https://advisors.vanguard.com/investments/products/vea/vanguard-ftse-developed-markets-etf",
+    "market": "equities"
+  },
+  "INDA": {
+    "kind": "Equity ETF",
+    "exposure": "India equities",
+    "reference": "https://www.ishares.com/us/products/239659/ishares-msci-india-etf-inda",
+    "market": "equities"
+  },
+  "FXI": {
+    "kind": "Equity ETF",
+    "exposure": "China large-cap equities listed in Hong Kong",
+    "reference": "https://www.ishares.com/us/products/239536/ishares-china-largecap-etf",
+    "market": "equities"
+  },
+  "IEF": {
+    "kind": "Bond ETF",
+    "exposure": "US Treasury bonds with 7–10 years remaining maturity",
+    "reference": "https://www.ishares.com/us/products/239456/ishares-7-10-year-treasury-bond-etf",
+    "market": "bonds"
+  },
+  "BND": {
+    "kind": "Bond ETF",
+    "exposure": "Broad US investment-grade bonds",
+    "reference": "https://advisors.vanguard.com/investments/products/bnd/vanguard-total-bond-market-etf",
+    "market": "bonds"
   }
 };
 
