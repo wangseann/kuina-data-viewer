@@ -57,7 +57,10 @@ for (const category of ['stocks','crypto','commodities','currencies','derivative
 for (const file of ['index.html','quality-details.html','explorer.html','matrices.html']) {
  const page=fs.readFileSync(require('node:path').join(__dirname,'../docs',file),'utf8');
  assert.ok(!page.includes('<<<<<<<') && !page.includes('>>>>>>>'),file+' must have no merge markers');
- assert.ok(page.includes('market-taxonomy.js'),file+' must load the shared classifier');
+ const scripts=[...page.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match=>match[1]);
+ const loadsThroughQualityViewer=scripts.includes('quality-series.js') &&
+   fs.readFileSync(require.resolve('../docs/quality-series.js'),'utf8').includes("await import('./market-taxonomy.js')");
+ assert.ok(scripts.includes('market-taxonomy.js') || loadsThroughQualityViewer,file+' must load the shared classifier');
 }
 for (const symbol of ['NEE','DUK','SO','AEP','SRE','EXC','XEL','ED','WEC','D','PEG','ETR','DTE','PPL','AEE','ES']) {
  const item=market.describe('stocks',symbol);

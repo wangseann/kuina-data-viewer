@@ -47,7 +47,36 @@ window.KuinaRhoLines = (() => {
     return spans;
   }
 
+  // Match the saved plots' sector and market palette.
+  const bandColors = {
+    commodities: '#1f77b4', crypto: '#ff7f0e', derivatives: '#2ca02c',
+    weather: '#ab88d0', tweets: '#9555b2',
+    'basic materials': '#856344', 'consumer discretionary': '#c34e83',
+    'consumer staples': '#386641', energy: '#ee801d', finance: '#3558a3',
+    'health care': '#16a89d', industrials: '#8056a5', miscellaneous: '#67737c',
+    'real estate': '#c1a348', technology: '#0786bf', telecommunications: '#ab4338',
+    utilities: '#758f33', 'funds & etps': '#42434d'
+  };
+
+  function axisStrip(axis, bands) {
+    const strip = document.createElement('span');
+    strip.className = 'compact-strip strip-' + axis;
+    strip.setAttribute('aria-hidden', 'true');
+    for (let start = 0; start < bands.length;) {
+      let end = start + 1;
+      while (end < bands.length && bands[end] === bands[start]) end++;
+      const segment = document.createElement('span');
+      segment.style.backgroundColor = bandColors[bands[start].toLowerCase()] || '#808080';
+      segment.style.flexGrow = end - start;
+      strip.append(segment);
+      start = end;
+    }
+    return strip;
+  }
+
   function setup(names, instruments, fields, dialog, enableHover, clearHover) {
+    const bands = names.map(([, , category]) => category.split(' · ').pop());
+    const fullStrips = {row: axisStrip('row', bands), col: axisStrip('col', bands)};
     const controllers = new Map();
     let modal = null;
     const panels = [...document.querySelectorAll('fieldset[data-line-view]')];
@@ -79,7 +108,9 @@ window.KuinaRhoLines = (() => {
         const frame=document.createElement('span');
         frame.className='compact-frame';
         const canvas=document.createElement('canvas');
-        frame.append(canvas);
+        const peerAxis = group.axis === 'row' ? 'col' : 'row';
+        frame.append(canvas, fullStrips[peerAxis].cloneNode(true),
+          axisStrip(group.axis, group.indices.map(index => bands[index])));
         const horizontal=group.axis==='row';
         const selected=group.indices.length;
         const rowCount=horizontal ? selected : n;
