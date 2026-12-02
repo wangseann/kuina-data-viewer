@@ -1,5 +1,5 @@
 {
-  "assessment_utc": "2026-12-01T11:22:01.935887+00:00",
+  "assessment_utc": "2026-12-02T11:43:22.782271+00:00",
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
   "requirements": {
     "max_native_seconds": 900,
@@ -8,11 +8,11 @@
   "schema": 4,
   "types": [
     {
-      "confirmed_series": 4305,
-      "confirmed_units": 698,
+      "confirmed_series": 4235,
+      "confirmed_units": 684,
       "excluded_measured": 130794,
-      "excluded_missing_evidence": 296,
-      "excluded_series": 131090,
+      "excluded_missing_evidence": 366,
+      "excluded_series": 131160,
       "failure_masks": [
         {
           "count": 3631,
@@ -23,7 +23,7 @@
           "mask": 5
         },
         {
-          "count": 391,
+          "count": 461,
           "mask": 8
         },
         {
@@ -92,6 +92,10 @@
         {
           "count": 7452,
           "id": "inconsistent_ohlc"
+        },
+        {
+          "count": 98,
+          "id": "input_identity_unverified"
         },
         {
           "count": 187,
@@ -226,8 +230,8 @@
       "source_failures": 0
     },
     {
-      "confirmed_series": 10,
-      "confirmed_units": 2,
+      "confirmed_series": 15,
+      "confirmed_units": 7,
       "excluded_measured": 1069762,
       "excluded_missing_evidence": 581,
       "excluded_series": 1070343,
