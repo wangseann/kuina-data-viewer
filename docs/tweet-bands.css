@@ -1,0 +1,10 @@
+.tweet-account-strip { position: absolute; display: flex; pointer-events: none; }
+.tweet-account-strip > span { flex-basis: 0; }
+.tweet-account-strip.account-row { flex-direction: column; }
+.tweet-account-key i { display: inline-block; width: .9rem; height: .9rem; border-radius: 2px; vertical-align: -.1rem; }
+.tweet-market-swatch { background-color: #9555b2; margin-right: .35rem; }
+.compact-frame:has(.tweet-account-strip) { --gutter: 16px; }
+.compact-frame:has(.tweet-account-strip) .strip-row { left: 7px; }
+.compact-frame:has(.tweet-account-strip) .strip-col { top: 7px; }
+.compact-frame .account-row { left: 0; top: var(--gutter); bottom: var(--gutter); width: 5px; }
+.compact-frame .account-col { top: 0; left: var(--gutter); right: var(--gutter); height: 5px; }

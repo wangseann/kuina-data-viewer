@@ -74,7 +74,7 @@ window.KuinaRhoLines = (() => {
     return strip;
   }
 
-  function setup(names, instruments, fields, dialog, enableHover, clearHover) {
+  function setup(names, instruments, fields, dialog, enableHover, clearHover, tweetBands) {
     const bands = names.map(([, , category]) => category.split(' · ').pop());
     const fullStrips = {row: axisStrip('row', bands), col: axisStrip('col', bands)};
     const controllers = new Map();
@@ -111,6 +111,7 @@ window.KuinaRhoLines = (() => {
         const peerAxis = group.axis === 'row' ? 'col' : 'row';
         frame.append(canvas, fullStrips[peerAxis].cloneNode(true),
           axisStrip(group.axis, group.indices.map(index => bands[index])));
+        tweetBands?.compact(frame, group.axis, group.indices);
         const horizontal=group.axis==='row';
         const selected=group.indices.length;
         const rowCount=horizontal ? selected : n;
@@ -126,7 +127,7 @@ window.KuinaRhoLines = (() => {
         const canvas=block.querySelector('canvas');
         const horizontal=group.axis==='row';
         const selected=group.indices.length;
-        const side=enlarged ? n : Math.max(1, Math.min(n,block.clientWidth-20));
+        const side=enlarged ? n : Math.max(1, Math.min(n,block.clientWidth-(tweetBands ? 32 : 20)));
         // A square-root scale gives sparse selections more space while dense selections still shrink.
         const fraction=selected/n;
         const thinSide=Math.min(side,selected*22,Math.round(side*Math.sqrt(fraction)+20*(1-fraction)));

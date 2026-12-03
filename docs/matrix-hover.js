@@ -172,7 +172,8 @@ async function start() {
   }
 
   document.querySelectorAll('.plot-preview').forEach(surface=>enable(surface));
-  const lines=window.KuinaRhoLines?.setup(names,instruments,fieldNames,dialog,enable,clear);
+  const tweetBands = window.KuinaTweetBands?.setup(names, bounds);
+  const lines=window.KuinaRhoLines?.setup(names,instruments,fieldNames,dialog,enable,clear,tweetBands);
   document.querySelectorAll('figure a[href]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
