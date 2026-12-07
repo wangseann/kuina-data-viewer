@@ -8,25 +8,24 @@
   <link rel="stylesheet" href="matrices.css?v=rho-strength">
   <script defer src="market-taxonomy.js"></script>
   <link rel="stylesheet" href="tweet-bands.css">
-  <script defer src="tweet-bands.js"></script>
-  <script defer src="rho-lines.js?v=share-only"></script>
-  <script defer src="matrix-hover.js?v=rho-strength"></script>
+  <link rel="stylesheet" href="matrix-revision.css">
+  <script defer src="matrix-revision.js"></script>
 </head>
 <body>
-<main data-matrix-index="assets/matrix-sector-index-20261130.json">
+<main data-revision-root="assets/matrix-revision-20261203/original3972" data-matrix-index="assets/matrix-sector-index-20261130.json">
   <nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="sources.html">Find new data</a><a href="unique.html">Assignments</a><a href="matrices.html" aria-current="page">Matrix plots</a></nav>
   <header>
     <h1>Relationship matrices</h1>
     <p id="matrix-snapshot">Matrix snapshot: 3,972 eligible series. The overview may include newer additions.</p>
     <p><strong>3,972 series in these matrices</strong> · 1 October 2024 through 30 September 2026 (UTC)</p>
-    <p>Each square compares two recorded fields. In the directional plots, the row supplies the history used to reconstruct the column at the same time. All plots use the same series order. The coloured strips mark 10 commodity, 90 crypto, 6 derivative, 3,865 Stocks / ETFs and 1 weather field. Company equities are grouped by Nasdaq display sector, then ticker and field. In the main plots, every comparison within the same instrument label and dataset category is displayed as zero (off-white). For example, both a stock’s close versus itself and its high versus its close appear off-white. A thin off-white guide marks the diagonal in the small previews. Grey means the score is undefined.</p>
+    <p>Each square compares two recorded fields. In the directional plots, the row supplies the history used to reconstruct the column at the same time. Cross-map skill and rho difference share the selected order within each view; Pearson and CCM gain retain their saved sector order. The coloured strips mark 10 commodity, 90 crypto, 6 derivative, 3,865 Stocks / ETFs and 1 weather field. Company equities are grouped by Nasdaq display sector, then ticker and field. With Between instruments selected, every comparison within the same instrument label and dataset category is displayed as zero (off-white). All fields masks only exact self-comparisons; the saved main Pearson and CCM gain plots retain the between-instrument mask. For example, both a stock’s close versus itself and its high versus its close appear off-white. The saved Pearson and CCM gain previews retain a thin off-white diagonal guide. Grey means the score is undefined.</p>
     <p id="matrix-help"></p>
   <p class="sentiment-bin-link"><a href="sentiment-bin-1-20261201-attempt01.html">Verified market + tweet bin: 4,175 fields · 7 handles × 29 scores</a></p>
 </header>
   <nav class="views" aria-label="Jump to a view"><a href="#changes">15-minute returns and changes</a><a href="#levels">Recorded levels</a></nav>
   <aside class="sector-panel" id="stock-sectors" aria-labelledby="sector-heading">
-    <h2 id="sector-heading">Saved axis order: company sectors and listed funds</h2>
-    <p>This Stocks / ETFs matrix snapshot contains 610 tickers and 3,865 fields. Each sector forms a contiguous block, followed by funds and exchange-traded products. Company sector is separate from fund exposure. The overview now groups commodity-linked ETPs with Commodities and bond funds with Bonds. These saved matrix images retain their original source-category axis order; hover shows each series’ current market-exposure group. COPX, GDX and XME hold mining-company equities. Hover a cell for the shared instrument and exposure classification. The axis strips show display-group membership. The colours inside the matrix show relationship scores.</p>
+    <h2 id="sector-heading">Sector / market axis key</h2>
+    <p>This Stocks / ETFs matrix snapshot contains 610 tickers and 3,865 fields. In sector order, each sector forms a contiguous block, followed by funds and exchange-traded products. Cross-map and rho difference plots also offer clustering by similar outgoing cross-map profiles; their strips and labels follow that order. Company sector is separate from fund exposure. The overview now groups commodity-linked ETPs with Commodities and bond funds with Bonds. The saved Pearson and CCM gain images retain their original source-category axis order; hover shows each series’ current market-exposure group. COPX, GDX and XME hold mining-company equities. Hover a cell for the shared instrument and exposure classification. The axis strips show display-group membership. The colours inside the matrix show relationship scores.</p>
     <ul class="sector-key"><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#856344"/></svg> Basic Materials</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#c34e83"/></svg> Consumer Discretionary</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#386641"/></svg> Consumer Staples</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#ee801d"/></svg> Energy</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#3558a3"/></svg> Finance</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#16a89d"/></svg> Health Care</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#8056a5"/></svg> Industrials</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#67737c"/></svg> Miscellaneous</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#c1a348"/></svg> Real Estate</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#0786bf"/></svg> Technology</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#ab4338"/></svg> Telecommunications</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#758f33"/></svg> Utilities</li><li><svg aria-hidden="true" width="14" height="14"><rect width="14" height="14" rx="2" fill="#42434d"/></svg> Funds &amp; ETPs</li></ul>
     <details><summary>Sector counts, tickers and axis positions</summary>
       <div class="table-scroll"><table><thead><tr><th scope="col">Group</th><th scope="col">Tickers</th><th scope="col">Fields</th><th scope="col">Row / column range</th></tr></thead><tbody>
@@ -38,8 +37,7 @@
     </details>
     <details><summary>Fund and ETP exposures in these matrices</summary><ul id="matrix-fund-exposures"></ul><p>Links show issuer descriptions. Unclassified exposures stay explicit. Company sectors use the Nasdaq snapshot; fund exposures describe their investment objectives.</p></details>
   </aside>
-  <aside class="method"><p><strong>Looking for relationships that ordinary correlation misses?</strong>
-    See the weak-correlation examples for <a href="#changes-examples">15-minute changes</a> or <a href="#levels-examples">recorded levels</a>. Red in the difference matrix means cross-map skill exceeds signed Pearson correlation. A strongly negative Pearson score can also produce red, even when cross-map skill is weak. Cross-map skill and CCM gain can flag relationships worth testing, including ones driven by a common market factor. Neither establishes cause and effect.</p></aside>
+  <aside class="method"><p><strong>Rho difference: cross-map rho − |Pearson rho|.</strong> Red is positive: cross-map skill exceeds the strength of linear association. Blue is negative: absolute Pearson correlation is higher. Negative Pearson correlations contribute their absolute strength. The full difference range is −2 to +1; gray means undefined and off-white means zero or masked. The two scores use different evaluation periods. These descriptive comparisons do not establish cause and effect.</p></aside>
   <section id="changes" aria-labelledby="changes-title">
     <h2 id="changes-title">15-minute returns and changes</h2>
     <p>This view asks whether the series move together from one 15-minute reading to the next. A price rise from $100 to $102 and a rise from $50 to $51 both count as the same 2% move (stored as a log return). For other fields we subtract the previous reading. If volume goes from 1,000 shares to 1,200, the change is +200 shares. We only compare readings exactly 15 minutes apart.</p>
@@ -49,10 +47,11 @@
         <span class="plot-preview"><img src="assets/matrices-by-sector/between/returns_changes/pearson.png?v=clean-axes" alt="Pearson correlation heatmap for 15-minute returns and changes, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/returns_changes/pearson.png?v=clean-axes">Open full-size pearson correlation plot</a>
         <a href="assets/matrices-by-sector/fields/returns_changes/pearson.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
-      <figure id="changes-cxm">
-        <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Higher positive scores mean closer agreement with the observed values.</p></figcaption>
-        <span class="plot-preview"><img src="assets/matrices-by-sector/between/returns_changes/cxm.png?v=clean-axes" alt="Cross-map skill heatmap for 15-minute returns and changes, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/returns_changes/cxm.png?v=clean-axes">Open full-size cross-map skill plot</a>
-        <a href="assets/matrices-by-sector/fields/returns_changes/cxm.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
+      <figure id="changes-cxm" data-revision-metric="cxm">
+        <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Order by sector or by similarity of outgoing cross-map profiles across other series.</p></figcaption>
+        <div class="revision-scale scale-cxm" aria-label="Cross-map color scale: blue minus one, off-white zero, red plus one"><span>−1</span><span>0</span><span>+1</span></div>
+        <div class="revision-plots" aria-label="Cross-map skill for 15-minute returns and changes"><p>Loading verified rendered products…</p></div>
+        <a class="figure-link" href="#">Inspect cross-map skill and open full-size PNG</a>
       </figure>
       <figure id="changes-ccm_delta">
         <figcaption><h3>CCM gain</h3><p>How much cross-map skill changes when the library grows from 5% to 100% of the available training examples. Positive values mean the larger library improved reconstruction.</p></figcaption>
@@ -61,42 +60,29 @@
       </figure>
       <div class="line-filter-slot" id="changes-rho-filter">
         <fieldset class="line-filter" data-line-view="returns_changes" disabled>
-          <legend>Filter the rho difference matrices</legend>
-          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. The slider sets the share of other fields that must meet the selected rule. Choose both directions to see each in its own plot.</p>
+          <legend>Matrix order, comparisons and rho difference filter</legend>
+          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per eligible field under the selected comparison mask. Missing comparisons earn no matches. The slider sets the share of other fields that must meet the selected rule. Choose both directions to see each in its own plot.</p>
           <div class="line-controls">
-            <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds signed Pearson rho</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
+            <label>Axis order<select name="order"><option value="sector">Sector / market order</option><option value="hierarchical" selected>Similar outgoing cross-map profiles</option></select></label>
+            <label>Comparisons<select name="mask"><option value="between">Between instruments</option><option value="fields">All fields (exact self-comparisons masked)</option></select></label>
+            <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds |Pearson rho|</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
             <label>Keep<select name="direction"><option value="rows">Horizontal rows</option><option value="columns">Vertical columns</option><option value="either">Rows or columns</option></select></label>
             <label class="line-slider">Minimum share of other fields <output data-share>0%</output><input name="share" type="range" min="0" max="100" step="0.1" value="0"></label>
             <button type="button" data-reset>Reset</button>
           </div>
-          <p class="line-rule">A strongly negative correlation can also produce a large advantage. To focus on weak correlation, the stricter rule requires |Pearson rho| ≤ 0.10 and cross-map rho ≥ 0.50. Both must hold for the same pair. These patterns can also arise from shared drivers or trading schedules.</p>
+          <p class="line-rule">A win requires Δ &gt; 0. The stricter rule also requires |Pearson rho| ≤ 0.10 and cross-map rho ≥ 0.50 for the same pair. Missing comparisons earn no matches; the denominator includes all eligible fields under the selected mask.</p>
           <p class="line-status" role="status">Loading line counts…</p>
-          <details class="line-rank"><summary>Ranked matches</summary><label>Rank by <select name="rank"><option value="breadth">Largest share of matching fields</option><option value="median">Strongest typical advantage among matches</option></select></label><p class="line-rule">The median is the middle advantage among matching fields. Its range reflects the plot’s colour precision (1/32 rho). Use the share slider to require broader support.</p><div class="line-lists"></div><button type="button" data-more hidden>Show 10 more</button></details>
+          <details class="line-rank"><summary>Ranked matches</summary><label>Rank by <select name="rank"><option value="breadth">Largest share of matching fields</option><option value="median">Strongest typical advantage among matches</option></select></label><p class="line-rule">The median is the exact middle positive Δ among matching fields. Ranking uses the selected mask and current axis order. Use the share slider to require broader support.</p><div class="line-lists"></div><button type="button" data-more hidden>Show 10 more</button></details>
         </fieldset>
       </div>
-      <figure id="changes-difference" data-line-metric="signed">
-        <figcaption><h3>Rho difference matrix (signed)</h3><p><strong>Red</strong> means cross-mapping scored higher. <strong>Blue</strong> means signed Pearson correlation scored higher. Off-white marks a tie or a comparison displayed as zero. The difference is Pearson minus cross-map rho (−2 to +2). The two scores use different evaluation periods.</p></figcaption>
-        <span class="plot-preview"><img src="assets/matrices-by-sector/between/returns_changes/difference.png?v=clean-axes" alt="Rho difference matrix (signed) heatmap for 15-minute returns and changes, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/returns_changes/difference.png?v=clean-axes">Open full-size signed rho difference matrix</a>
-        <a href="assets/matrices-by-sector/fields/returns_changes/difference.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
-      </figure>
-      <figure id="changes-crossmap-advantage" data-line-metric="red">
-        <figcaption><h3>Rho difference matrix (red only)</h3><p>Red shows how much cross-map skill exceeds signed Pearson correlation, on a scale from 0 to 2. Cells that were blue in the two-colour plot are set to zero (off-white), along with ties and masked comparisons. Grey means the difference is undefined.</p></figcaption>
-        <span class="plot-preview"><img src="assets/matrices-by-sector/between/returns_changes/crossmap-advantage.png?v=clean-axes" alt="Rho difference matrix (red only) heatmap for 15-minute returns and changes, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/returns_changes/crossmap-advantage.png?v=clean-axes">Open full-size red-only rho difference matrix</a>
-        <a href="assets/matrices-by-sector/fields/returns_changes/crossmap-advantage.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
+      <div class="revision-dendrogram"></div>
+      <figure id="changes-difference" data-revision-metric="signed">
+        <figcaption><h3>Rho difference</h3><p><strong>Δ = cross-map rho − |Pearson rho|.</strong> Red is positive, blue is negative. Negative differences remain visible in the standard rule. The stricter rule displays only matching positive cells; all other defined comparisons become off-white. Selected rows or columns keep the selected axis order.</p></figcaption>
+        <div class="revision-scale" aria-label="Difference color scale: blue minus two, off-white zero, red plus one"><span>−2</span><span>0</span><span>+1</span></div>
+        <div class="revision-plots" aria-label="Rho difference for 15-minute returns and changes"><p>Loading verified rendered products…</p></div>
+        <a class="figure-link" href="#">Inspect rho difference and open full-size PNG</a>
       </figure>
     </div>
-    <details class="examples" id="changes-examples" open>
-      <summary>Strong cross-maps with weak correlation · 15-minute returns and changes</summary>
-      <p>Up to five instrument-label pairs ranked by cross-map skill, requiring |Pearson correlation| ≤ 0.10 and cross-map skill ≥ 0.50. Each pair appears once, with its highest-scoring field combination and direction.</p>
-      <p>Every example below uses a closing-price return to reconstruct an opening-price return. The history includes the previous close, which can track the next open closely for related instruments. Check that timing before interpreting the scores.</p>
-      <div class="table-scroll"><table><thead><tr><th scope="col">Reconstruct from</th><th scope="col">Reconstruct this field</th><th scope="col">Pearson</th><th scope="col">Cross-map</th><th scope="col">Difference</th></tr></thead><tbody>
-        <tr><td>GLD / close</td><td>IAU / open</td><td>0.032</td><td>0.987</td><td>-0.955</td></tr>
-        <tr><td>USO / close</td><td>LIGHT.CMD/USD / open</td><td>-0.019</td><td>0.941</td><td>-0.960</td></tr>
-        <tr><td>LIGHT.CMD/USD / close</td><td>BRENT.CMD/USD / open</td><td>-0.004</td><td>0.923</td><td>-0.927</td></tr>
-        <tr><td>QQQ / close</td><td>SPY / open</td><td>-0.030</td><td>0.920</td><td>-0.950</td></tr>
-        <tr><td>USO / close</td><td>BRENT.CMD/USD / open</td><td>-0.009</td><td>0.905</td><td>-0.914</td></tr>
-      </tbody></table></div>
-    </details>
   </section>
   <section id="levels" aria-labelledby="levels-title">
     <h2 id="levels-title">Recorded levels</h2>
@@ -107,10 +93,11 @@
         <span class="plot-preview"><img src="assets/matrices-by-sector/between/levels/pearson.png?v=clean-axes" alt="Pearson correlation heatmap for recorded levels, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/levels/pearson.png?v=clean-axes">Open full-size pearson correlation plot</a>
         <a href="assets/matrices-by-sector/fields/levels/pearson.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
       </figure>
-      <figure id="levels-cxm">
-        <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Higher positive scores mean closer agreement with the observed values.</p></figcaption>
-        <span class="plot-preview"><img src="assets/matrices-by-sector/between/levels/cxm.png?v=clean-axes" alt="Cross-map skill heatmap for recorded levels, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/levels/cxm.png?v=clean-axes">Open full-size cross-map skill plot</a>
-        <a href="assets/matrices-by-sector/fields/levels/cxm.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
+      <figure id="levels-cxm" data-revision-metric="cxm">
+        <figcaption><h3>Cross-map skill</h3><p>How well the row reconstructs the column in the final 20% of the window, using examples from the first 80%. Order by sector or by similarity of outgoing cross-map profiles across other series.</p></figcaption>
+        <div class="revision-scale scale-cxm" aria-label="Cross-map color scale: blue minus one, off-white zero, red plus one"><span>−1</span><span>0</span><span>+1</span></div>
+        <div class="revision-plots" aria-label="Cross-map skill for recorded levels"><p>Loading verified rendered products…</p></div>
+        <a class="figure-link" href="#">Inspect cross-map skill and open full-size PNG</a>
       </figure>
       <figure id="levels-ccm_delta">
         <figcaption><h3>CCM gain</h3><p>How much cross-map skill changes when the library grows from 5% to 100% of the available training examples. Positive values mean the larger library improved reconstruction.</p></figcaption>
@@ -119,46 +106,34 @@
       </figure>
       <div class="line-filter-slot" id="levels-rho-filter">
         <fieldset class="line-filter" data-line-view="levels" disabled>
-          <legend>Filter the rho difference matrices</legend>
-          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per field from another instrument. Missing comparisons earn no matches. The slider sets the share of other fields that must meet the selected rule. Choose both directions to see each in its own plot.</p>
+          <legend>Matrix order, comparisons and rho difference filter</legend>
+          <p>A horizontal line represents one row reconstructing many columns. A vertical line represents one column reconstructed by many rows. A match counts once per eligible field under the selected comparison mask. Missing comparisons earn no matches. The slider sets the share of other fields that must meet the selected rule. Choose both directions to see each in its own plot.</p>
           <div class="line-controls">
-            <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds signed Pearson rho</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
+            <label>Axis order<select name="order"><option value="sector">Sector / market order</option><option value="hierarchical" selected>Similar outgoing cross-map profiles</option></select></label>
+            <label>Comparisons<select name="mask"><option value="between">Between instruments</option><option value="fields">All fields (exact self-comparisons masked)</option></select></label>
+            <label>Count a cell when<select name="criterion"><option value="win">Cross-map rho exceeds |Pearson rho|</option><option value="strict">Weak correlation and strong cross-map skill</option></select></label>
             <label>Keep<select name="direction"><option value="rows">Horizontal rows</option><option value="columns">Vertical columns</option><option value="either">Rows or columns</option></select></label>
             <label class="line-slider">Minimum share of other fields <output data-share>0%</output><input name="share" type="range" min="0" max="100" step="0.1" value="0"></label>
             <button type="button" data-reset>Reset</button>
           </div>
-          <p class="line-rule">A strongly negative correlation can also produce a large advantage. To focus on weak correlation, the stricter rule requires |Pearson rho| ≤ 0.10 and cross-map rho ≥ 0.50. Both must hold for the same pair. These patterns can also arise from shared drivers or trading schedules.</p>
+          <p class="line-rule">A win requires Δ &gt; 0. The stricter rule also requires |Pearson rho| ≤ 0.10 and cross-map rho ≥ 0.50 for the same pair. Missing comparisons earn no matches; the denominator includes all eligible fields under the selected mask.</p>
           <p class="line-status" role="status">Loading line counts…</p>
-          <details class="line-rank"><summary>Ranked matches</summary><label>Rank by <select name="rank"><option value="breadth">Largest share of matching fields</option><option value="median">Strongest typical advantage among matches</option></select></label><p class="line-rule">The median is the middle advantage among matching fields. Its range reflects the plot’s colour precision (1/32 rho). Use the share slider to require broader support.</p><div class="line-lists"></div><button type="button" data-more hidden>Show 10 more</button></details>
+          <details class="line-rank"><summary>Ranked matches</summary><label>Rank by <select name="rank"><option value="breadth">Largest share of matching fields</option><option value="median">Strongest typical advantage among matches</option></select></label><p class="line-rule">The median is the exact middle positive Δ among matching fields. Ranking uses the selected mask and current axis order. Use the share slider to require broader support.</p><div class="line-lists"></div><button type="button" data-more hidden>Show 10 more</button></details>
         </fieldset>
       </div>
-      <figure id="levels-difference" data-line-metric="signed">
-        <figcaption><h3>Rho difference matrix (signed)</h3><p><strong>Red</strong> means cross-mapping scored higher. <strong>Blue</strong> means signed Pearson correlation scored higher. Off-white marks a tie or a comparison displayed as zero. The difference is Pearson minus cross-map rho (−2 to +2). The two scores use different evaluation periods.</p></figcaption>
-        <span class="plot-preview"><img src="assets/matrices-by-sector/between/levels/difference.png?v=clean-axes" alt="Rho difference matrix (signed) heatmap for recorded levels, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/levels/difference.png?v=clean-axes">Open full-size signed rho difference matrix</a>
-        <a href="assets/matrices-by-sector/fields/levels/difference.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
-      </figure>
-      <figure id="levels-crossmap-advantage" data-line-metric="red">
-        <figcaption><h3>Rho difference matrix (red only)</h3><p>Red shows how much cross-map skill exceeds signed Pearson correlation, on a scale from 0 to 2. Cells that were blue in the two-colour plot are set to zero (off-white), along with ties and masked comparisons. Grey means the difference is undefined.</p></figcaption>
-        <span class="plot-preview"><img src="assets/matrices-by-sector/between/levels/crossmap-advantage.png?v=clean-axes" alt="Rho difference matrix (red only) heatmap for recorded levels, grouped by dataset type, company sector and funds" width="2070" height="1890" loading="lazy"><svg viewBox="0 0 2070 1890" aria-hidden="true" focusable="false"><path d="M291 255 L1462 1426" stroke="#f7f6f6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></span><a class="figure-link" href="assets/matrices-by-sector/between/levels/crossmap-advantage.png?v=clean-axes">Open full-size red-only rho difference matrix</a>
-        <a href="assets/matrices-by-sector/fields/levels/crossmap-advantage.png?v=clean-axes">Compare fields within the same instrument (only exact self-comparisons zeroed)</a>
+      <div class="revision-dendrogram"></div>
+      <figure id="levels-difference" data-revision-metric="signed">
+        <figcaption><h3>Rho difference</h3><p><strong>Δ = cross-map rho − |Pearson rho|.</strong> Red is positive, blue is negative. Negative differences remain visible in the standard rule. The stricter rule displays only matching positive cells; all other defined comparisons become off-white. Selected rows or columns keep the selected axis order.</p></figcaption>
+        <div class="revision-scale" aria-label="Difference color scale: blue minus two, off-white zero, red plus one"><span>−2</span><span>0</span><span>+1</span></div>
+        <div class="revision-plots" aria-label="Rho difference for recorded levels"><p>Loading verified rendered products…</p></div>
+        <a class="figure-link" href="#">Inspect rho difference and open full-size PNG</a>
       </figure>
     </div>
-    <details class="examples" id="levels-examples" open>
-      <summary>Strong cross-maps with weak correlation · Recorded levels</summary>
-      <p>Up to five instrument-label pairs ranked by cross-map skill, requiring |Pearson correlation| ≤ 0.10 and cross-map skill ≥ 0.50. Each pair appears once, with its highest-scoring field combination and direction.</p>
-      <div class="table-scroll"><table><thead><tr><th scope="col">Reconstruct from</th><th scope="col">Reconstruct this field</th><th scope="col">Pearson</th><th scope="col">Cross-map</th><th scope="col">Difference</th></tr></thead><tbody>
-        <tr><td>OGN / low</td><td>MOD / high</td><td>-0.094</td><td>0.910</td><td>-1.004</td></tr>
-        <tr><td>OKLO / trade_count</td><td>OGE / trade_count</td><td>0.082</td><td>0.902</td><td>-0.820</td></tr>
-        <tr><td>LAC / trade_count</td><td>PRU / trade_count</td><td>0.056</td><td>0.896</td><td>-0.840</td></tr>
-        <tr><td>IONQ / trade_count</td><td>DTM / trade_count</td><td>0.019</td><td>0.895</td><td>-0.876</td></tr>
-        <tr><td>PLTR / trade_count</td><td>FHI / trade_count</td><td>0.095</td><td>0.893</td><td>-0.798</td></tr>
-      </tbody></table></div>
-    </details>
   </section>
 <dialog id="matrix-detail" aria-labelledby="detail-title">
   <div class="detail-header"><h2 id="detail-title">Inspect matrix</h2><button type="button" autofocus>Close</button></div>
-  <p>Hover or tap to identify a series. Arrow keys move one index at a time. Enlarge to give each index at least one screen pixel.</p>
-  <div class="detail-tools"><label><input type="checkbox"> Enlarge index spacing</label><a class="png-link">Open unfiltered PNG</a></div>
+  <p>Hover or tap to identify a series. Arrow keys move one index at a time. Enlarge for wider index spacing. Filtered previews may be sampled; the full PNG retains every matrix cell.</p>
+  <div class="detail-tools"><label><input type="checkbox"> Enlarge index spacing</label><a class="png-link">Open full PNG before line filtering</a></div>
   <div class="detail-pane"><span class="plot-preview"><img alt="Matrix inspector" width="2070" height="1890"></span></div>
 </dialog>
 </main>

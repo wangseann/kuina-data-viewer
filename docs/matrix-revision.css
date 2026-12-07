@@ -1,0 +1,87 @@
+.revision-plots {
+  overflow: auto;
+  max-width: 100%;
+  padding-top: 0.5rem;
+}
+.revision-frame {
+  display: block;
+  max-width: max-content;
+  margin: 0.5rem auto 1rem;
+}
+.revision-frame canvas {
+  max-width: 100%;
+  height: auto;
+}
+.revision-dimensions {
+  display: block;
+  font-size: 0.85rem;
+}
+.revision-dendrogram {
+  grid-column: 1 / -1;
+  overflow: auto;
+  background: white;
+}
+.revision-dendrogram img {
+  display: block;
+  width: 100%;
+  min-width: 500px;
+  height: 150px;
+}
+.revision-dendrogram p {
+  margin: 0.5rem;
+  font-size: 0.85rem;
+}
+.revision-cursor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.cursor-row {
+  border-top: 1px dashed #173c52;
+}
+.cursor-col {
+  border-left: 1px dashed #173c52;
+}
+.revision-frame .cursor-row {
+  transform: translateY(var(--gutter));
+  margin-left: var(--gutter);
+}
+.revision-frame .cursor-col {
+  transform: translateX(var(--gutter));
+  margin-top: var(--gutter);
+}
+#matrix-detail:has(.detail-tools input:checked) .revision-frame {
+  max-width: none;
+}
+#matrix-detail .revision-frame canvas {
+  max-width: none;
+}
+.revision-scale {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  position: relative;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.revision-scale::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9px;
+  background: linear-gradient(to right, #053061, #f7f6f6 66.667%, #67001f);
+}
+.revision-scale span:nth-child(2) {
+  position: absolute;
+  left: 66.667%;
+}
+.scale-cxm::before {
+  background: linear-gradient(to right, #6bacd0, #f7f6f6 50%, #67001f);
+}
+.scale-cxm span:nth-child(2) {
+  left: 50%;
+}
+.revision-frame img {
+  display: block;
+  max-width: none;
+}

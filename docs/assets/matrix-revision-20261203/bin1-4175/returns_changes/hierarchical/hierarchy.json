@@ -1,0 +1,1 @@
+{"method":"average","dissimilarity":"1-Pearson(outgoing cross-map profiles)","profile_targets":"Shared finite targets excluding both compared fields","minimum_shared_targets":3,"flat_profile_policy":"unsupported","missing_policy":"max2","missing_unordered_pairs":0,"imputed_active_pairs":0,"clustered_fields":4175,"identity_before_display_mask":true,"isolated_public_ordinals":[]}
