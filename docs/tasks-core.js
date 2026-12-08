@@ -2,7 +2,8 @@
 (function (root) {
   'use strict';
   const TYPES = {stocks:'Stocks / ETFs',crypto:'Crypto',commodities:'Commodities',currencies:'Currencies',derivatives:'Derivatives',economics:'Economics',gdelt:'GDELT / news','prediction-markets':'Prediction markets',sentiment:'Tweets / Sentiments',emotions:'Emotions',trade:'Trade',weather:'Weather / rivers',reddit:'Reddit','other-markets':'Indices / bonds / other'};
-  const PEOPLE = ['juan','emily','brian','amir','seann','taha','saswato','th','jion','vitoria','olga'];
+  const PEOPLE = ['juan','emily','brian','amir','seann','taha','saswato','th','jion','vitoria','olga','linh'];
+  const ELEVEN_PEOPLE = PEOPLE.slice(0,11);
   const LEGACY_PEOPLE = ['juan','emily','brian','amir','seann','taha','saswato','th','jion'];
   const STATUSES = {available:'Available',assigned:'Assigned · ready for agent',active:'In progress',blocked:'Blocked',awaiting_verification:'Work reported · review pending',verified:'Verified complete',batched:'Divided into review batches',queued:'Legacy assignment'};
   const KINDS = {triage:'Inspect and plan',metadata:'Resolve metadata',preflight:'Check source feasibility',collection:'Collect missing data'};
@@ -27,7 +28,7 @@
     timestamp(data.updated_at);
     keys(data.profile,['max_interval_seconds','min_years','unexplained_gaps_allowed']);
     if (data.profile.max_interval_seconds !== 900 || data.profile.min_years !== 2 || data.profile.unexplained_gaps_allowed !== 0) throw Error('Task board does not use our eligibility requirements');
-    if (!Array.isArray(data.people) || ![LEGACY_PEOPLE.length,PEOPLE.length].includes(data.people.length) || !Array.isArray(data.tasks) || data.tasks.length > (batched?20000:10000)) throw Error('Invalid task roster or size');
+    if (!Array.isArray(data.people) || ![LEGACY_PEOPLE.length,ELEVEN_PEOPLE.length,PEOPLE.length].includes(data.people.length) || !Array.isArray(data.tasks) || data.tasks.length > (batched?20000:10000)) throw Error('Invalid task roster or size');
     const personCounts = manual ? ['assigned','active','awaiting_verification','verified','remaining_series'] : ['queued','active','awaiting_verification','verified','load',...(batched?['batched','remaining_series']:[])];
     const ids = new Set();
     for (const person of data.people) {
@@ -37,7 +38,7 @@
       for (const field of personCounts) count(person[field]);
     }
     const roster = new Set(ids);
-    if (![LEGACY_PEOPLE,PEOPLE].some(people=>people.length === roster.size && people.every(id=>roster.has(id)))) throw Error('Invalid task roster');
+    if (![LEGACY_PEOPLE,ELEVEN_PEOPLE,PEOPLE].some(people=>people.length === roster.size && people.every(id=>roster.has(id)))) throw Error('Invalid task roster');
     ids.clear();
     for (const task of data.tasks) {
       const extras = manual ? ['parent_id','batch_number','batch_total','assignment_issue'] : ['effort',...(batched?['lead','parent_id','batch_number','batch_total']:[])];

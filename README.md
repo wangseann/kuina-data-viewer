@@ -1,7 +1,7 @@
 # Kuina dataset quality counts
 
 Current pages: **Overview** (`docs/index.html`), **Find new data**
-(`docs/sources.html`), and **Assignments** (`docs/unique.html`). The overview
+(`docs/sources.html`), and **Matrix plots** (`docs/matrices.html`). The overview
 retains the category series blocks and hover details. Older audit explanations
 and methods remain in its collapsed details section.
 

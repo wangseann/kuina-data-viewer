@@ -31,7 +31,7 @@ class AgentProtocolTests(unittest.TestCase):
         self.assertNotIn('v3 admission before collection', ' '.join(p['workflow']))
     def test_transport_roster_requirements_privacy_and_claim_boundary_unchanged(self):
         p=protocol();self.assertEqual({v['id']:v['name']for v in p['participants']},PEOPLE)
-        self.assertEqual(len(p['participants']),11)
+        self.assertEqual(len(p['participants']),12)
         self.assertEqual(p['requirements'],dict(max_native_interval_seconds=900,minimum_calendar_years=2,unexplained_gaps_allowed=0))
         self.assertFalse(p['claims']['website_creates_worker_claim']);self.assertFalse(p['claims']['automatic_expiry'])
         r=p['assignment_requests'];payload=dict(version=r['version'],action='assign',task_id='unique-example',person='juan')

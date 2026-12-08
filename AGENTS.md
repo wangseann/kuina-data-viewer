@@ -4,7 +4,7 @@ Publish only viewer source and the strict counts metadata accepted by counts.py.
 Never commit dataset observations, data-bearing HTML exports, timestamp arrays,
 credentials or private collection targets, paths and agent reports. The user's
 November 2026 task-manager request authorizes the eleven volunteer names (including Vitoria and Olga) and a
-whitelisted public task-status snapshot. The user's latest decision makes GitHub the
+whitelisted public task-status snapshot. Linh was added to the public roster on 8 December 2026. The user's latest decision makes GitHub the
 authority for permanent confirmed assignments and embedded immutable issue
 receipts. Kuina retains private data, worker proofs, collection scopes and
 scientific reports. Preserve all imported claims and reservations; missing

@@ -37,7 +37,7 @@ function renderActions(task,person,manual) {
     return actions;
   }
   if (task.status === 'available') {
-    const link=node('a','Choose a unique batch');link.href='unique.html';actions.append(link);
+    const link=node('a','Find new data');link.href='sources.html#investigations';actions.append(link);
   } else if (task.status === 'assigned' && task.assignee === person) {
     if (Number.isSafeInteger(task.assignment_issue) && task.assignment_issue > 0) {
       actions.append(commandButton('Prepare original assignment','python3 -B "$KUINA_TASK_MANAGER" --hub "$KUINA_TASK_HUB" prepare-work '+task.id+' --person '+person+' --assignment-issue '+task.assignment_issue));

@@ -123,7 +123,7 @@ SCRIPT = r"""(() => {
   const identity = document.getElementById('source-job-person');
   const list = document.getElementById('source-job-list');
   const note = document.getElementById('source-job-note');
-  const stages = {open:'Open',reserved:'Reserved · waiting for agent start',active:'Agent working',blocked:'Blocked · see private report',finished:'Finished collecting · audit pending',verified:'Verified work'};
+  const stages = {open:'Open',reserved:'Reserved · waiting for agent start',active:'Agent working',blocked:'Blocked · see private report',finished:'Work reported complete',verified:'Verified work'};
   let current = JSON.parse(initial.textContent);
   const people = new Map(current.people.map(p => [p.id,p.name]));
   function valid(data) {
@@ -152,32 +152,63 @@ SCRIPT = r"""(() => {
     let start='';
     if(job.stage==='reserved') start=cli+'prepare-work '+job.id+' --person '+person+' --assignment-issue '+job.assignment_issue+'\n'+
       'Submit the returned start URL using the original GitHub account; wait for confirmation. On your own Native account, run:\n'+cli+'claim --proof-sha256 PREPARATION_HASH\n';
-    if(job.state==='finished') return 'Collection was already reported finished. Read the existing private report; do not start another worker or repeat collection. A matching quality audit is still required.';
+    if(job.state==='finished') return 'Work was already reported finished. Read the existing private report before planning follow-up work. Collected data requires a matching quality audit.';
     return 'Read AGENT_TASKS.md in the private hub and resolve its current KUINA_TASK_MANAGER and KUINA_TASK_HUB. Resume an existing worker first; never create a second claim.\n'+
       cli+'show '+job.id+'\n'+start+
       cli+'read-batch '+job.id+'\n'+
+      'Follow the recorded job scope. For a metadata investigation, review documentation and report findings only. A provider reservation covers all its rows and keeps new collection scopes separate.\n'+
       'Current source-work policy: https://github.com/wangseann/kuina-data-viewer/blob/main/coordination/SOURCE_JOBS.md#continue-without-coordinator-handoffs\n'+
       'Your confirmed provider assignment and actual Native claim authorize routine work within scope. Do not wait for coordinator admission or plan-verification receipts. This current policy supersedes legacy receipt-handoff wording in frozen job descriptions.\n'+
-      'Inspect existing data and overlaps, record your exact scope and bounded resource plan privately, and run your own technical preflight. If metadata cannot establish completeness, use bounded provisional qualification under the current policy; keep observations unfilled and remote. Eligibility still requires a matching independent audit.\n'+
+      'Only for a job that includes collection: inspect existing data and overlaps, record scope and resources privately, and run technical preflight. If metadata cannot establish completeness, use bounded provisional qualification under the current policy; keep observations unfilled and remote. Eligibility still requires a matching independent audit.\n'+
       cli+'report '+job.id+' --person '+person+' --status in_progress --note "Private progress evidence"\n'+
       cli+'report '+job.id+' --person '+person+' --status completed --note "Private artifact hashes, coverage evidence and omissions"\n'+
       'Use --status blocked if qualification or collection cannot finish. Do not put private evidence in GitHub issues. Finished collection awaits a matching eligibility audit.';
   }
+  function reservationLink(job) {
+    const link=document.createElement('a');
+    if (job.state==='open') {
+      if (!people.has(identity.value)) {
+        link.textContent='Choose your name to claim';
+        link.href='#source-job-person';
+        link.addEventListener('click',()=>identity.focus());
+        return link;
+      }
+      link.textContent='Claim via GitHub';
+      link.href=claimURL(job);
+    } else {
+      link.textContent='Confirmed assignment';
+      link.href='https://github.com/wangseann/kuina-data-viewer/issues/'+job.assignment_issue;
+    }
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    return link;
+  }
+  function ownership(job) {
+    return ({open:'Open',in_progress:'In progress',finished:'Finished'})[job.state]+(job.assignee?' · '+people.get(job.assignee):'');
+  }
   function render() {
+    const providers=new Map(current.jobs.map(job=>[job.provider,job]));
+    for (const cell of document.querySelectorAll('td[data-source-id]')) {
+      const job=providers.get(cell.dataset.provider);
+      cell.replaceChildren();
+      if (!job) {
+        cell.textContent='Awaiting provider registration';
+        continue;
+      }
+      const status=document.createElement('strong');
+      status.textContent=ownership(job);
+      const action=document.createElement('small');
+      action.append(reservationLink(job));
+      cell.append(status,action);
+    }
     list.replaceChildren();
     for (const job of current.jobs) {
       const card=document.createElement('article');card.className='source-job';
       const title=document.createElement('h3');title.textContent=job.provider;card.append(title);
       const scope=document.createElement('p');scope.textContent=job.sector;card.append(scope);
-      const state=document.createElement('strong');state.textContent=({open:'Open',in_progress:'In progress',finished:'Finished'})[job.state]+(job.assignee?' · '+people.get(job.assignee):'');card.append(state);
+      const state=document.createElement('strong');state.textContent=ownership(job);card.append(state);
       const detail=document.createElement('small');detail.textContent=stages[job.stage];card.append(detail);
-      if (job.state==='open') {
-        const link=document.createElement('a');link.textContent=identity.value?'Claim via GitHub':'Choose your name to claim';
-        if (people.has(identity.value)) {link.href=claimURL(job);link.target='_blank';link.rel='noopener noreferrer';}
-        card.append(link);
-      } else {
-        const link=document.createElement('a');link.textContent='Confirmed assignment';link.href='https://github.com/wangseann/kuina-data-viewer/issues/'+job.assignment_issue;card.append(link);
-      }
+      card.append(reservationLink(job));
       const copy=document.createElement('button');copy.type='button';copy.textContent='Copy agent instructions';
       copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(instructions(job));note.textContent='Agent instructions copied. Reservations do not start an agent.';}catch{note.textContent='Clipboard unavailable; use the agent guide linked above.';}});card.append(copy);
       list.append(card);
@@ -198,15 +229,13 @@ def panel(jobs):
     validate_snapshot(jobs)
     options = ''.join('<option value="'+key+'">'+html.escape(name)+'</option>' for key, name in PEOPLE.items())
     payload = json.dumps(jobs, sort_keys=True, separators=(',', ':')).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
-    return ('<section id="source-jobs"><h2>Confirmed free-source jobs</h2>'
-            '<p>Open → In progress (person) → Finished (person). Inspect existing data and verify coverage before collection. '
-            'Finished means the owner reported completion; data eligibility requires a separate audit.</p>'
-            '<p>Already claimed? <a href="https://github.com/wangseann/kuina-data-viewer/blob/main/coordination/SOURCE_JOBS.md#continue-without-coordinator-handoffs">Continue without coordinator admission or plan-verification receipts</a>. '
-            'Use the existing worker; collection completion and data eligibility are separate.</p>'
-            '<p><a href="https://github.com/wangseann/kuina-data-viewer/blob/main/coordination/SOURCE_JOBS.md">Agent setup and posting guide</a> · '
-            '<a href="https://github.com/wangseann/kuina-data-viewer/issues/new?title=%5BKuina%20source%20proposal%5D&amp;body=Provider%3A%0AMarket%20and%20sector%3A%0AOfficial%20documentation%20URL%3A%0AFree%20access%20evidence%3A%0ANative%20interval%20and%20history%3A%0ANo%20private%20paths%2C%20credentials%20or%20observations.">Propose a free source</a></p>'
-            '<label>I am<select id="source-job-person"><option value="">Choose your name</option>'+options+'</select></label> '
-            '<button id="source-job-refresh" type="button">Refresh progress</button>'
-            '<p id="source-job-note" role="status">Submit a claim and wait for confirmation before starting. Jobs do not launch agents automatically.</p>'
-            '<div id="source-job-list" class="source-job-list"></div></section>'
+    return ('<div id="source-jobs"><label><strong>I am</strong> <select id="source-job-person"><option value="">Choose your name</option>'+options+'</select></label> '
+            '<button id="source-job-refresh" type="button">Refresh assignments</button>'
+            '<p id="source-job-note" role="status">Choose your name, click Claim via GitHub beside an open source, then submit the prefilled issue. '
+            'The first confirmed claim reserves the provider across its rows. Refresh assignments to see the owner.</p>'
+            '<details><summary>Confirmed free-source jobs and agent instructions</summary>'
+            '<p>After confirmation, copy the instructions for your provider. '
+            '<a href="https://github.com/wangseann/kuina-data-viewer/blob/main/coordination/SOURCE_JOBS.md#continue-without-coordinator-handoffs">Agent setup and source-work guide</a></p>'
+            '<div id="source-job-list" class="source-job-list"></div></details>'
+            '<p><a href="https://github.com/wangseann/kuina-data-viewer/issues/new?title=%5BKuina%20source%20proposal%5D&amp;body=Provider%3A%0AMarket%20and%20sector%3A%0AOfficial%20documentation%20URL%3A%0AFree%20access%20evidence%3A%0ANative%20interval%20and%20history%3A%0ANo%20private%20paths%2C%20credentials%20or%20observations.">Propose a free source</a></p></div>'
             '<script id="source-jobs-data" type="application/json">'+payload+'</script>')

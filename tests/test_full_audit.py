@@ -10,10 +10,11 @@ def full_snapshot():
     return dict(schema=3,audit_utc='2026-11-09T15:00:00Z',types=rows)
 
 class FullAuditTests(unittest.TestCase):
-    def test_full_dashboard_navigation_has_new_batches_and_legacy_assignments(self):
+    def test_full_dashboard_navigation_has_sources_and_audit_pages(self):
         from counts import render as render_overview
         page=render_overview(full_snapshot())
-        for link in ['<a href="unique.html">Assignments</a>', '<a href="sources.html">Find new data</a>',
+        self.assertNotIn('href="unique.html"',page)
+        for link in ['<a href="sources.html">Find new data</a>',
                      '<a href="quality-details.html">Full quality audit and series names</a>',
                      '<a href="gaps.html">Gap allowance</a>']:
             self.assertTrue(link in page,'Missing current or archived navigation link: '+link)

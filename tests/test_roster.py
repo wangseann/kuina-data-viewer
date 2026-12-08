@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from coordination.github_claims import Native, parse_request
+from coordination.github_claims import Native, parse_request, process_issue
 from coordination.task_manager import Hub, digest, read, validate_public_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,11 +21,11 @@ class RosterTests(unittest.TestCase):
             hub.seed(read(ROOT / 'docs/summary.json'))
             hub.enable_self_service()
             originals = hub.tasks()
-            existing = originals[2]
+            existing = originals[3]
             hub.claim(existing['id'], 'juan')
             owner_path = hub.root / 'work-claims' / existing['id'] / 'owner.json'
             existing_owner = owner_path.read_bytes()
-            for number, (person, name) in enumerate((('vitoria', 'Vitoria'), ('olga', 'Olga')), 51):
+            for number, (person, name) in enumerate((('vitoria', 'Vitoria'), ('olga', 'Olga'), ('linh', 'Linh')), 51):
                 with self.subTest(person=person):
                     task = originals[number - 51]
                     payload = dict(version=1, action='assign', task_id=task['id'], person=person)
@@ -39,7 +39,7 @@ class RosterTests(unittest.TestCase):
                     self.assertEqual(owner['task_sha256'], digest(task))
                     hub.report(task['id'], person, 'completed', 'Private evidence')
                     snapshot = hub.snapshot()
-                    self.assertEqual(len(snapshot['people']), 11)
+                    self.assertEqual(len(snapshot['people']), 12)
                     row = next(p for p in snapshot['people'] if p['id'] == person)
                     self.assertEqual((row['name'], row['awaiting_verification']), (name, 1))
                     self.assertEqual(hub.request_status(task['id'], number)['person'], person)
@@ -52,6 +52,31 @@ class RosterTests(unittest.TestCase):
             self.assertEqual(owner_path.read_bytes(), existing_owner)
             self.assertTrue(all('effort' not in t and 'lead' not in t for t in hub.snapshot()['tasks']))
 
+    def test_linh_request_confirms_only_after_isolated_authority_receipt(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            hub = Hub(Path(temporary) / 'hub')
+            hub.init()
+            hub.seed(read(ROOT / 'docs/summary.json'))
+            hub.enable_self_service()
+            task = hub.tasks()[0]
+            payload = dict(version=1, action='assign', task_id=task['id'], person='linh')
+            issue = dict(number=501, title='[Kuina claim] ' + task['id'],
+                         body='<!-- kuina-request-v1\n' + json.dumps(payload) + '\n-->',
+                         user={'login': 'synthetic-volunteer'})
+            native = Native('mock', '/unused', '/unused')
+            native.requires_receipt = True
+            results = []
+            class Github:
+                def finish(self, source, result):
+                    results.append(result)
+            with patch.object(native, 'status', side_effect=hub.assignment_status), \
+                 patch.object(native, 'request_status', side_effect=hub.request_status), \
+                 patch.object(native, 'assign', side_effect=hub.assign):
+                result = process_issue(issue, Github(), native, 'coordinator')
+            self.assertEqual((result['status'], results[0]['person']), ('confirmed', 'linh'))
+            self.assertEqual(hub.request_status(task['id'], 501)['person'], 'linh')
+            self.assertEqual(hub.assignment_status(task['id'])['assignment_issue'], 501)
+
     def test_rollout_accepts_only_complete_old_or_new_roster(self):
         with tempfile.TemporaryDirectory() as temporary:
             hub = Hub(Path(temporary) / 'hub')
@@ -59,13 +84,16 @@ class RosterTests(unittest.TestCase):
             hub.seed(read(ROOT / 'docs/summary.json'))
             hub.enable_self_service()
             new = hub.snapshot()
-        self.assertEqual(len(new['people']), 11)
+        self.assertEqual(len(new['people']), 12)
         self.assertTrue(all(t['status'] == 'available' for t in new['tasks']))
         self.assertIs(validate_public_snapshot(new), new)
         old = copy.deepcopy(new)
         old['people'] = [p for p in old['people'] if p['id'] in LEGACY]
         self.assertEqual({p['id'] for p in old['people']}, set(LEGACY))
         self.assertIs(validate_public_snapshot(old), old)
+        eleven = copy.deepcopy(new)
+        eleven['people'] = [p for p in eleven['people'] if p['id'] != 'linh']
+        self.assertIs(validate_public_snapshot(eleven), eleven)
         for missing in (('olga',), ('jion', 'olga'), ('jion',)):
             invalid = copy.deepcopy(new)
             invalid['people'] = [p for p in invalid['people'] if p['id'] not in missing]

@@ -105,6 +105,15 @@
       "awaiting_verification": 0,
       "verified": 0,
       "remaining_series": 0
+    },
+    {
+      "id": "linh",
+      "name": "Linh",
+      "assigned": 0,
+      "active": 0,
+      "awaiting_verification": 0,
+      "verified": 0,
+      "remaining_series": 0
     }
   ],
   "tasks": [

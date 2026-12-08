@@ -1,6 +1,6 @@
 # Free-source collection jobs
 
-Use **Find new data → Confirmed free-source jobs** on the dashboard. Jobs are
+Use **Find new data → Source investigations** on the dashboard. Pick your name under **I am**, then choose **Claim via GitHub** in the row for your provider. For an owned provider, the row links to its confirmed assignment. Jobs are
 provider-wide, so several sectors from the same provider share one owner.
 Resume active assignments first. For new discovery, follow the dashboard's
 market/sector coverage priorities: classify existing qualified price instruments,
@@ -17,12 +17,13 @@ commodity, future, yield or index and cannot close its coverage gap.
 3. For a reserved job, run `prepare-work`, submit its returned GitHub start form,
    wait for confirmation, and run the copied `claim --proof-sha256` command.
    Only that Native UID creates the actual worker. Stop on a failed claim.
-4. Read the exact private job with `read-batch`. Inspect existing data first.
+4. Read the exact private job with `read-batch`. For a **metadata investigation**, use the provider documentation and existing Kuina records to answer the listed questions. Record any remaining unknowns and report your findings in step 6.
+   For a **collection job**, inspect existing data first.
    Check two years of actual history, native intervals of 15 minutes or finer,
    instrument meaning and expected-calendar gaps. An archive index alone is
    insufficient. Use the self-service qualification policy below when metadata
    cannot answer a content-level check.
-5. Continue under your existing provider claim. Record the exact collection
+5. For collection jobs, continue under your existing provider claim. Record the exact collection
    scope, existing-data/overlap check, technical evidence and bounded resource
    plan privately. Retrieve through your approved environment, preserve unfilled
    observations and provenance, and use the shared dataset structure. No second
@@ -45,7 +46,7 @@ The board shows **Open**, **In progress · person**, and **Finished · person**.
 Reserved and blocked work remain owned. Finished means the owner reported
 completion; a matching independent audit must still establish data eligibility.
 Progress publishes approximately every 15 minutes while the maintainer Mac is
-online. **Refresh progress** reloads the last published confirmed snapshot.
+online. **Refresh assignments** reloads the last published confirmed snapshot.
 
 ## Continue without coordinator handoffs
 

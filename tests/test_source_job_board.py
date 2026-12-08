@@ -54,7 +54,7 @@ class SourceBoardTests(unittest.TestCase):
         jobs=self.snapshot()
         for suffix,state,stage,person,issue in [('reserved','in_progress','reserved','seann',42),
                                                ('finished','finished','finished','juan',43)]:
-            item=copy.deepcopy(jobs['jobs'][0]);item.update(id='unique-source-'+suffix,
+            item=copy.deepcopy(jobs['jobs'][0]);item.update(id='unique-source-'+suffix,provider=suffix,source_ids=[suffix],
                 state=state,stage=stage,assignee=person,assignment_issue=issue)
             jobs['jobs'].append(item)
         with tempfile.TemporaryDirectory() as folder:

@@ -18,10 +18,8 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from counts import FULL_ISSUES, IDS, validate as validate_summary
+from coordination.participants import PEOPLE, LEGACY_PEOPLE, PUBLIC_ROSTERS
 
-PEOPLE = {name.lower(): name for name in
-          ('Juan', 'Emily', 'Brian', 'Amir', 'Seann', 'Taha', 'Saswato', 'TH', 'Jion', 'Vitoria', 'Olga')}
-LEGACY_PEOPLE = frozenset(('juan', 'emily', 'brian', 'amir', 'seann', 'taha', 'saswato', 'th', 'jion'))
 PROFILE = {'max_interval_seconds': 900, 'min_years': 2, 'unexplained_gaps_allowed': 0}
 IDENTITY = ('provider', 'instrument', 'venue', 'feed', 'currency', 'adjustment')
 SCOPE_FIELDS = set(IDENTITY) | {'start', 'end', 'native_interval_seconds',
@@ -104,13 +102,13 @@ def overlaps(left, right):
 
 
 def public_roster(people):
-    """Accept complete historical snapshots during the eleven-person rollout."""
+    """Accept complete historical snapshots from the nine-, eleven- and twelve-person rosters."""
     require(isinstance(people, list), 'invalid public roster')
     ids = []
     for person in people:
         require(isinstance(person, dict) and isinstance(person.get('id'), str), 'invalid public person')
         ids.append(person['id'])
-    require(len(ids) == len(set(ids)) and set(ids) in (LEGACY_PEOPLE, set(PEOPLE)),
+    require(len(ids) == len(set(ids)) and set(ids) in PUBLIC_ROSTERS,
             'invalid public roster')
     return {person: PEOPLE[person] for person in ids}
 

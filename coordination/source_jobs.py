@@ -44,6 +44,22 @@ required before dataset eligibility changes. Never publish private evidence in i
 """
 
 
+INVESTIGATION_INSTRUCTIONS = """This provider-wide assignment is metadata investigation only.
+Inspect existing Kuina metadata and retained assignments first; reuse verified findings.
+Read public provider documentation and availability indexes for the listed source IDs.
+Determine free access, instrument/feed identity, native cadence, two-year history,
+calendar/gap evidence, terms and any unresolved access or scientific limitations.
+Do not download observations, initiate collection, create accounts or bypass access,
+rate limits or paid restrictions. Registration is not evidence of series eligibility.
+Report metadata findings or blockers privately through the existing assignment manager
+as the actual claiming UID/person. Preserve existing owners and frozen work scopes.
+Additional rows for an already assigned provider map to its owner for investigation;
+they do not expand a frozen collection scope. Crypto collection remains paused.
+"""
+JOB_INSTRUCTIONS = {'preflight_then_collection': INSTRUCTIONS,
+                    'metadata_investigation': INVESTIGATION_INSTRUCTIONS}
+
+
 def validate_manifest(value):
     closed(value, ('schema', 'base_generation', 'jobs'))
     require(value['schema'] == 'kuina-private-source-jobs-v1' and
@@ -66,9 +82,10 @@ def validate_manifest(value):
             sources.add(source)
         require(job['category'] in ('stocks', 'crypto', 'commodities', 'currencies', 'other-markets'),
                 'Unknown source-job category')
-        require((job['window_start'], job['window_end_exclusive'], job['kind']) ==
-                ('2024-10-01', '2026-10-01', 'preflight_then_collection'), 'Source policy changed')
-        require(isinstance(job['instructions'], str) and job['instructions'] == INSTRUCTIONS,
+        require((job['window_start'], job['window_end_exclusive']) ==
+                ('2024-10-01', '2026-10-01') and job['kind'] in JOB_INSTRUCTIONS, 'Source policy changed')
+        require(isinstance(job['instructions'], str) and
+                job['instructions'] == JOB_INSTRUCTIONS[job['kind']],
                 'Reviewed source-admission instructions required')
         require(instant(job['confirmed_at']) <= instant(now()), 'Invalid confirmation time')
     return value
@@ -79,8 +96,9 @@ def public_definition(job):
                 definition_sha256=sha(encoded(job)))
 
 
-def confirm(sources, source_ids, generation, previous=None):
+def confirm(sources, source_ids, generation, previous=None, *, kind='preflight_then_collection'):
     import acquisition
+    require(kind in JOB_INSTRUCTIONS, 'Unknown source-job kind')
     acquisition.validate(sources)
     selected = [r for r in sources['sources'] if r['id'] in source_ids]
     require(len(source_ids) == len(set(source_ids)) == len(selected) and selected,
@@ -92,12 +110,13 @@ def confirm(sources, source_ids, generation, previous=None):
     validate_manifest(value)
     require(value['base_generation'] == generation, 'Existing source-job generation differs')
     provider = selected[0]['provider']
-    category = {'forex': 'currencies', 'indices': 'other-markets', 'bonds': 'other-markets'}.get(
+    category = {'forex': 'currencies', 'indices': 'other-markets',
+                'bonds': 'other-markets', 'futures': 'other-markets'}.get(
         selected[0]['market'], selected[0]['market'])
     identity = dict(provider=provider, source_ids=sorted(source_ids), generation=generation)
     job = dict(id=PREFIX+sha(encoded(identity))[:24], source_ids=sorted(source_ids), provider=provider,
                category=category, confirmed_at=now(), window_start='2024-10-01',
-               window_end_exclusive='2026-10-01', kind='preflight_then_collection', instructions=INSTRUCTIONS)
+               window_end_exclusive='2026-10-01', kind=kind, instructions=JOB_INSTRUCTIONS[kind])
     value['jobs'].append(job)
     return validate_manifest(value)
 
@@ -207,11 +226,13 @@ def main():
     parser.add_argument('--source-ids', nargs='+', required=True)
     parser.add_argument('--base-generation', required=True)
     parser.add_argument('--previous', type=Path)
+    parser.add_argument('--kind', choices=JOB_INSTRUCTIONS, default='preflight_then_collection')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--public-out', type=Path, required=True)
     args = parser.parse_args()
     previous = json.loads(args.previous.read_text()) if args.previous else None
-    value = confirm(json.loads(args.sources.read_text()), args.source_ids, args.base_generation, previous)
+    value = confirm(json.loads(args.sources.read_text()), args.source_ids, args.base_generation, previous,
+                    kind=args.kind)
     for path, data in [(args.out, value), (args.public_out, dict(
             schema='kuina-public-source-job-definitions-v1', jobs=[public_definition(j) for j in value['jobs']]))]:
         with path.open('xb') as stream:

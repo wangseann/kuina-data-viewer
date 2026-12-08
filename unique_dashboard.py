@@ -10,10 +10,11 @@ import json
 from pathlib import Path
 import re
 
+from coordination.participants import PEOPLE, PUBLIC_ROSTERS
+
 SUMMARY_SCHEMA = 'kuina-unique-public-summary-v1'
 ELIGIBILITY_SUMMARY_SCHEMA = 'kuina-unique-public-summary-v2'
 TASK_SCHEMA = 'kuina-unique-public-tasks-v1'
-PEOPLE = dict(juan='Juan',emily='Emily',brian='Brian',amir='Amir',seann='Seann',taha='Taha',saswato='Saswato',th='TH',jion='Jion',vitoria='Vitoria',olga='Olga')
 CATEGORIES = dict(stocks='Stocks / ETFs',crypto='Crypto',commodities='Commodities',currencies='Currencies',derivatives='Derivatives',economics='Economics',gdelt='GDELT / news',sentiment='Tweets / Sentiments',emotions='Emotions',trade='Trade',weather='Weather / rivers',reddit='Reddit',**{'prediction-markets':'Prediction markets','other-markets':'Indices / bonds / other'})
 STATUSES = dict(available='Available',assigned='Assigned',active='In progress',blocked='Blocked',awaiting_verification='Awaiting verification',verified='Verified work')
 BLOCKERS = frozenset('gaps resolution history meaning timing source_unavailable identity_review legacy_reservation unverified'.split())
@@ -69,12 +70,13 @@ def validate(summary,tasks):
         require(category['unique_work_targets']<=category['distinct_measurement_groups']<=category['stored_numeric_series'],'Inconsistent series, measurement and work counts')
         require(category['targets_with_saved_eligible_fields']<=category['unique_work_targets'] and category['unresolved_identity_targets']<=category['unique_work_targets'],'Inconsistent target counts')
         categories[category['id']]=category
-    require(type(tasks['people']) is list and len(tasks['people'])==len(PEOPLE),'All eleven participants required')
+    require(type(tasks['people']) is list,'Public participant roster required')
     roster={}
     for person in tasks['people']:
         keys(person,('id','name'))
         require(type(person['id']) is str and person['id'] in PEOPLE and person['name']==PEOPLE[person['id']] and person['id'] not in roster,'Unexpected participant identity')
         roster[person['id']]=person['name']
+    require(set(roster) in PUBLIC_ROSTERS,'Complete supported participant roster required')
     require(type(tasks['batches']) is list and len(tasks['batches'])<=20000,'At most20000 public batches allowed')
     seen=set();scope={key:[0,0] for key in categories}
     for batch in tasks['batches']:
@@ -116,7 +118,7 @@ def require_active_batches(tasks):
 
 
 CORE_SCRIPT = r"""const KuinaUnique = (() => {
-  const PEOPLE = new Set(['juan','emily','brian','amir','seann','taha','saswato','th','jion','vitoria','olga']);
+  const PEOPLE = new Set(['juan','emily','brian','amir','seann','taha','saswato','th','jion','vitoria','olga','linh']);
   const CATEGORIES = new Set(['stocks','crypto','commodities','currencies','derivatives','economics','gdelt','prediction-markets','sentiment','emotions','trade','weather','reddit','other-markets']);
   const FINANCIAL = new Set(['stocks','crypto','commodities','currencies','derivatives','other-markets']);
   function claimable(batch) {

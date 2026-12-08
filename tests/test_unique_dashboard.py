@@ -40,8 +40,22 @@ class UniqueDashboardTests(unittest.TestCase):
             with self.assertRaises(ValueError):dashboard.validate(summary,tasks)
         summary,tasks=fixtures();tasks['people'][0]['name']='Someone else'
         with self.assertRaises(ValueError):dashboard.validate(summary,tasks)
-        summary,tasks=fixtures();tasks['people'].pop()
+        summary,tasks=fixtures();tasks['people'].pop(0)
         with self.assertRaises(ValueError):dashboard.validate(summary,tasks)
+
+    def test_linh_claim_link_and_complete_historical_rosters(self):
+        summary, tasks = fixtures()
+        self.assertIn(dict(id='linh', name='Linh'), tasks['people'])
+        self.assertIn('"person":"linh"', self.run_js(summary, tasks,
+            "console.log(JSON.stringify(new URL(U.requestURL(data.tasks.batches[0],'linh')).searchParams.get('body')))") )
+        for size in (9, 11, 12):
+            legacy = deepcopy(tasks)
+            legacy['people'] = legacy['people'][:size]
+            self.assertTrue(dashboard.validate(summary, legacy))
+        invalid = deepcopy(tasks)
+        invalid['people'] = invalid['people'][:9] + invalid['people'][11:]
+        with self.assertRaises(ValueError):
+            dashboard.validate(summary, invalid)
 
     def test_rejects_unverified_grouping_invalid_counts_and_bad_batch_scope(self):
         for field,value in [('grouping_status','CANDIDATE'),('input_manifest_sha256','bad')]:

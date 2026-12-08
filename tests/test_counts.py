@@ -12,11 +12,11 @@ def snapshot():
 
 
 class CountsTests(unittest.TestCase):
-    def test_main_navigation_links_repair_batches_and_preserves_legacy_tasks(self):
+    def test_main_navigation_links_source_investigations(self):
         from copy import deepcopy
         data=snapshot();before=deepcopy(data);page=render(data)
         self.assertIn('<nav aria-label="Main navigation">',page)
-        self.assertIn('<a href="unique.html">Assignments</a>',page)
+        self.assertNotIn('href="unique.html"',page)
         self.assertIn('<a href="sources.html">Find new data</a>',page)
         self.assertEqual(data,before)
         self.assertEqual(totals(data),(6337,129))

@@ -17,7 +17,7 @@ LABELS={
 }
 IDS=list(LABELS)
 NAVIGATION = ('<nav aria-label="Main navigation"><a href="index.html">Overview</a> · '
-              '<a href="sources.html">Find new data</a> · <a href="unique.html">Assignments</a></nav>')
+              '<a href="sources.html">Find new data</a></nav>')
 COUNTS={'confirmed_series','confirmed_units','provisional_series','additional_failed','additional_review','unvalidated_groups'}
 ISSUES={
     'short_history':('Less than two years of valid history','failed'),
@@ -472,7 +472,7 @@ def render_full(data):
             '<section class="panel"><h2>Current usable data</h2><table><thead><tr><th>Market / context</th><th>Eligible numeric series</th><th>Eligible instruments / subjects</th></tr></thead><tbody>'+''.join(market_rows)+'</tbody></table>'
             '<p class="small">Fields such as open, close and volume count separately. An eligible quantity is not necessarily an eligible price.</p></section>'
             '<section class="panel"><h2>Next: acquire new data</h2><p>Track providers by market and sector, verify availability, then collect only qualified instruments.</p>'
-            '<p><a href="sources.html">Open source-search tracker →</a> · <a href="unique.html">View assignments</a></p></section>'
+            '<p><a href="sources.html">Open source-search tracker →</a></p></section>'
             +recovery.panel(data)+render_series_blocks(data)+
             '<details class="panel"><summary>Detailed audit and methods</summary><p><a href="quality-details.html">Full quality audit and series names</a> · '
             '<a href="explorer.html">Private series inspector</a> · <a href="gaps.html">Gap allowance</a> · '

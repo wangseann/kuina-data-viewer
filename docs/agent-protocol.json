@@ -122,6 +122,10 @@
     {
       "id": "olga",
       "name": "Olga"
+    },
+    {
+      "id": "linh",
+      "name": "Linh"
     }
   ],
   "snapshot_roster_compatibility": "Legacy readers accept only the complete historical nine-person roster or the complete eleven-person roster, with every assigned participant and legacy category lead present. Unique snapshots and new legacy snapshots include all eleven participants.",

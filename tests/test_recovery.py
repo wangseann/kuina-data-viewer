@@ -62,7 +62,7 @@ class RecoveryTests(unittest.TestCase):
                        "script-src 'self'; connect-src 'self'", 'data-series-state="eligible"',
                        'data-series-state="excluded"']:
             self.assertTrue(marker in page, 'Missing restored block feature: '+marker)
-        for marker in ['Current usable data','Find new data','Assignments','Detailed audit and methods','quality-details.html']:
+        for marker in ['Current usable data','Find new data','Detailed audit and methods','quality-details.html']:
             self.assertTrue(marker in page, 'Missing current dashboard route: '+marker)
 
     def test_old_snapshot_is_readable_but_cannot_be_republished_as_active_work(self):

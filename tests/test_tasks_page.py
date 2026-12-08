@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TaskPageTests(unittest.TestCase):
-    def test_legacy_board_routes_new_work_to_unique_batches_and_prepares_original_assignments(self):
+    def test_legacy_board_routes_new_work_to_sources_and_prepares_original_assignments(self):
         script = r'''
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const copied=[];
@@ -15,7 +15,7 @@ const source=fs.readFileSync('docs/tasks.js','utf8').split('async function refre
 const context={KuinaTasks:{requestURL(){throw Error('Legacy board must not create new claims')}},document,navigator:{clipboard:{async writeText(text){copied.push(text)}}}};
 vm.createContext(context);vm.runInContext(source,context);
 const available=context.renderActions({id:'old-1',status:'available'},'seann',true);
-assert.equal(available.childNodes[0].href,'unique.html');
+assert.equal(available.childNodes[0].href,'sources.html#investigations');
 const assigned=context.renderActions({id:'old-1',status:'assigned',assignee:'seann',assignment_issue:5},'seann',true);
 const button=assigned.childNodes.find(n=>n.tag==='button');assert(button);
 button.listeners.click();
@@ -34,8 +34,9 @@ assert(!assigned.childNodes.some(n=>n.textContent==='Release via GitHub'));
                 if 'id'in attrs:self.ids.add(attrs['id'])
                 if tag=='a':self.links.append(attrs.get('href'))
         page=(ROOT/'docs/tasks.html').read_text();elements=Elements();elements.feed(page)
-        self.assertIn('unique.html',elements.links)
-        self.assertIn('For new repair batches',page)
+        self.assertIn('sources.html#investigations',elements.links)
+        self.assertNotIn('unique.html',elements.links)
+        self.assertIn('claim a source investigation',page)
         self.assertIn('existing assignments and reports',page)
         self.assertTrue({'identity','my-work','available-work','task-list','poll-command','request-note','refresh'}<=elements.ids)
         self.assertIn('read-batch TASK_ID',page)

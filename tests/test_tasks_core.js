@@ -62,14 +62,16 @@ assert.throws(()=>T.requestURL({...assigned,status:'active'},'seann','release'))
 assert.throws(()=>T.requestURL(assigned,'juan','release'));
 console.log('Release requests bind the exact assignment issue and unstarted owner');
 
-// Both complete rosters are readable during rollout; arbitrary subsets fail closed.
+// Complete historical and current rosters are readable during rollout; arbitrary subsets fail closed.
 const addedPeople=['vitoria','olga'].map(id=>({id,name:id==='vitoria'?'Vitoria':'Olga',assigned:0,active:0,awaiting_verification:0,verified:0,remaining_series:0}));
-const expanded={...manual,people:[...manual.people,...addedPeople]};
-assert.equal(T.validate(expanded).people.length,11);
+const eleven={...manual,people:[...manual.people,...addedPeople]};
+assert.equal(T.validate(eleven).people.length,11);
+const expanded={...eleven,people:[...eleven.people,{id:'linh',name:'Linh',assigned:0,active:0,awaiting_verification:0,verified:0,remaining_series:0}]};
+assert.equal(T.validate(expanded).people.length,12);
 for (const missing of [['olga'],['jion','olga'],['jion']]) {
   assert.throws(()=>T.validate({...expanded,people:expanded.people.filter(p=>!missing.includes(p.id))}));
 }
-for (const person of ['vitoria','olga']) {
+for (const person of ['vitoria','olga','linh']) {
   const requestURL=new URL(T.requestURL(manualTasks[1],person,'assign'));
   const payload=JSON.parse(requestURL.searchParams.get('body').split('\n')[1]);
   assert.equal(payload.person,person);
@@ -81,11 +83,13 @@ for (const person of ['vitoria','olga']) {
   assert.throws(()=>T.validate({...snapshot,tasks:[legacyTask]}));
   assert.throws(()=>T.validate({...batched,tasks:batched.tasks.map(t=>({...t,lead:person}))}));
 }
-console.log('Eleven-person roster, request links and closed rollout compatibility passed');
+console.log('Twelve-person roster, request links and closed rollout compatibility passed');
 
 for (const legacySnapshot of [snapshot,batched]) {
   const extra=['vitoria','olga'].map(id=>Object.fromEntries(Object.keys(legacySnapshot.people[0]).map(key=>[key,key==='id'?id:key==='name'?id:0])));
   const expandedLegacy={...legacySnapshot,people:[...legacySnapshot.people,...extra]};
   assert.equal(T.validate(expandedLegacy).people.length,11);
+  const linh=Object.fromEntries(Object.keys(legacySnapshot.people[0]).map(key=>[key,key==='id'?'linh':key==='name'?'Linh':0]));
+  assert.equal(T.validate({...expandedLegacy,people:[...expandedLegacy.people,linh]}).people.length,12);
   assert.throws(()=>T.validate({...expandedLegacy,people:expandedLegacy.people.filter(p=>p.id!=='jion'&&p.id!=='olga')}));
 }
