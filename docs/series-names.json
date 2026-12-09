@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "audit_utc": "2026-11-09T14:39:02.217131+00:00",
-  "assessment_utc": "2026-12-08T14:36:10.017309+00:00",
-  "counts_sha256": "de815cf30749298071c53656ef17a57117b986481a48c1842f93aea9812c8e0c",
-  "catalogue_sha256": "18ce8ee1442f556ecae2fb4d40ecfc54d36a7b012f122d0120a164c0b5890f1c",
+  "assessment_utc": "2026-12-09T14:48:20.860426+00:00",
+  "counts_sha256": "74832e0cd5d82fe5a349c0c36a9b7237e065871f2776a638f524ce7a51147429",
+  "catalogue_sha256": "6ba0185c26542cb83833e8c3668f991ae9efc668fa9fd5ea73c463b38d1ca1cd",
   "types": [
     {
       "id": "stocks",
