@@ -1,7 +1,7 @@
 {
   "schema": "kuina-public-ingestion-v1",
   "status": "VERIFIED",
-  "checked_utc": "2026-12-14T15:50:27.172499+00:00",
+  "checked_utc": "2026-12-15T16:01:33.880673+00:00",
   "eligible": 4347,
   "excluded": 4715933,
   "audited_releases": 45
